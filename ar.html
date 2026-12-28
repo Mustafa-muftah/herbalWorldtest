@@ -53,7 +53,7 @@
      that part of the page is the handover, and the field is sitting
      underneath it waiting to be seen through. */
   .hero-grad{
-    position:absolute;top:0;left:0;width:100%;height:250svh;z-index:3;
+    position:absolute;top:0;left:0;width:100%;height:250vh;height:250svh;z-index:3;
     pointer-events:none;
     background:linear-gradient(to bottom,
       #06060C 0%, #07080F 30%, #06080F 50%, rgb(4,10,26) 64%,
@@ -63,7 +63,7 @@
      over the incoming scene, not behind it — at a negative z-index the field
      simply covered it and the two met at a hard edge instead of mixing. */
   .stage{
-    position:fixed;inset:0;z-index:4;pointer-events:none;
+    position:fixed;top:0;left:0;right:0;height:100vh;z-index:4;pointer-events:none;
     will-change:opacity,transform;
   }
   .hero-flower{
@@ -213,7 +213,7 @@
      is the handover into the field. */
   .hero{
     position:relative;z-index:5;
-    min-height:250svh;
+    min-height:250vh;min-height:250svh;
     display:flex;flex-direction:column;align-items:center;
     text-align:center;padding:19vh 4vw 0;
   }
@@ -389,9 +389,9 @@
      field's own top edge had to travel up the viewport, and you watched a
      bright band slide in under the flower. now it is already there, behind,
      and only becomes visible as the light above it goes. */
-  .field{position:relative;height:821vh;margin-top:-100svh;}
+  .field{position:relative;height:821vh;margin-top:-100vh;margin-top:-100svh;}
   .field-pin{
-    position:sticky;top:0;height:100svh;overflow:hidden;
+    position:sticky;top:0;height:100vh;overflow:hidden;
     display:flex;align-items:flex-end;
   }
   .field-media{position:absolute;inset:0;width:100%;height:100%;}
@@ -519,8 +519,8 @@
     .field-clock{display:none;}
     /* a phone should not need two and a half screens of thumb to open one
        flower — the same bloom, over a shorter run */
-    .hero{min-height:180svh;}
-    .hero-grad{height:180svh;}
+    .hero{min-height:180vh;min-height:180svh;}
+    .hero-grad{height:180vh;height:180svh;}
   }
 
 
@@ -539,7 +539,7 @@
      ============================================================ */
   .sky-anchor{position:absolute;top:73%;left:0;width:1px;height:1px;}
   .sky-products{
-    position:absolute;inset:0;z-index:4;
+    position:absolute;top:0;left:0;right:0;height:100vh;height:100svh;z-index:4;
     display:flex;align-items:center;justify-content:center;
     padding:14vh 0 8vh;
     opacity:0;pointer-events:none;
@@ -652,7 +652,7 @@
      ============================================================ */
   .film{position:relative;height:1180vh;margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
-  .film-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
+  .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
   .film-pin::after{content:'';position:absolute;right:0;top:0;width:min(560px,70vw);height:34vh;pointer-events:none;
     background:radial-gradient(ellipse at 72% 44%,rgba(0,0,0,.66),rgba(0,0,0,0) 68%);}
@@ -719,12 +719,12 @@
   /* on a phone the whole catalogue has to fit between the menu and the thumb */
   @media (max-width:680px){
     .sky-products{padding:84px 0 20px;}
-    .sky-products .cats-inner{gap:clamp(.7rem,1.8svh,1.2rem);}
+    .sky-products .cats-inner{gap:clamp(.7rem,1.8vh,1.2rem);gap:clamp(.7rem,1.8svh,1.2rem);}
     .sky-products .scene-label,.sky-products .cats-note{display:none;}
     .sky-products .cats-top{padding-right:0;gap:1.1rem;flex-wrap:nowrap;align-items:center;justify-content:flex-start;}
     .sky-products .cats-n{font-size:3.6rem;}
     .sky-products .cats-said{font-size:1.05rem;padding:0;max-width:none;}
-    .sky-products .cat-shot{aspect-ratio:auto;height:clamp(92px,17.5svh,170px);}
+    .sky-products .cat-shot{aspect-ratio:auto;height:clamp(92px,17.5vh,170px);height:clamp(92px,17.5svh,170px);}
     .sky-products .cat:last-child{grid-column:1/-1;}
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
@@ -776,6 +776,8 @@
   .sheet{cursor:auto;}
   @media (pointer:fine) and (min-width:761px){ html,body,body *{cursor:none !important;} }
   .item-shot i{display:flex;height:100%;align-items:center;justify-content:center;font:300 5rem/1 var(--serif);color:rgba(240,237,244,.16);}
+  .field-copy{margin-bottom:calc(100vh - 100vh);margin-bottom:calc(100vh - 100svh);}
+  @media (max-width:760px){.field-copy::before{content:'';position:absolute;z-index:-1;inset:-3rem 0 0;opacity:0;transition:opacity .9s var(--ease-out);background:linear-gradient(to bottom,rgba(30,10,4,0),rgba(30,10,4,.5) 26%,rgba(30,10,4,.5) 72%,rgba(30,10,4,0));} .field-pin.lit .field-copy::before{opacity:1;}}
   .field-copy .field-h,.field-copy .field-note{text-shadow:0 1px 2px rgba(24,8,2,.45),0 2px 26px rgba(24,8,2,.65);}
   .field-copy .field-h em{color:#FFE7A6;-webkit-text-fill-color:#FFE7A6;background:none;}
   .field-copy .field-note{color:rgba(255,250,242,.94);}
@@ -805,7 +807,7 @@
     .sky-products .cat-grid{gap:.7rem;}
     .sky-products .cat,.sky-products .cat:nth-child(n+4){grid-column:span 3;border-radius:18px;}
     .sky-products .cat:last-child{grid-column:1/-1;}
-    .sky-products .cat-shot{height:clamp(70px,13svh,140px);padding:.5rem .6rem 0;}
+    .sky-products .cat-shot{height:clamp(70px,13vh,140px);height:clamp(70px,13svh,140px);padding:.5rem .6rem 0;}
     .sky-products .cat-body{flex-direction:column;gap:.1rem;padding:.35rem .95rem .75rem;}
     .sky-products .cat-name{font-size:1.18rem;}
     .sky-products .cat-meta{font-size:.84rem;}
@@ -846,7 +848,7 @@
   .about .sheet-x{pointer-events:auto;background:rgba(8,7,14,.7);}
   .about p{line-height:1.7;color:rgba(240,237,244,.82);}
   .about .about-lead{font-size:clamp(1.18rem,1.55vw,1.45rem);line-height:1.5;color:var(--paper);text-wrap:pretty;}
-  .about-hero{position:relative;height:min(100svh,62vw);min-height:560px;display:flex;align-items:center;overflow:hidden;}
+  .about-hero{position:relative;height:min(100vh,62vw);height:min(100svh,62vw);min-height:560px;display:flex;align-items:center;overflow:hidden;}
   /* a tall photograph: it takes the far side of the screen at its own shape and goes to black under the words */
   .about-hero img{--to:to left;position:absolute;top:0;inset-inline-end:0;width:66vw;height:100%;object-fit:cover;object-position:50% 45%;mix-blend-mode:lighten;
     -webkit-mask-image:linear-gradient(var(--to),#000 56%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.14) 90%,transparent 99%),linear-gradient(to bottom,rgba(0,0,0,.55),#000 16%,#000 70%,transparent 99%);-webkit-mask-composite:source-in;
@@ -855,14 +857,14 @@
   .about-say{position:relative;z-index:1;width:92%;margin:0 auto;display:grid;gap:1.1rem;}
   .about-say>*{max-width:min(31vw,470px);}
   .about .about-say h2{font-size:clamp(2.9rem,6.4vw,5.8rem);max-width:none;}
-  .about-in{padding:0 max(4%,calc(50% - 660px)) clamp(4rem,10vh,7rem);overflow-x:clip;}
+  .about-in{padding:0 max(4%,calc(50% - 660px)) clamp(4rem,10vh,7rem);overflow-x:hidden;overflow-x:clip;}
   .about-stats{list-style:none;margin:0;padding:clamp(1.6rem,4vh,2.8rem) 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.6rem 2rem;border-bottom:1px solid rgba(240,237,244,.14);}
   .about-stats strong{display:block;font:300 clamp(2.5rem,4.6vw,4.3rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--paper);white-space:nowrap;}
   .about-stats small{font-size:.42em;letter-spacing:0;}
   .about-stats span{display:block;margin-top:.5rem;max-width:24ch;line-height:1.45;color:rgba(240,237,244,.72);}
   .about-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem clamp(2rem,6vw,6rem);padding:clamp(2.4rem,7vh,4.5rem) 0 0;}
   /* the pictures have no frame: each fills its half to the edge of the screen and goes to black under the words */
-  .about-row{--to:to right;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;min-height:clamp(600px,100svh,1000px);}
+  .about-row{--to:to right;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;min-height:clamp(600px,100vh,1000px);min-height:clamp(600px,100svh,1000px);}
   .about-row:nth-of-type(even){--to:to left;} [dir=rtl] .about-row{--to:to left;} [dir=rtl] .about-row:nth-of-type(even){--to:to right;}
   .about-intro+.about-row{margin-top:clamp(2rem,6vh,4rem);} .about-row+.about-row{margin-top:-9vh;}
   .about-row img{position:absolute;top:0;height:100%;width:58vw;inset-inline-start:calc(50% - 50vw);object-fit:cover;display:block;mix-blend-mode:lighten;clip-path:inset(4px);transform:scale(1.02);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
@@ -884,7 +886,7 @@
   }
   .sheet a{cursor:pointer;}
   @media (max-width:760px){
-    .about-hero{height:90svh;min-height:710px;max-height:860px;align-items:flex-start;padding-top:5.6rem;}
+    .about-hero{height:90vh;height:90svh;min-height:710px;max-height:860px;align-items:flex-start;padding-top:5.6rem;}
     .about-hero img,[dir=rtl] .about-hero img{width:100%;top:auto;bottom:0;height:62%;object-position:50% 30%;
       -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent,#000 24%,#000 74%,transparent 99%);}
     .about-say{gap:.7rem;} .about-say>*{max-width:none;}
@@ -1679,7 +1681,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fieldTime.textContent = '04:52';
       if (fieldLabel) fieldLabel.textContent = 'الفيوم \u00b7 قبل الفجر';
     }
-    fieldPin.classList.toggle('lit', p > 0.22 && p < SCRUB);
+    fieldPin.classList.toggle('lit', p > 0.12 && p < SCRUB);
     if (topFade) topFade.style.opacity = inView ? '0' : '1';
     if (!inView) return;
 
@@ -2073,9 +2075,9 @@ document.addEventListener('DOMContentLoaded', () => {
            its tip just under the last button. either way nothing is ever
            written across it. */
         dx = dy = 0;
-        if (window.matchMedia('(min-width:1000px)').matches) dx = 0.215 * window.innerWidth;
+        if (window.matchMedia('(min-width:1000px)').matches) dx = window.innerWidth;
         else if (heroInner) {
-          const vh = window.innerHeight;
+          const vh = heroStage.clientHeight;
           const words = vh * 0.19 + heroInner.offsetHeight + 28;
           dy = Math.max(0, words - (vh - ch * (1 - 0.43)));
         }
@@ -2099,10 +2101,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // flower leaves when it is off centre — no edge of the frame shows
         ctx.fillStyle = '#000';
         ctx.fillRect(0, 0, cw, ch);
-        ctx.drawImage(imgs[i], dx * home, dy * home, cw, ch);
+        // opening, it needs more room than the bud: it eases aside and back a little
+        const g = 1 - home, k = 1 - (dx ? 0.2 : 0.1) * g;
+        ctx.drawImage(imgs[i], (cw - cw * k) / 2 + dx * (0.215 + 0.055 * g), ch - ch * k + dy * home, cw * k, ch * k);
       };
 
-      // p opens it; h is how far it still is from the centre, 1 at rest
+      // p opens it; h is how much of the bud's place it still keeps, 1 at rest
       let last = '';
       drawBloom = (p, h) => {
         want = Math.round(clamp01(p) * (N - 1));
@@ -2152,9 +2156,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const h = hero.offsetHeight;
     const p = Math.max(0, Math.min(1, sy / Math.max(1, h)));
 
-    /* they share the screen in turn, not in layers. the words go first; the
-       flower comes to the middle as they leave and opens into the space. */
-    const come = clamp01((p - 0.09) / 0.25);
+    /* the words stay. an opening flower alone on black read as an empty page,
+       so it opens beside them, and on a phone under the headline. */
+    const come = clamp01((p - 0.09) / 0.38);
     if (drawBloom) drawBloom((p - 0.1) / (HAND - 0.1), 1 - come * come * (3 - 2 * come));
     setVar('--ground', rgb(mix(HERO_DARK, DAWN_DARK, p)));
 
@@ -2167,7 +2171,13 @@ document.addEventListener('DOMContentLoaded', () => {
       heroStage.style.filter = oe > 0.002 ? 'blur(' + (18 * oe).toFixed(1) + 'px)' : 'none';
     }
     if (heroInner) {
-      const w = clamp01((p - 0.02) / 0.11);
+      const side = window.innerWidth > 999;
+      const w = clamp01((p - (side ? 0.5 : 0.52)) / 0.1);
+      const less = side ? 0 : clamp01((p - 0.1) / 0.12);      // the small print makes room
+      heroInner.querySelectorAll('.hero-sub,.hero-actions').forEach(el => {
+        el.style.opacity = (1 - less).toFixed(3); el.style.visibility = less >= 1 ? 'hidden' : 'inherit';
+        if (less > 0) el.style.animation = 'none';
+      });
       heroInner.style.opacity = (1 - w).toFixed(3);
       heroInner.style.transform = 'translateY(' + (-6 * w).toFixed(2) + 'vh)';
       heroInner.style.visibility = w >= 1 ? 'hidden' : 'visible';
