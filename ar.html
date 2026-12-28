@@ -1,0 +1,2312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+  // a reload used to reopen the page wherever it was last left, or at the last menu item clicked
+  try { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيربال وورلد | أعشاب وتوابل وبذور بالجملة من الفيوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Outfit:wght@500&display=swap">
+
+<style>
+  :root{
+    --ground:#08070E;
+    --ground-2:#0C0A16;
+    --paper:#F0EDF4;
+    --magenta:#D93A6F;
+    --violet:#7B57C7;
+    --blue:#3757C9;
+    --leaf-lit:#5FA96B;
+    --gold:#E8D07A;
+    --muted:rgba(240,237,244,.55);
+    --faint:rgba(240,237,244,.32);
+    --line:rgba(240,237,244,.12);
+    --serif:'El Messiri','Noto Naskh Arabic','Geeza Pro',serif;
+    --sans:'IBM Plex Sans Arabic','Noto Sans Arabic','Geeza Pro',system-ui,sans-serif;
+    --ease:cubic-bezier(.05,.9,.1,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ground);
+    color:var(--paper);
+    font-family:var(--sans);
+    position:relative;
+    cursor:none;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ============================================================
+     THE STAGE — the film, fixed behind everything, dims on scroll
+     ============================================================ */
+  /* the opening's own light: near-black overhead, easing down to the deep
+     blue the field opens on. it has to live behind the film — put on the
+     hero itself it covered the flower, since that section sits above. */
+  /* the opening's own light. its last stretch fades to nothing on purpose:
+     that part of the page is the handover, and the field is sitting
+     underneath it waiting to be seen through. */
+  .hero-grad{
+    position:absolute;top:0;left:0;width:100%;height:250svh;z-index:3;
+    pointer-events:none;
+    background:linear-gradient(to bottom,
+      #06060C 0%, #07080F 30%, #06080F 50%, rgb(4,10,26) 64%,
+      rgba(4,10,26,.86) 78%, rgba(4,10,26,0) 100%);
+  }
+  /* above the field, below the hero's own words. the flower has to dissolve
+     over the incoming scene, not behind it — at a negative z-index the field
+     simply covered it and the two met at a hard edge instead of mixing. */
+  .stage{
+    position:fixed;inset:0;z-index:4;pointer-events:none;
+    will-change:opacity,transform;
+  }
+  .hero-flower{
+    position:absolute;left:50%;bottom:0;
+    width:104vw;min-width:1100px;height:auto;
+    transform:translateX(-50%);
+    opacity:0;
+    animation:flower-in 1.6s var(--ease-out) .1s forwards;
+    -webkit-mask-image:linear-gradient(to bottom,
+      transparent 0%, rgba(0,0,0,.35) 16%, #000 42%, #000 100%);
+    mask-image:linear-gradient(to bottom,
+      transparent 0%, rgba(0,0,0,.35) 16%, #000 42%, #000 100%);
+  }
+  /* the video's intrinsic size is only known once metadata arrives; until then
+     height:auto collapses it to the 300x150 default and the flower is a strip.
+     state the ratio so the box is right from the first frame. */
+  .hero-motion{aspect-ratio:1440/814;height:auto;display:block;}
+  .hero-still{display:none;}
+  @media (prefers-reduced-motion:reduce){
+    .hero-motion{display:none;}
+    .hero-still{display:block;}
+    .stage{background:#000;}
+    .stage-glow{display:none;}
+    @media (min-width:1000px){ .hero-still{left:71.5%;} }
+    @media (max-width:999px){ .hero-still{bottom:-16vh;} }
+  }
+  @keyframes flower-in{
+    from{opacity:0;transform:translateX(-50%) scale(1.07);filter:blur(14px);}
+    to{opacity:1;transform:translateX(-50%) scale(1);filter:blur(0);}
+  }
+
+  .stage-glow{
+    position:absolute;left:50%;bottom:-30vh;
+    width:130vw;height:105vh;transform:translateX(-50%);
+    background:
+      radial-gradient(46% 50% at 50% 52%, rgba(123,87,199,.22) 0%, rgba(123,87,199,.09) 45%, rgba(123,87,199,0) 74%),
+      radial-gradient(34% 38% at 62% 44%, rgba(217,58,111,.22) 0%, rgba(217,58,111,0) 70%),
+      radial-gradient(40% 42% at 34% 60%, rgba(55,87,201,.20) 0%, rgba(55,87,201,0) 72%);
+    animation:glow-breathe 16s ease-in-out infinite alternate;
+  }
+  @keyframes glow-breathe{
+    from{opacity:.72;transform:translateX(-50%) scale(1);}
+    to{opacity:1;transform:translateX(-49%) scale(1.07);}
+  }
+
+  #pollen{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;display:block;pointer-events:none;}
+
+  .top-fade{
+    position:fixed;top:0;left:0;width:100vw;height:60vh;z-index:1;pointer-events:none;
+    transition:opacity .6s var(--ease-out);
+    background:linear-gradient(to bottom,
+      var(--ground) 0%, rgba(8,7,14,.95) 24%, rgba(8,7,14,.6) 56%, rgba(8,7,14,0) 100%);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* the scrub line — how far through the film you are */
+  .progress{
+    position:fixed;top:0;left:0;height:2px;width:100%;z-index:12;
+    transform-origin:left;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--magenta),var(--violet) 55%,var(--blue));
+    pointer-events:none;
+  }
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:2.4rem;padding:1.15rem 2.6rem;
+    transition:padding .45s var(--ease-out),
+               background .45s var(--ease-out),
+               border-color .45s var(--ease-out),
+               backdrop-filter .45s var(--ease-out);
+    border-bottom:1px solid transparent;
+  }
+  .nav.stuck{
+    padding:.55rem 2.6rem;
+    /* no backdrop blur. it spans the full width of the viewport and every
+       scrolled pixel changes what is behind it, so the browser re-blurs that
+       whole strip on every frame of every scroll — the one effect on the page
+       guaranteed to cost something on each machine, for a difference you
+       cannot see over imagery this dark. */
+    background:rgba(8,7,14,.86);
+    border-bottom-color:var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:.7rem;}
+  .brand-glyph{
+    height:118px;width:auto;flex:none;display:block;
+    transition:height .45s var(--ease-out);
+    animation:soft-in 1s var(--ease) .1s both;
+  }
+  .nav.stuck .brand-glyph{height:60px;}
+
+  .nav-links{display:flex;gap:2.75rem;align-items:center;
+    animation:soft-in 1s var(--ease) .3s both;}
+  .nav-link{
+    font-size:1.03rem;font-weight:400;letter-spacing:.015em;color:rgba(240,237,244,.72);
+    position:relative;padding:.45rem 0;transition:color .3s var(--ease);
+  }
+  .nav-link::after{
+    content:'';position:absolute;left:0;bottom:0;height:1.5px;width:100%;
+    background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue));
+    transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);
+  }
+  .nav-link:hover{color:var(--paper);}
+  .nav-link:hover::after{transform:scaleX(1);}
+  .nav-link.current{color:var(--paper);}
+  .nav-link.current::after{transform:scaleX(1);opacity:.55;}
+
+  .nav-right{display:flex;align-items:center;gap:1.7rem;
+    animation:soft-in 1s var(--ease) .4s both;}
+  .lang{display:flex;align-items:center;gap:.5rem;
+    font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;}
+  .lang a{
+    font:inherit;background:none;border:none;color:rgba(240,237,244,.38);
+    cursor:none;padding:0;transition:color .3s ease;
+  }
+  .lang a.on,.lang a:hover{color:var(--paper);}
+  .lang span{color:rgba(240,237,244,.18);}
+
+  .quote-btn{
+    position:relative;font-family:var(--sans);
+    font-size:.97rem;font-weight:500;letter-spacing:.03em;
+    color:var(--paper);border:none;border-radius:9999px;
+    padding:1rem 1.9rem;cursor:none;overflow:hidden;
+    background:linear-gradient(100deg,var(--magenta),var(--violet) 52%,var(--blue));
+    background-size:190% 100%;background-position:0% 50%;
+    box-shadow:0 6px 28px rgba(123,87,199,.32);
+    transition:background-position .7s var(--ease),transform .35s var(--ease),
+               box-shadow .35s,padding .45s var(--ease-out),font-size .45s var(--ease-out);
+  }
+  .quote-btn:hover{
+    background-position:100% 50%;transform:translateY(-2px);
+    box-shadow:0 10px 34px rgba(217,58,111,.36);
+  }
+  .nav.stuck .quote-btn{padding:.72rem 1.5rem;font-size:.88rem;}
+
+  /* ============================================================
+     SCENE ONE — the hero
+     ============================================================ */
+  /* the bloom is scrubbed across this height, so the section has to be long
+     enough for the flower to open at a watchable rate — and its last stretch
+     is the handover into the field. */
+  .hero{
+    position:relative;z-index:5;
+    min-height:250svh;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;padding:19vh 4vw 0;
+  }
+  /* the words hold their place on the first screen instead of scrolling away
+     up the middle of a section two and a half viewports tall */
+  .hero-inner{
+    width:100%;max-width:1020px;
+    position:sticky;top:19vh;
+    will-change:opacity,transform;
+  }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.8rem;
+    font-size:.665rem;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:1.75rem;
+    animation:soft-in 1.1s var(--ease) 1.1s both;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--leaf-lit);
+    position:relative;display:inline-block;
+    animation:pulse-glow 2.4s infinite ease-in-out;
+  }
+  .dot::after{
+    content:'';position:absolute;inset:-5px;border-radius:50%;
+    background:rgba(95,169,107,.4);
+    animation:wave-expand 2.4s infinite ease-in-out;
+  }
+  @keyframes pulse-glow{
+    0%,100%{opacity:.55;transform:scale(.85);box-shadow:0 0 4px rgba(95,169,107,.3);}
+    50%{opacity:1;transform:scale(1.1);box-shadow:0 0 13px rgba(95,169,107,.85);}
+  }
+  @keyframes wave-expand{
+    0%{transform:scale(.6);opacity:.85;}
+    100%{transform:scale(2.4);opacity:0;}
+  }
+  @keyframes soft-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .hero-title{
+    font-family:var(--serif);
+    font-size:clamp(2rem,4.3vw,3.85rem);
+    font-weight:300;line-height:1.1;letter-spacing:-.022em;
+    font-variation-settings:'SOFT' 18,'WONK' 1;
+    text-wrap:balance;margin-bottom:1.6rem;
+    text-shadow:0 4px 40px rgba(8,7,14,.7);
+  }
+  .hero-title em{
+    font-style:italic;font-variation-settings:'SOFT' 44,'WONK' 1;
+    background:linear-gradient(98deg,var(--magenta) 5%,var(--violet) 52%,var(--blue) 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    max-width:46ch;margin:0 auto 2.4rem;
+    font-size:.965rem;font-weight:300;line-height:1.66;color:var(--muted);
+    animation:soft-in 1.2s var(--ease) 4.3s both;
+    text-shadow:0 2px 24px rgba(8,7,14,.8);
+  }
+  .hero-sub strong{color:rgba(240,237,244,.92);font-weight:400;}
+
+  .hero-actions{
+    display:flex;gap:1.5rem;align-items:center;justify-content:center;
+    animation:soft-in 1.2s var(--ease) 4.9s both;
+  }
+  .ghost-btn{
+    font-family:var(--sans);font-size:.99rem;letter-spacing:.02em;
+    color:var(--paper);background:rgba(240,237,244,.04);
+    border:1px solid var(--line);border-radius:9999px;
+    padding:1.02rem 2.05rem;cursor:none;
+    display:inline-flex;align-items:center;gap:.75rem;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:all .35s var(--ease-out);
+  }
+  .ghost-btn:hover{
+    background:var(--paper);color:var(--ground);border-color:var(--paper);
+    transform:translateY(-2px);
+  }
+  .ghost-btn .arrow{transition:transform .35s var(--ease-out);}
+  .ghost-btn:hover .arrow{transform:translateX(4px);}
+  .text-link{
+    font-size:.905rem;color:var(--muted);letter-spacing:.02em;
+    border-bottom:1px solid rgba(240,237,244,.18);padding-bottom:2px;
+    transition:color .3s ease,border-color .3s ease;
+  }
+  .text-link:hover{color:var(--paper);border-color:var(--magenta);}
+
+  /* with room for two columns the words take the left and the flower waits on
+     the right (dx in the bloom code), so neither is ever on top of the other */
+  @media (min-width:1000px){
+    .hero-inner{max-width:none;padding-left:clamp(2.2rem,6vw,7rem);padding-right:42vw;text-align:left;}
+    .hero-sub{margin-left:0;margin-right:0;}
+    .hero-actions{justify-content:flex-start;}
+    .hero-title{font-size:clamp(2rem,3.65vw,3.85rem);}
+    /* never higher than the logo's foot, however short the window is */
+    .hero{padding-top:max(19vh,10.2rem);}
+    .hero-inner{top:max(19vh,10.2rem);}
+  }
+
+  /* hero furniture — fixed while the opening scene holds, then it clears */
+  .furniture{
+    position:fixed;inset:0;z-index:6;pointer-events:none;
+    transition:opacity .5s var(--ease-out);
+  }
+  .furniture.gone{opacity:0;}
+  .furniture a{pointer-events:auto;}
+
+  .chapters{
+    position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:.6rem;
+    animation:soft-in 1.3s var(--ease) 5.4s both;
+  }
+  .chapters-label{
+    font-size:.565rem;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(240,237,244,.28);margin-bottom:.3rem;text-align:right;
+  }
+  .chapter{
+    display:flex;align-items:center;justify-content:flex-end;gap:.75rem;
+    font-size:.785rem;font-weight:300;letter-spacing:.03em;
+    color:rgba(240,237,244,.4);transition:color .35s var(--ease-out);
+  }
+  .chapter .tick{
+    width:16px;height:1px;background:rgba(240,237,244,.22);
+    transition:width .4s var(--ease-out),background .35s;
+  }
+  .chapter:hover,.chapter.active{color:var(--paper);}
+  .chapter:hover .tick,.chapter.active .tick{
+    width:32px;background:linear-gradient(90deg,var(--magenta),var(--blue));
+  }
+
+  .base-meta{
+    position:absolute;left:2.2rem;bottom:calc(14px + 8.6vw);
+    display:flex;flex-direction:column;gap:.28rem;
+    font-size:.715rem;letter-spacing:.05em;color:rgba(240,237,244,.34);
+    animation:soft-in 1.3s var(--ease) 5.7s both;
+  }
+  /* under the copy, on its left edge; gone where there is no room for it */
+  .furniture .base-meta{left:calc(4vw + clamp(2.2rem,6vw,7rem));bottom:1.9rem;}
+  @media (max-width:999px),(max-height:740px){ .furniture .base-meta{display:none;} }
+  .base-meta .k{color:rgba(240,237,244,.6);}
+  .scroll-hint{
+    position:absolute;right:2.2rem;bottom:calc(14px + 8.6vw);
+    font-size:.645rem;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(240,237,244,.3);
+    display:flex;align-items:center;gap:.6rem;
+    animation:soft-in 1.3s var(--ease) 6s both;
+  }
+  .scroll-hint .rule{
+    display:block;width:34px;height:1px;background:rgba(240,237,244,.3);
+    transform-origin:left;animation:hint-pull 2.6s ease-in-out infinite;
+  }
+  @keyframes hint-pull{
+    0%,100%{transform:scaleX(.35);opacity:.4;}
+    50%{transform:scaleX(1);opacity:1;}
+  }
+
+  .wordmark-wrap{
+    position:absolute;bottom:12px;left:0;right:0;width:100%;
+    padding:0 1.5rem;display:flex;justify-content:center;align-items:flex-end;
+  }
+  .wordmark{
+    font-family:var(--sans);font-size:11.5vw;font-weight:500;
+    letter-spacing:-.035em;line-height:.78;
+    white-space:nowrap;text-align:center;width:100%;
+    background:linear-gradient(94deg,var(--magenta) 2%,var(--violet) 46%,var(--blue) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .wordmark .letter-wrapper{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:.78;}
+  .wordmark .letter-inner{
+    display:inline-block;opacity:0;
+    transform:translateX(-105%);filter:blur(20px);
+    animation:letter-reveal 1.2s var(--ease) forwards;
+  }
+  @keyframes letter-reveal{
+    0%{opacity:0;transform:translateX(-105%);filter:blur(20px);}
+    25%{opacity:1;}
+    100%{opacity:1;transform:translateX(0);filter:blur(0);}
+  }
+  .hero-title .word-wrapper{
+    display:inline-block;overflow:hidden;vertical-align:bottom;
+    padding-bottom:.17em;margin-bottom:-.17em;
+  }
+  .hero-title .word-inner{
+    display:inline-block;opacity:0;
+    transform:translateY(105%);filter:blur(20px);
+    animation:word-reveal 1.3s var(--ease) forwards;
+  }
+  @keyframes word-reveal{
+    0%{opacity:0;transform:translateY(105%);filter:blur(20px);}
+    30%{opacity:1;}
+    100%{opacity:1;transform:translateY(0);filter:blur(0);}
+  }
+
+  /* ============================================================
+     SCENE TWO — the field. scroll raises the sun.
+     ============================================================ */
+  /* pulled a full screen up under the hero's tail. without the overlap the
+     field's own top edge had to travel up the viewport, and you watched a
+     bright band slide in under the flower. now it is already there, behind,
+     and only becomes visible as the light above it goes. */
+  .field{position:relative;height:821vh;margin-top:-100svh;}
+  .field-pin{
+    position:sticky;top:0;height:100svh;overflow:hidden;
+    display:flex;align-items:flex-end;
+  }
+  .field-media{position:absolute;inset:0;width:100%;height:100%;}
+  .field-media canvas,.field-media img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .field-media{
+    background:#06070C url("assets/hero/field-night.webp") center/cover no-repeat;
+  }
+  .field-media canvas{
+    z-index:1;
+    /* the photograph's own sky dissolves into the drawn one at the top */
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 12%);
+  }
+  /* the same shot from altitude. it arrives by receding, not by cutting:
+     the ground layer falls away while this one settles down onto it. */
+  /* the sky. no sun, no cloud — a clear sky is a gradient, and drawn it
+     has no banding and can change colour with the clock instead of being
+     one fixed picture. the page grain on top keeps it from reading as CSS. */
+  .sky-fill{
+    background:linear-gradient(to bottom,
+      var(--sky-top,#12294F) 0%, var(--sky-mid,#4E7FB0) 58%, var(--sky-bot,#C9B489) 100%);
+  }
+  /* the sky sits behind everything and never moves. the ground slides
+     down off it, so there is no panel edge anywhere to give the seam
+     away — what you see is simply the field leaving the frame. */
+  .field-sky{position:absolute;inset:0;z-index:0;}
+  /* the sun, out of frame but still climbing: a soft light that crosses the
+     sky while the catalogue is read, so the air is never standing still */
+  .field-glow{
+    position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;
+    margin:-65vmax 0 0 -65vmax;z-index:0;opacity:0;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,244,220,.62),rgba(255,244,220,.24) 42%,rgba(255,244,220,0));
+    will-change:transform,opacity;
+  }
+  .field-media img.field-still{display:none;}
+  .field-vig{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to bottom, rgba(6,7,12,.34) 0%, rgba(6,7,12,0) 17%),
+      linear-gradient(to top, rgba(6,7,12,.80) 0%, rgba(6,7,12,.34) 20%, rgba(6,7,12,0) 46%),
+      linear-gradient(102deg, rgba(6,7,12,.52) 0%, rgba(6,7,12,.10) 34%, rgba(6,7,12,0) 52%);
+  }
+
+  .field-copy{
+    position:relative;z-index:3;width:100%;
+    padding:0 clamp(1.5rem,7vw,9rem) clamp(4rem,11vh,8rem);
+    display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start;
+  }
+  .field-ix{
+    display:flex;align-items:center;gap:1.1rem;
+    font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(240,237,244,.5);
+  }
+  .field-ix .bar{display:block;width:52px;height:1px;background:rgba(240,237,244,.3);}
+  .field-h{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(2rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.03em;
+    font-variation-settings:'SOFT' 18,'WONK' 1;
+    max-width:16ch;text-wrap:balance;
+    text-shadow:0 4px 40px rgba(6,7,12,.65);
+  }
+  .field-h em{
+    font-style:italic;font-variation-settings:'SOFT' 44,'WONK' 1;
+    color:var(--sun,#E8C766);
+  }
+  .field-note{
+    font-size:.95rem;line-height:1.68;font-weight:300;max-width:38ch;
+    color:rgba(240,237,244,.72);
+    text-shadow:0 2px 20px rgba(6,7,12,.7);
+  }
+  .field-cta{
+    display:inline-flex;align-items:center;gap:.75rem;
+    font-family:var(--sans);font-size:.98rem;letter-spacing:.02em;
+    color:var(--paper);background:rgba(240,237,244,.06);
+    border:1px solid rgba(240,237,244,.26);border-radius:9999px;
+    padding:1rem 2rem;cursor:none;margin-top:.4rem;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:all .35s var(--ease-out);
+  }
+  .field-cta:hover{
+    background:var(--paper);color:#12100C;border-color:var(--paper);
+    transform:translateY(-2px);
+  }
+  .field-cta .arrow{transition:transform .35s var(--ease-out);}
+  .field-cta:hover .arrow{transform:translateX(4px);}
+
+  /* the copy arrives once the light does */
+  .field-copy > *{
+    opacity:0;transform:translateY(22px);
+    transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);
+  }
+  .field-pin.lit .field-copy > *{opacity:1;transform:none;}
+  .field-pin.lit .field-copy > *:nth-child(2){transition-delay:.1s;}
+  .field-pin.lit .field-copy > *:nth-child(3){transition-delay:.2s;}
+  .field-pin.lit .field-copy > *:nth-child(4){transition-delay:.3s;}
+
+  /* the clock — how far into the morning you are */
+  /* the clock belongs to the film, not to any one scene: it is fixed, it
+     never leaves, and every scene writes its own time into it. */
+  .field-clock{
+    opacity:0;transition:opacity .8s var(--ease-out);
+    position:fixed;top:clamp(6rem,14vh,10rem);right:clamp(1.5rem,7vw,9rem);
+    z-index:8;text-align:right;display:flex;flex-direction:column;gap:.35rem;
+    pointer-events:none;
+  }
+  .field-time{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;color:var(--paper);
+    text-shadow:0 2px 24px rgba(6,7,12,.7);
+  }
+  .field-time-l{
+    font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(240,237,244,.45);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .field-copy > *{opacity:1;transform:none;}
+  }
+  @media (max-width:760px){
+    .field{height:618vh;}
+    .field-clock{display:none;}
+    /* a phone should not need two and a half screens of thumb to open one
+       flower — the same bloom, over a shorter run */
+    .hero{min-height:180svh;}
+    .hero-grad{height:180svh;}
+  }
+
+
+  .scene-label{
+    font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);
+    display:flex;align-items:center;gap:1rem;margin-bottom:3.4rem;
+  }
+  .scene-label::after{content:'';flex:1;height:1px;background:var(--line);}
+
+  /* ============================================================
+     SCENE THREE — the categories
+     ============================================================ */
+  /* ============================================================
+     THE SKY ACT — the catalogue is read at altitude, between nine and
+     noon, and the estate rises into frame as the camera tilts down.
+     ============================================================ */
+  .sky-anchor{position:absolute;top:73%;left:0;width:1px;height:1px;}
+  .sky-products{
+    position:absolute;inset:0;z-index:4;
+    display:flex;align-items:center;justify-content:center;
+    padding:14vh 0 8vh;
+    opacity:0;pointer-events:none;
+    will-change:opacity,transform;
+  }
+  .sky-products.on{pointer-events:auto;}
+  .cats-inner{position:relative;z-index:1;}
+  .cats-inner{width:92%;max-width:1320px;margin:0 auto;}
+  /* in the sky the block has one screen and no more, so it runs tighter
+     than it did as a section, and keeps clear of the clock */
+  .sky-products .cats-inner{display:flex;flex-direction:column;gap:1.6rem;}
+  .sky-products .cats-top{margin-bottom:0;padding-right:15rem;}
+  .sky-products .cats-n{font-size:clamp(3rem,7vw,5.6rem);}
+  .sky-products .cat-shot{aspect-ratio:4/3.4;}
+  .sky-products .scene-label{margin-bottom:0;color:rgba(12,22,40,.5);}
+  /* the type is read against bright sky, so it inks down rather than up —
+     white-on-pale is what was washing out */
+  .sky-products .scene-label::after{background:rgba(12,22,40,.18);}
+  .sky-products .cats-said{color:rgba(12,22,40,.66);}
+  .sky-products .cats-said b{color:#0B1526;font-weight:500;}
+  .sky-products .ghost-btn{color:#0B1526;border-color:rgba(12,22,40,.3);}
+  .sky-products .ghost-btn:hover{border-color:rgba(12,22,40,.6);}
+  .sky-products .cats-foot{border-top-color:rgba(12,22,40,.16);}
+  .sky-products .cats-note{color:rgba(12,22,40,.62);}
+
+  .cats-top{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:2.5rem;flex-wrap:wrap;margin-bottom:4rem;
+  }
+  .cats-n{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(4.5rem,13vw,11rem);line-height:.78;letter-spacing:-.05em;
+    font-variation-settings:'SOFT' 20,'WONK' 1;font-variant-numeric:tabular-nums;
+    background:linear-gradient(146deg,var(--magenta) 0%,var(--violet) 50%,var(--blue) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cats-said{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(1.15rem,2vw,1.8rem);line-height:1.32;letter-spacing:-.015em;
+    font-variation-settings:'SOFT' 18,'WONK' 1;
+    color:var(--muted);max-width:24ch;padding-bottom:1rem;
+  }
+  .cats-said b{color:var(--paper);font-weight:400;}
+
+  .cat-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;
+  }
+  .cat{
+    position:relative;display:block;overflow:hidden;border-radius:3px;
+    background:var(--ground-2);cursor:none;
+    opacity:0;transform:translateY(34px) scale(.93);filter:blur(12px);
+    transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),
+               filter .9s var(--ease-out);
+  }
+  .cat.seen{opacity:1;transform:none;filter:none;}
+  @media (prefers-reduced-motion:reduce){
+    .cat{opacity:1;transform:none;filter:none;}
+  }
+  .cat-shot{position:relative;aspect-ratio:4/5;overflow:hidden;}
+  .cat-shot img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transform:scale(1.02);
+    transition:transform 1.1s var(--ease-out),filter .6s var(--ease-out);
+  }
+  .cat:hover .cat-shot img{transform:scale(1.09);}
+  .cat-shot::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(8,7,14,.92) 0%, rgba(8,7,14,.28) 42%, rgba(8,7,14,.08) 100%);
+    transition:opacity .6s var(--ease-out);
+  }
+  .cat:hover .cat-shot::after{opacity:.78;}
+  .cat-rule{
+    position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;
+    background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue));
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .7s var(--ease-out);
+  }
+  .cat:hover .cat-rule{transform:scaleX(1);}
+
+  .cat-body{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:1.4rem 1.3rem 1.5rem;
+    display:flex;flex-direction:column;gap:.35rem;
+  }
+  .cat-name{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(1.15rem,1.5vw,1.6rem);line-height:1.1;letter-spacing:-.015em;
+    font-variation-settings:'SOFT' 18,'WONK' 1;color:var(--paper);
+  }
+  .cat-meta{
+    display:flex;align-items:baseline;gap:.55rem;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  }
+  .cat-meta b{
+    color:var(--paper);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+
+  .cats-foot{
+    display:flex;align-items:center;gap:2rem;flex-wrap:wrap;
+    margin-top:3.4rem;padding-top:2.4rem;border-top:1px solid var(--line);
+  }
+  .cats-note{font-size:.88rem;color:var(--faint);max-width:42ch;line-height:1.6;}
+
+  @media (max-width:1100px){ .cat-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:680px){ .cat-grid{grid-template-columns:repeat(2,1fr);gap:.7rem;} }
+
+  /* ============================================================
+     THE FILM — it is already pinned, unseen, while the catalogue hangs in
+     the sky; the day goes out of the sky and the light comes up on the seed.
+     ============================================================ */
+  .film{position:relative;height:1180vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film-anchor{position:absolute;left:0;width:1px;height:1px;}
+  .film-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
+  .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .film-pin::after{content:'';position:absolute;right:0;top:0;width:min(560px,70vw);height:34vh;pointer-events:none;
+    background:radial-gradient(ellipse at 72% 44%,rgba(0,0,0,.66),rgba(0,0,0,0) 68%);}
+  /* the words get their own darkness, so nothing flies through them */
+  /* the clock crosses light paper here */
+  .film-pin::after{content:'';position:absolute;top:0;right:0;width:min(460px,60%);height:300px;pointer-events:none;background:radial-gradient(ellipse at 82% 28%,rgba(0,0,0,.72),rgba(0,0,0,.5) 34%,rgba(0,0,0,0) 72%);}
+  .film-shade{position:absolute;inset:0;opacity:0;transition:opacity .6s;
+    background:linear-gradient(100deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.66) 26%,rgba(0,0,0,0) 54%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 54%,transparent 80%);mask-image:linear-gradient(to bottom,#000 54%,transparent 80%);}
+  .film-shade.on{opacity:1;}
+  /* words over sacks need a deeper shade than words over loose seed */
+  @media (min-width:901px){
+    .film-shade.sack{background:linear-gradient(98deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.8) 25%,rgba(0,0,0,.62) 36%,rgba(0,0,0,0) 56%);}
+  }
+  .film-pin .film-shade::after{content:'';position:absolute;top:0;right:0;width:min(380px,60%);height:230px;opacity:0;background:radial-gradient(ellipse at 76% 50%,rgba(0,0,0,.6),rgba(0,0,0,0) 70%);}
+  .film-shade.sack::after{opacity:1;}
+  .film-copy{position:absolute;z-index:3;left:clamp(1.5rem,5vw,6rem);top:max(24vh,10.4rem);width:min(86%,430px);}
+  .step{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;gap:1rem;opacity:0;transform:translateY(22px);
+    transition:opacity .4s var(--ease-out),transform .7s var(--ease-out);}
+  .step.on{opacity:1;transform:none;transition-delay:.14s;}
+  .film .field-ix{color:rgba(240,237,244,.66);}
+  .film h2,.end h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.04;letter-spacing:-.025em;
+    font-variation-settings:'SOFT' 20,'WONK' 1;text-wrap:balance;}
+  .film p{font-size:1.04rem;line-height:1.6;color:rgba(240,237,244,.84);max-width:31ch;font-weight:300;}
+
+  /* ============================================================
+     THE END — rises over the sacks as the light goes off them.
+     the overlap is FILM_TAIL in driveFilm.
+     ============================================================ */
+  .end{position:relative;z-index:7;margin-top:-80vh;padding-top:16vh;}
+  .end-in{width:90%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,7vw,7rem);align-items:start;}
+  .end h2 em{font-style:italic;font-variation-settings:'SOFT' 44,'WONK' 1;
+    background:linear-gradient(98deg,var(--magenta),var(--violet) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;}
+  .end-say > p{margin-top:1.2rem;color:rgba(240,237,244,.7);line-height:1.6;font-weight:300;max-width:34ch;}
+  .end-who{margin-top:2.6rem;display:grid;gap:1.15rem;}
+  .end-who > div{display:grid;grid-template-columns:6.4rem 1fr;gap:1rem;}
+  .end-who dt{color:rgba(240,237,244,.58);font-size:.92rem;line-height:1.6;}
+  .end-who dd{line-height:1.6;font-size:.98rem;overflow-wrap:anywhere;}
+  .end a{transition:color .3s;} .end-who a:hover,.foot a:hover{color:#E77BA0;}
+  .ask{display:grid;gap:1.5rem;}
+  .ask label,.ask legend{font-size:.88rem;color:rgba(240,237,244,.68);}
+  .ask input:not([type=radio]),.ask textarea{
+    display:block;width:100%;margin-top:.35rem;padding:.7rem 0;background:transparent;color:var(--paper);
+    border:0;border-bottom:1px solid rgba(240,237,244,.28);border-radius:0;font:300 1.08rem/1.4 var(--sans);resize:vertical;outline:none;cursor:none;transition:border-color .3s;}
+  .ask input::placeholder{color:rgba(240,237,244,.34);}
+  .ask input:not([type=radio]):focus,.ask textarea:focus{border-color:#B79CF0;}
+  .ask fieldset{border:0;display:flex;flex-wrap:wrap;gap:.6rem;}
+  .ask legend{margin-bottom:.6rem;}
+  .ask fieldset label{position:relative;}
+  .ask fieldset input{position:absolute;opacity:0;inset:0;cursor:none;}
+  .ask fieldset span{display:block;padding:.62rem 1.25rem;border:1px solid rgba(240,237,244,.24);border-radius:9999px;color:var(--paper);transition:background .3s,color .3s;}
+  .ask fieldset input:checked + span{background:var(--paper);color:var(--ground);}
+  .ask fieldset input:focus-visible + span{outline:2px solid #B79CF0;outline-offset:3px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .ask-go{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.4rem;}
+  .ask-go > *{font-size:.98rem;padding:.95rem 1.7rem;}
+  .foot{width:90%;max-width:1180px;margin:13vh auto 0;padding:2rem 0 2.6rem;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 2.6rem;font-size:.92rem;color:rgba(240,237,244,.72);}
+  .foot img{height:64px;margin-right:auto;} .foot nav{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;}
+  .quote-btn{white-space:nowrap;}
+  @media (max-width:760px){ .nav{gap:1rem;} .nav .quote-btn{padding:.72rem 1.05rem;font-size:.88rem;} }
+  .end::before{content:'';position:absolute;left:0;right:0;top:79vh;bottom:0;background:#000;z-index:-1;}
+  /* on a phone the whole catalogue has to fit between the menu and the thumb */
+  @media (max-width:680px){
+    .sky-products{padding:84px 0 20px;}
+    .sky-products .cats-inner{gap:clamp(.7rem,1.8svh,1.2rem);}
+    .sky-products .scene-label,.sky-products .cats-note{display:none;}
+    .sky-products .cats-top{padding-right:0;gap:1.1rem;flex-wrap:nowrap;align-items:center;justify-content:flex-start;}
+    .sky-products .cats-n{font-size:3.6rem;}
+    .sky-products .cats-said{font-size:1.05rem;padding:0;max-width:none;}
+    .sky-products .cat-shot{aspect-ratio:auto;height:clamp(92px,17.5svh,170px);}
+    .sky-products .cat:last-child{grid-column:1/-1;}
+    .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
+  }
+  @media (max-width:860px){
+    .film{height:900vh;}
+    .film-copy{top:19vh;}
+    .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
+    .film-pin::after{display:none;}
+    .end-in{grid-template-columns:1fr;gap:3.4rem;}
+    .ask input:not([type=radio]),.ask textarea,.ask fieldset input{cursor:auto;}
+  }
+
+  /* ============================================================
+     CURSOR
+     ============================================================ */
+  .sheet{position:fixed;inset:0;z-index:60;background:#08070E;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .35s var(--ease-out);scrollbar-width:thin;scrollbar-color:rgba(240,237,244,.25) transparent;}
+  .sheet[hidden]{display:none;}
+  .sheet.on{opacity:1;}
+  .sheet-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:1.5rem;padding:1.1rem 4vw;background:rgba(8,7,14,.94);border-bottom:1px solid rgba(240,237,244,.1);}
+  .sheet-tabs{display:flex;gap:1.6rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;}
+  .sheet-tabs::-webkit-scrollbar{display:none;}
+  .sheet button{font:400 .95rem/1 var(--sans);color:rgba(240,237,244,.62);background:none;border:0;padding:.7rem 0;white-space:nowrap;cursor:pointer;}
+  .sheet-tabs button{border-bottom:2px solid transparent;}
+  .sheet-tabs button[aria-pressed=true]{color:var(--paper);border-image:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue)) 1;}
+  .sheet .sheet-x{color:var(--paper);border:1px solid rgba(240,237,244,.3);border-radius:99px;padding:.7rem 1.3rem;}
+  .sheet button:focus-visible,.item:focus-visible{outline:2px solid var(--violet);outline-offset:4px;}
+  .sheet-in{width:92%;max-width:1320px;margin:0 auto;padding:clamp(2rem,6vh,4rem) 0 5rem;}
+  .sheet h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.05;letter-spacing:-.02em;color:var(--paper);}
+  .sheet-p{margin:1rem 0 clamp(1.6rem,4vh,2.6rem);max-width:56ch;font-size:1rem;line-height:1.6;color:rgba(240,237,244,.72);}
+  .sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2.2rem 1.3rem;}
+  .item{display:block;color:inherit;text-decoration:none;cursor:pointer;}
+  .item-shot{aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:linear-gradient(150deg,#1b1726,#0f0d17);}
+  .item-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease-out),filter .4s;}
+  .item:hover img{transform:scale(1.05);filter:none;}
+  .item h3{margin:.95rem 0 .3rem;font-family:var(--serif);font-weight:300;font-size:1.4rem;line-height:1.15;color:var(--paper);}
+  .item p{font-size:.92rem;line-height:1.5;color:rgba(240,237,244,.7);}
+  .item dl{margin-top:.6rem;font-size:.86rem;line-height:1.45;color:rgba(240,237,244,.7);}
+  .item dl div{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;padding:.38rem 0;border-top:1px solid rgba(240,237,244,.1);}
+  .item dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;color:var(--paper);}
+  .item-ask{display:inline-block;margin-top:.6rem;font-size:.88rem;color:var(--paper);border-bottom:1px solid rgba(240,237,244,.35);}
+  @media (max-width:680px){
+    .sheet-grid{grid-template-columns:1fr;gap:1.5rem;}
+    .item{display:grid;grid-template-columns:112px 1fr;gap:0 1rem;align-items:start;}
+    .item-shot{aspect-ratio:1;}
+    .item h3{margin-top:0;font-size:1.25rem;}
+    .sheet-top{gap:1rem;padding:.7rem 4vw;}
+    .sheet-tabs{gap:1.2rem;}
+  }
+  .sheet{cursor:auto;}
+  @media (pointer:fine) and (min-width:761px){ html,body,body *{cursor:none !important;} }
+  .item-shot i{display:flex;height:100%;align-items:center;justify-content:center;font:300 5rem/1 var(--serif);color:rgba(240,237,244,.16);}
+  .field-copy .field-h,.field-copy .field-note{text-shadow:0 1px 2px rgba(24,8,2,.45),0 2px 26px rgba(24,8,2,.65);}
+  .field-copy .field-h em{color:#FFE7A6;-webkit-text-fill-color:#FFE7A6;background:none;}
+  .field-copy .field-note{color:rgba(255,250,242,.94);}
+  .sky-products{padding:104px 0 28px;}
+  .sky-products .cats-inner{gap:clamp(.9rem,2.4vh,1.6rem);}
+  .sky-products .scene-label{display:none;}
+  .sky-products .cats-top{justify-content:flex-start;align-items:center;gap:1.6rem;flex-wrap:nowrap;}
+  .sky-products .cats-n{font-size:clamp(3rem,5vw,4.8rem);line-height:.9;}
+  .sky-products .cats-said{padding:0;max-width:30ch;font-size:clamp(1.1rem,1.7vw,1.55rem);}
+  .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;gap:1.4rem;}
+  .sky-products .cat-grid{grid-template-columns:repeat(6,1fr);gap:clamp(.8rem,1.9vh,1.2rem);}
+  .sky-products .cat{grid-column:span 2;border-radius:20px;background:linear-gradient(170deg,#FFFDF8,#F2EADC);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 36px -14px rgba(18,42,74,.34);}
+  .sky-products .cat:nth-child(n+4){grid-column:span 3;}
+  .sky-products .cat-shot{aspect-ratio:auto;height:clamp(96px,min(21.5vh,20vw),280px);padding:.7rem .6rem 0;}
+  .sky-products .cat-shot img{object-fit:contain;object-position:50% 100%;transform:none;transform-origin:50% 90%;}
+  .sky-products .cat:hover .cat-shot img,.sky-products .cat:focus-visible .cat-shot img{transform:scale(1.045);}
+  .sky-products .cat-shot::after{display:none;}
+  .sky-products .cat-body{position:static;flex-direction:row;align-items:baseline;justify-content:space-between;gap:1rem;padding:.55rem 1.4rem 1rem;}
+  .sky-products .cat-name{font-size:clamp(1.2rem,1.65vw,1.65rem);color:#0B1526;}
+  .sky-products .cat-meta{font-size:.92rem;letter-spacing:0;text-transform:none;color:rgba(12,22,40,.66);white-space:nowrap;}
+  .sky-products .cat{filter:none;transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);}
+  .cat:focus-visible{outline:2px solid var(--violet);outline-offset:4px;}
+  @media (max-width:680px){
+    .sky-products{padding:80px 0 16px;}
+    .sky-products .cats-n{font-size:3.2rem;}
+    .sky-products .cats-said{font-size:1.05rem;max-width:none;}
+    .sky-products .cat-grid{gap:.7rem;}
+    .sky-products .cat,.sky-products .cat:nth-child(n+4){grid-column:span 3;border-radius:18px;}
+    .sky-products .cat:last-child{grid-column:1/-1;}
+    .sky-products .cat-shot{height:clamp(70px,13svh,140px);padding:.5rem .6rem 0;}
+    .sky-products .cat-body{flex-direction:column;gap:.1rem;padding:.35rem .95rem .75rem;}
+    .sky-products .cat-name{font-size:1.18rem;}
+    .sky-products .cat-meta{font-size:.84rem;}
+    .sky-products .cat:last-child .cat-body{flex-direction:row;align-items:baseline;}
+  }
+  @media (max-width:680px) and (max-height:720px){
+    .sky-products{padding:74px 0 10px;}
+    .sky-products .cats-inner{gap:.6rem;}
+    .sky-products .cats-n{font-size:2.6rem;}
+    .sky-products .cats-said{font-size:.98rem;line-height:1.25;}
+    .sky-products .cat-grid{gap:.55rem;}
+    .sky-products .cat-shot{height:64px;padding-top:.35rem;}
+    .sky-products .cat-body{padding:.2rem .8rem .5rem;gap:0;}
+    .sky-products .cat-name{font-size:1.08rem;}
+    .sky-products .ghost-btn{padding:.6rem 1.2rem;}
+  }
+  /* the products sit straight on the page: their pictures end in the page's own colour */
+  .sheet-grid{grid-template-columns:repeat(3,1fr);gap:2.8rem 2.2rem;}
+  .item-shot{aspect-ratio:5/3;border-radius:14px;background:none;}
+  .item-shot img{object-position:50% 100%;}
+  .item:hover img{transform:scale(1.035);}
+  @media (max-width:1000px){.sheet-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:680px){
+    .sheet-grid{grid-template-columns:1fr;gap:1.7rem;}
+    .item{grid-template-columns:128px 1fr;}
+    .item-shot{aspect-ratio:3/2;}
+  }
+  .step{visibility:hidden;transition:opacity .4s var(--ease-out),transform .7s var(--ease-out),visibility 0s .4s;}
+  .step.on{visibility:visible;transition-delay:.14s,.14s,0s;}
+  .step.on a{pointer-events:auto;}   /* the film lets the scroll through, its buttons do not */
+  .step .ghost-btn{align-self:flex-start;margin-top:.5rem;}
+  .lang a{text-decoration:none;color:rgba(240,237,244,.62);padding:.5rem .2rem;transition:color .3s ease;}
+  .lang a.on,.lang a:hover{color:var(--paper);}
+  .lang a[lang=ar]{font-size:1.15rem;line-height:1;}
+  .nav-links{gap:clamp(1.3rem,2.2vw,2.75rem);} .nav-link{white-space:nowrap;}
+  /* --- about us: opens on the last picture of the film --- */
+  .about .sheet-top{background:linear-gradient(to bottom,rgba(8,7,14,.92) 45%,rgba(8,7,14,0));border:0;padding-bottom:2rem;margin-bottom:-6.6rem;pointer-events:none;}
+  .about .sheet-x{pointer-events:auto;background:rgba(8,7,14,.7);}
+  .about p{line-height:1.7;color:rgba(240,237,244,.82);}
+  .about .about-lead{font-size:clamp(1.18rem,1.55vw,1.45rem);line-height:1.5;color:var(--paper);text-wrap:pretty;}
+  .about-hero{position:relative;height:min(100svh,62vw);min-height:560px;display:flex;align-items:center;overflow:hidden;}
+  /* a tall photograph: it takes the far side of the screen at its own shape and goes to black under the words */
+  .about-hero img{--to:to left;position:absolute;top:0;inset-inline-end:0;width:66vw;height:100%;object-fit:cover;object-position:50% 45%;mix-blend-mode:lighten;
+    -webkit-mask-image:linear-gradient(var(--to),#000 56%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.14) 90%,transparent 99%),linear-gradient(to bottom,rgba(0,0,0,.55),#000 16%,#000 70%,transparent 99%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(var(--to),#000 56%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.14) 90%,transparent 99%),linear-gradient(to bottom,rgba(0,0,0,.55),#000 16%,#000 70%,transparent 99%);mask-composite:intersect;}
+  [dir=rtl] .about-hero img{--to:to right;}
+  .about-say{position:relative;z-index:1;width:92%;margin:0 auto;display:grid;gap:1.1rem;}
+  .about-say>*{max-width:min(31vw,470px);}
+  .about .about-say h2{font-size:clamp(2.9rem,6.4vw,5.8rem);max-width:none;}
+  .about-in{padding:0 max(4%,calc(50% - 660px)) clamp(4rem,10vh,7rem);overflow-x:clip;}
+  .about-stats{list-style:none;margin:0;padding:clamp(1.6rem,4vh,2.8rem) 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.6rem 2rem;border-bottom:1px solid rgba(240,237,244,.14);}
+  .about-stats strong{display:block;font:300 clamp(2.5rem,4.6vw,4.3rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--paper);white-space:nowrap;}
+  .about-stats small{font-size:.42em;letter-spacing:0;}
+  .about-stats span{display:block;margin-top:.5rem;max-width:24ch;line-height:1.45;color:rgba(240,237,244,.72);}
+  .about-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem clamp(2rem,6vw,6rem);padding:clamp(2.4rem,7vh,4.5rem) 0 0;}
+  /* the pictures have no frame: each fills its half to the edge of the screen and goes to black under the words */
+  .about-row{--to:to right;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;min-height:clamp(600px,100svh,1000px);}
+  .about-row:nth-of-type(even){--to:to left;} [dir=rtl] .about-row{--to:to left;} [dir=rtl] .about-row:nth-of-type(even){--to:to right;}
+  .about-intro+.about-row{margin-top:clamp(2rem,6vh,4rem);} .about-row+.about-row{margin-top:-9vh;}
+  .about-row img{position:absolute;top:0;height:100%;width:58vw;inset-inline-start:calc(50% - 50vw);object-fit:cover;display:block;mix-blend-mode:lighten;clip-path:inset(4px);transform:scale(1.02);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(var(--to),#000 48%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.16) 86%,transparent 98%),linear-gradient(transparent,#000 24%,#000 76%,transparent 99%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(var(--to),#000 48%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.16) 86%,transparent 98%),linear-gradient(transparent,#000 24%,#000 76%,transparent 99%);mask-composite:intersect;}
+  .about-row:nth-of-type(even) img{inset-inline-start:auto;inset-inline-end:calc(50% - 50vw);}
+  .about-row>div{position:relative;grid-column:2;} .about-row:nth-of-type(even)>div{grid-column:1;}
+  @media (prefers-reduced-motion:no-preference){ @supports (animation-timeline:view()){
+    .about-row img{animation:about-drift linear both;animation-timeline:view();} @keyframes about-drift{from{transform:translateY(-4%) scale(1.1);}to{transform:translateY(4%) scale(1.02);}}
+  } }
+  .about-row>div{display:grid;gap:1rem;max-width:56ch;}
+  .about-row h3{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3.6vw,3.3rem);line-height:1.1;letter-spacing:-.02em;color:var(--paper);}
+  .about-end{padding-top:clamp(4.5rem,14vh,9rem);text-align:center;display:grid;justify-items:center;gap:1.2rem;}
+  .about .about-close{font:300 clamp(1.9rem,4vw,3.6rem)/1.15 var(--serif);letter-spacing:-.02em;color:var(--paper);max-width:20ch;text-wrap:balance;}
+  .about-end p:not(.about-close){max-width:52ch;}
+  .about-go{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding-top:1rem;}
+  @media (prefers-reduced-motion:no-preference){
+    .rv{opacity:0;translate:0 26px;transition:opacity .8s var(--ease-out),translate 1s var(--ease-out);} .rv.in{opacity:1;translate:0 0;}
+  }
+  .sheet a{cursor:pointer;}
+  @media (max-width:760px){
+    .about-hero{height:90svh;min-height:710px;max-height:860px;align-items:flex-start;padding-top:5.6rem;}
+    .about-hero img,[dir=rtl] .about-hero img{width:100%;top:auto;bottom:0;height:62%;object-position:50% 30%;
+      -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent,#000 24%,#000 74%,transparent 99%);}
+    .about-say{gap:.7rem;} .about-say>*{max-width:none;}
+    .about-stats{grid-template-columns:1fr 1fr;} .about-intro,.about-row{grid-template-columns:minmax(0,1fr);} .about-row{gap:0;min-height:0;padding-top:1.5rem;}
+    .about-row+.about-row{margin-top:1.5rem;} .about-row>div,.about-row:nth-of-type(even)>div{grid-column:1;margin-top:-4.5rem;}
+    .about-row img,.about-row:nth-of-type(even) img{position:static;width:100vw;height:auto;aspect-ratio:1;margin-inline:calc(50% - 50vw);
+      -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 58%,rgba(0,0,0,.35) 82%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 58%,rgba(0,0,0,.35) 82%,transparent);}
+    .film-copy{top:max(5.7rem,11.5vh);}   /* clear of the seam on the sack below */
+    .step{gap:.75rem;} .step .ghost-btn{padding:.8rem 1.4rem;margin-top:.2rem;}
+  }
+
+  /* ---------- arabic ---------- */
+  body *:not(.wordmark):not(.wordmark *){letter-spacing:0 !important;}
+  .wordmark{font-family:'Outfit',sans-serif;direction:ltr;}
+  .hero-title,.field-h,.film h2,.end h2,.sheet h2{line-height:1.28;font-weight:400;}
+  .hero-title{line-height:1.34;} .hero-title em,.field-h em,.end h2 em{font-style:normal;padding:0;}
+  .film h2,.end h2{font-size:clamp(2rem,3.8vw,3.4rem);} .cat-name,.item h3,.about-row h3{font-weight:400;line-height:1.4;}
+  .about p,.about .about-lead{line-height:1.85;} .about .about-close{font-weight:400;line-height:1.4;}
+  .eyebrow,.field-ix,.field-time-l,.chapters-label,.scroll-hint,.scene-label{text-transform:none;font-size:.9rem;}
+  .field-ix{color:rgba(240,237,244,.72);} .hero-sub,.field-note,.film p,.sheet-p{line-height:1.85;}
+  .chapter{font-size:.88rem;} .base-meta{font-size:.82rem;}
+  .nav-link{font-size:1rem;} .nav-link::after{transform-origin:right;}
+  .item dd{text-align:left;} .foot img{margin-right:0;margin-left:auto;}
+  .ghost-btn:hover .arrow,.field-cta:hover .arrow{transform:translateX(-4px);}
+  .field-time{direction:ltr;text-align:right;}
+  .step,.film-copy{text-align:right;} .step .ghost-btn{align-self:flex-start;}
+  /* the flower has no letters in it, so the opening can turn round whole */
+  .hero-motion{scale:-1 1;translate:-100% 0;}
+  .chapters,.scroll-hint{right:auto;left:2.2rem;} .chapters-label{text-align:left;}
+  @media (min-width:1000px){
+    .hero-inner{padding-right:clamp(2.2rem,6vw,7rem);padding-left:42vw;text-align:right;}
+    .furniture .base-meta{left:auto;right:calc(4vw + clamp(2.2rem,6vw,7rem));}
+  }
+  /* the clock has the right side, as over the film, so the words take the left */
+  @media (min-width:761px){ .film-copy{top:max(17vh,7.6rem);} .step{gap:.7rem;} .field-copy{width:44%;margin-right:auto;padding-right:0;padding-left:clamp(1.5rem,4vw,5rem);} .field-h{font-size:clamp(1.9rem,4.1vw,4rem);} .field-note{max-width:44ch;} }
+  .cursor-ring{
+    position:fixed;top:0;left:0;width:44px;height:44px;
+    border:1.5px solid rgba(240,237,244,.42);border-radius:50%;
+    z-index:99998;pointer-events:none;
+    transform:translate(-50%,-50%) scale(0);opacity:0;
+    will-change:transform,opacity;
+    transition:opacity .4s var(--ease-out),border-color .4s ease;
+  }
+  .cursor-ring.active{opacity:1;}
+  .cursor-ring.expanded{border-color:rgba(217,58,111,.9);}
+  :focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::after,*::before{
+      animation-duration:.01ms !important;animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+    .hero-title .word-inner,.wordmark .letter-inner{opacity:1;transform:none;filter:none;}
+  }
+
+  @media (max-width:1140px){ .nav-links,.chapters{display:none;} }
+  @media (max-width:760px){
+    body{cursor:auto;}
+    .cursor-ring{display:none;}
+    .nav{padding:1.1rem 1.15rem;}
+    .nav.stuck{padding:.6rem 1.15rem;}
+    .brand-glyph{height:74px;}
+    .nav.stuck .brand-glyph{height:48px;}
+    .hero{padding-top:17vh;}
+    .hero-actions{flex-direction:column;gap:1rem;}
+    .base-meta,.scroll-hint{display:none;}
+    .wordmark{font-size:15vw;}
+    .hero-flower{width:130vw;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<span id="top"></span>
+
+<div class="hero-grad"></div>
+<div class="stage" id="stage">
+  <div class="stage-glow"></div>
+  <img class="hero-flower hero-still" loading="lazy" src="assets/hero/bloom/b001.webp" alt="" aria-hidden="true">
+  <canvas class="hero-flower hero-motion" id="bloom" aria-hidden="true"></canvas>
+</div>
+
+<canvas id="pollen"></canvas>
+<div class="top-fade"></div>
+<div class="grain"></div>
+
+<div class="field-clock">
+  <div class="field-time" id="fieldTime">04:52</div>
+  <div class="field-time-l" id="fieldPlace">الفيوم &middot; قبل الفجر</div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="brand">
+    <img class="brand-glyph" src="assets/logo/herbalworld-lockup-dark.webp" alt="HerbalWorld">
+  </div>
+
+  <nav class="nav-links">
+    <a href="#top" class="nav-link current" data-scene="top">الرئيسية</a>
+    <a href="#farms" class="nav-link" data-scene="field">مزارعنا</a>
+    <a href="#botanicals" class="nav-link" data-scene="botanicals">منتجاتنا</a>
+    <a href="#process" class="nav-link" data-scene="process">الإنتاج</a>
+    <a href="#packing" class="nav-link" data-scene="packing">التعبئة</a>
+    <a href="#about" class="nav-link" data-about role="button" aria-haspopup="dialog">عن الشركة</a>
+    <a href="#contact" class="nav-link" data-scene="contact">اتصل بنا</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="lang">
+      <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      <span>/</span>
+      <a class="on" href="ar.html" lang="ar" aria-current="page">ع</a>
+    </div>
+    <a class="quote-btn" href="#contact">اطلب عرض سعر</a>
+  </div>
+</header>
+
+<!-- ================= SCENE ONE ================= -->
+<main class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> <bdi>ISO 22000</bdi> · فحص وسحب عينات بنسبة 100%</div>
+    <h1 class="hero-title">أعشاب وتوابل وبذور مصرية بالجملة، من مزارعنا في <em>الفيوم</em>.</h1>
+    <p class="hero-sub">ننظف ونقطع ونطحن ونعبئ 47 منتجًا في مصنعنا. <strong>نحلل كل دفعة إنتاج قبل شحنها</strong>، ويمكن تتبع مصدرها حتى المزرعة.</p>
+    <div class="hero-actions">
+      <a class="ghost-btn" href="#botanicals">تصفح منتجاتنا <span class="arrow">←</span></a>
+      <a href="#contact" class="text-link">اطلب عينة</a>
+    </div>
+  </div>
+</main>
+
+<div class="furniture" id="furniture">
+  <aside class="chapters">
+    <div class="chapters-label">من محاصيلنا</div>
+    <a href="#botanicals" class="chapter active"><span>زهور الكركديه</span><span class="tick"></span></a>
+    <a href="#botanicals" class="chapter"><span>زهور البابونج</span><span class="tick"></span></a>
+    <a href="#botanicals" class="chapter"><span>زهور الكالنديولا</span><span class="tick"></span></a>
+    <a href="#botanicals" class="chapter"><span>حبة البركة</span><span class="tick"></span></a>
+    <a href="#botanicals" class="chapter"><span>أوراق الملوخية</span><span class="tick"></span></a>
+    <a href="#botanicals" class="chapter"><span>بذور الكراوية</span><span class="tick"></span></a>
+  </aside>
+
+  <div class="base-meta">
+    <div><span class="k">التجفيف</span>: شمسي وصناعي</div>
+    <div><span class="k">حاوية 20 قدمًا</span>: 500 كيس يانسون، 12.5 طن</div>
+  </div>
+  <div class="scroll-hint"><span class="rule"></span> مرر للأسفل</div>
+
+  <div class="wordmark-wrap"><h2 class="wordmark">HERBALWORLD</h2></div>
+</div>
+
+<!-- ================= SCENE TWO — the field ================= -->
+<section class="field" id="field">
+  <span class="sky-anchor" id="botanicals"></span>
+  <span class="sky-anchor" id="farms" style="top:38%"></span>
+  <div class="field-pin" id="fieldPin">
+    <div class="field-media">
+      <img class="field-still" loading="lazy" src="assets/hero/field-dawn.webp" alt="" aria-hidden="true">
+      <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+      <div class="field-sky sky-fill" id="fieldSky"></div>
+      <div class="field-glow" id="fieldGlow"></div>
+    </div>
+    <div class="field-vig" id="fieldVig"></div>
+
+
+
+    <div class="sky-products" id="skyProducts">
+  <div class="cats-inner">
+    <div class="scene-label">منتجاتنا</div>
+
+    <div class="cats-top">
+      <div class="cats-n" data-count="47">47</div>
+      <p class="cats-said"><b>أعشاب وتوابل وبذور وزهور</b>، صحيحة أو مقطعة أو مجروشة أو مطحونة.</p>
+    </div>
+
+    <div class="cat-grid">
+      <a href="#contact" class="cat" data-cat="Leaves" role="button" aria-haspopup="dialog">
+        <div class="cat-shot"><img src="assets/categories/card/leaves.webp" alt="" width="760" height="430"></div>
+        <div class="cat-body"><div class="cat-name">أوراق وأعشاب</div><div class="cat-meta">14 منتجًا</div></div>
+      </a>
+      <a href="#contact" class="cat" data-cat="Spices" role="button" aria-haspopup="dialog">
+        <div class="cat-shot"><img src="assets/categories/card/spices.webp" alt="" width="760" height="430"></div>
+        <div class="cat-body"><div class="cat-name">توابل</div><div class="cat-meta">12 منتجًا</div></div>
+      </a>
+      <a href="#contact" class="cat" data-cat="Seeds" role="button" aria-haspopup="dialog">
+        <div class="cat-shot"><img src="assets/categories/card/seeds.webp" alt="" width="760" height="430"></div>
+        <div class="cat-body"><div class="cat-name">بذور</div><div class="cat-meta">11 منتجًا</div></div>
+      </a>
+      <a href="#contact" class="cat" data-cat="Flowers" role="button" aria-haspopup="dialog">
+        <div class="cat-shot"><img src="assets/categories/card/flowers.webp" alt="" width="760" height="430"></div>
+        <div class="cat-body"><div class="cat-name">زهور</div><div class="cat-meta">5 منتجات</div></div>
+      </a>
+      <a href="#contact" class="cat" data-cat="Dried" role="button" aria-haspopup="dialog">
+        <div class="cat-shot"><img src="assets/categories/card/dried.webp" alt="" width="760" height="430"></div>
+        <div class="cat-body"><div class="cat-name">منتجات مجففة</div><div class="cat-meta">5 منتجات</div></div>
+      </a>
+    </div>
+    <div class="cats-foot">
+      <a href="#contact" class="ghost-btn">اطلب السعر <span class="arrow">←</span></a>
+      <p class="cats-note">اختر أي قسم لترى منتجاته وأشكال توريدها وطرق تعبئتها.</p>
+    </div>
+  </div>
+    </div>
+
+    <div class="field-copy">
+      <div class="field-ix"><span class="bar"></span> مزارعنا</div>
+
+      <h2 class="field-h">50 هكتارًا من مزارعنا، <em>ومزارع أخرى تحت إشرافنا</em>.</h2>
+      <p class="field-note">نزرع أرضنا في الفيوم ونشرف على المزارع التي نتعامل معها، لنضمن لك توريدًا مستمرًا.</p>
+      <a href="#botanicals" class="field-cta">تصفح منتجاتنا <span class="arrow">←</span></a>
+      <a href="#about" class="text-link" data-about role="button" aria-haspopup="dialog">عن الشركة</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
+<section class="film" id="film">
+  <span class="film-anchor" id="process" style="top:7%"></span>
+  <span class="film-anchor" id="packing" style="top:52%"></span>
+  <div class="film-pin" id="filmPin">
+    <canvas id="filmCanvas" aria-hidden="true"></canvas>
+    <div class="film-shade" id="filmShade"></div>
+    <div class="film-copy">
+      <div class="step"><div class="field-ix"><span class="bar"></span> عملية الإنتاج</div><h2>تنظيف البذور</h2><p>خط التنظيف في مصنعنا مصمم لبذور اليانسون والشمر والكراوية.</p><a href="#contact" data-cat="Seeds" role="button" aria-haspopup="dialog" class="ghost-btn">شاهد البذور <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> التنظيف بالهواء</div><h2>إزالة الغبار والشوائب</h2><p>يزيل تيار الهواء الغبار والوبر والشعر وغيرها من الشوائب الخفيفة.</p><a href="#about" data-about="story" role="button" aria-haspopup="dialog" class="ghost-btn">قصتنا <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> فصل الحصى</div><h2>إزالة الحصى</h2><p>تفصل الماكينة الحصى والشوائب الثقيلة عن البذور.</p><a href="#contact" class="ghost-btn">اطلب عينة <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> اليانسون</div><h2>بذور نظيفة وجاهزة</h2><p>بعد التنظيف يمكننا طحن البذور على البارد بالنيتروجين السائل، أو خلطها، أو تعقيمها بالبخار الجاف.</p><a href="#contact" data-cat="Leaves" role="button" aria-haspopup="dialog" class="ghost-btn">شاهد الأعشاب <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> التعبئة</div><h2>تعبئة حسب طلبك</h2><p>صحيح أو مجروش أو مطحون. نعبئ اليانسون في أكياس وزن 25 كجم، بواقع 500 كيس للحاوية 20 قدمًا. وتتوفر أيضًا عبوات صغيرة.</p><a href="#contact" class="ghost-btn">اطلب السعر <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> كشف المعادن</div><h2>نفحص كل عبوة</h2><p>يرصد جهاز كشف المعادن أجزاء الحديد حتى حجم 0.4 مم، ونأخذ عينة من كل عبوة.</p><a href="#about" data-about="mission" role="button" aria-haspopup="dialog" class="ghost-btn">مهمتنا <span class="arrow">←</span></a></div>
+      <div class="step"><div class="field-ix"><span class="bar"></span> الفيوم</div><h2>جاهز للشحن</h2><p>نشحن كل منتج مع مواصفاته التفصيلية، عن طريق ميناء الإسكندرية.</p><a href="#contact" class="ghost-btn">اطلب عرض سعر <span class="arrow">←</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE END — a price, and who to ask ================= -->
+<section class="end" id="contact">
+  <div class="end-in">
+    <div class="end-say">
+      <h2>أخبرنا بما <em>تحتاج إليه</em>.</h2>
+      <p>اطلب سعرًا أو عينة أو مواصفات. املأ النموذج، ثم أرسله بالبريد الإلكتروني أو عبر واتساب.</p>
+      <dl class="end-who">
+        <div><dt>واتساب</dt><dd><a href="https://wa.me/201007982007" target="_blank" rel="noopener"><bdi dir="ltr">+20 100 798 2007</bdi></a></dd></div>
+        <div><dt>هاتف</dt><dd><a href="tel:+20842760459"><bdi dir="ltr">+20 84 276 0459</bdi></a></dd></div>
+        <div><dt>البريد الإلكتروني</dt><dd><a href="mailto:info@herbalforworld.com">info@herbalforworld.com</a><br><a href="mailto:marketing@herbalforworld.com">marketing@herbalforworld.com</a></dd></div>
+        <div><dt>المصنع</dt><dd>الإيدامي، إبشواي، الفيوم، مصر</dd></div>
+        <div><dt>المكتب</dt><dd>شارع المستشفى، إبشواي، الفيوم، مصر</dd></div>
+      </dl>
+    </div>
+    <form class="ask" id="ask">
+      <label>المنتج<input name="product" list="lines" autocomplete="off" required placeholder="يانسون"></label>
+      <datalist id="lines"><option value="يانسون"><option value="ريحان"><option value="ورق لورا"><option value="ليمون مجفف أسود"><option value="حبة البركة"><option value="كالنديولا (أقحوان)"><option value="كراوية"><option value="حبهان"><option value="كرفس"><option value="بذور كرفس"><option value="زهور البابونج"><option value="بذور بابونج"><option value="شيكوريا"><option value="قرفة"><option value="بذور برسيم"><option value="قرنفل"><option value="كزبرة"><option value="كمون"><option value="كاري"><option value="شبت"><option value="دوم"><option value="شمر"><option value="حلبة"><option value="ثوم"><option value="بودرة ثوم"><option value="زنجبيل"><option value="كركديه"><option value="ليمون"><option value="حشيشة الليمون"><option value="بردقوش"><option value="ملوخية"><option value="جوزة الطيب"><option value="ورق زيتون"><option value="بصل"><option value="بابريكا"><option value="بقدونس"><option value="نعناع فلفلي"><option value="فلفل أحمر"><option value="روزماري (إكليل الجبل)"><option value="عصفر (قرطم)"><option value="ميرمية"><option value="سمسم"><option value="نعناع بلدي"><option value="زعتر"><option value="كركم"><option value="فاصوليا بيضاء"><option value="ليمون مجفف أصفر"></datalist>
+      <fieldset><legend>شكل المنتج</legend>
+        <label><input type="radio" name="form" value="صحيح" checked><span>صحيح</span></label>
+        <label><input type="radio" name="form" value="مجروش"><span>مجروش</span></label>
+        <label><input type="radio" name="form" value="مطحون"><span>مطحون</span></label>
+      </fieldset>
+      <div class="two">
+        <label>الكمية<input name="quantity" autocomplete="off" required placeholder="بالطن أو الكيلوجرام"></label>
+        <label>جهة الوصول<input name="port" autocomplete="off" required placeholder="الميناء أو الدولة"></label>
+      </div>
+      <label>ملاحظات أخرى<textarea name="note" rows="2"></textarea></label>
+      <div class="ask-go">
+        <button type="submit" value="mail" class="quote-btn">أرسل بالبريد الإلكتروني</button>
+        <button type="submit" value="wa" class="ghost-btn">أرسل عبر واتساب</button>
+      </div>
+    </form>
+  </div>
+  <footer class="foot">
+    <img src="assets/logo/herbalworld-lockup-dark.webp" alt="HerbalWorld" loading="lazy">
+    <nav><a href="#top">الرئيسية</a><a href="#farms">مزارعنا</a><a href="#botanicals">منتجاتنا</a><a href="#process">الإنتاج</a><a href="#packing">التعبئة</a><a href="#about" data-about role="button" aria-haspopup="dialog">عن الشركة</a></nav>
+    <nav><a href="https://www.facebook.com/HerbalWorldCompany" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.linkedin.com/in/herbal-world-company/" target="_blank" rel="noopener">لينكد إن</a></nav>
+  </footer>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>
+  <div class="sheet-top">
+    <div class="sheet-tabs" id="sheetTabs"></div>
+    <button type="button" class="sheet-x" id="sheetX" aria-label="إغلاق">إغلاق</button>
+  </div>
+  <div class="sheet-in">
+    <h2 id="sheetName"></h2>
+    <p class="sheet-p">يمكن تعبئة أي منتج صحيحًا أو مجروشًا أو مطحونًا، أو تقطيعه حسب مواصفاتك. الكميات المذكورة لحاوية واحدة 20 قدمًا. الصور للتوضيح فقط، ويمكنك طلب عينة منا.</p>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+<div class="sheet about" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutName" hidden>
+  <div class="sheet-top"><div class="sheet-tabs"></div><button type="button" class="sheet-x" aria-label="إغلاق">إغلاق</button></div>
+  <header class="about-hero">
+    <picture><source media="(max-width:760px)" srcset="assets/about/spoons-phone.webp"><img src="assets/about/spoons.webp" alt="أعشاب وتوابل وزهور مجففة في ملاعق فضية على طاولة خشبية داكنة" width="1600" height="1631" loading="lazy"></picture>
+    <div class="about-say"><h2 id="aboutName">عن الشركة</h2><p class="about-lead">بعد عملية الدمج الأخيرة، أصبحت شركة Herbal for World أكبر مورّد بالجملة لمكونات الطهي والمكونات النباتية الطبيعية 100%.</p><p>كما نقدم خدمة الخلط وتركيب النكهات حسب احتياجات منتجك.</p></div>
+  </header>
+  <div class="about-in">
+    <ul class="about-stats rv">
+      <li><strong><small>منذ</small> 1973</strong><span>ثقة في إنتاج الأعشاب</span></li>
+      <li><strong>17%</strong><span>من السوق المحلي</span></li>
+      <li><strong>15%</strong><span>من سوق التصدير</span></li>
+      <li><strong>6 <small>قارات</small></strong><span>عملاؤنا في جميع البلدان تقريبًا</span></li>
+    </ul>
+    <div class="about-intro rv"><p>نخدم عملاء قطاع الصناعة وخدمات الطعام وتجارة التجزئة، من الشركات العائلية إلى الشركات العالمية. نورّد الأعشاب والتوابل والخضروات والنكهات، الطبيعية منها والعضوية المعتمدة، ونتابع كل خطوة في سلسلة التوريد. ونختار المزارعين الذين نتعامل معهم حول العالم لالتزامهم بالجودة وثباتها.</p><p>نحن من الشركات الرائدة في تصنيع الأعشاب والتوابل وتجهيزها، مثل النعناع المجفف والزعتر المجفف. ومقرنا في الفيوم، مصر.</p></div>
+    <section id="about-mission" class="about-row"><img class="rv" src="assets/about/filling.webp" alt="اليانسون ينسكب في جوال خيش داخل صالة التعبئة" width="1100" height="1012" loading="lazy"><div class="rv"><h3>مهمتنا</h3><p class="about-lead">تثق الشركات في Herbal for World (العشري) في إنتاج الأعشاب منذ عام 1973.</p><p>نعمل في مجال الأعشاب والتوابل والنباتات الطبية والأغذية. وبفضل جودة أعمالنا وتنوعها أصبحنا من الشركات الرائدة في الصناعة المصرية، بحصة 17% من السوق المحلي و15% من سوق تصدير الأعشاب العضوية والمنتجات العشبية. ويوجد عملاؤنا في جميع بلدان العالم تقريبًا، في ست قارات.</p><p>نستخدم أحدث التقنيات والمعدات في إنتاج الأعشاب والتوابل، ونوظف عمالة ماهرة ومخلصة في عملها. وهدفنا أن يحصل كل عميل على أفضل جودة وأفضل طعم للأعشاب العضوية.</p><p>العشري عضو نشط في منظمة FAD الأمريكية، والمركز المصري للزراعة العضوية (ECOA)، واتحاد التجارة العادلة. وقد ساعدنا تعاوننا مع المجتمع الدولي على أن نصبح خبراء في الزراعة العضوية.</p></div></section>
+    <section id="about-story" class="about-row"><img class="rv" src="assets/about/sunrise.webp" alt="شروق الشمس فوق حقل في الفيوم" width="1100" height="1012" loading="lazy"><div class="rv"><h3>قصتنا</h3><p class="about-lead">تبدأ قصتنا عام 1977، حين دخل مؤسس Great Spice مجال تجارة الأغذية الطبيعية بالتجزئة.</p><p>ومع تزايد الإقبال على الأعشاب الطبيعية والعضوية، أصبح مزارعًا ومنتجًا يعمل بيده، وتعلم كل خطوة في هذه المهنة العريقة.</p><p>واليوم تستمر هذه الخبرة وهذا الاهتمام بالتفاصيل في شركة العشري للأعشاب، الشركة الرائدة في مكونات الطهي الطبيعية والعضوية، بما في ذلك الخلط وتركيب النكهات.</p><p>نتابع كل خطوة في سلسلة التوريد، من الزراعة إلى التصنيع، ونوجّه موردينا لإنتاج الأعشاب والتوابل بالجملة وفق مواصفاتنا الدقيقة. ويُعرف مزارعونا حول العالم بجودة إنتاجهم وثباتها.</p></div></section>
+    <section id="about-strategy" class="about-row"><img class="rv" src="assets/about/seeds.webp" alt="بذور يانسون نظيفة تتساقط على الغربال" width="1100" height="1012" loading="lazy"><div class="rv"><h3>استراتيجيتنا</h3><p class="about-lead">تقوم استراتيجيتنا على الحفاظ على حصتنا الحالية في السوق، وتحقيق النمو بالتوسع في الأسواق الدولية.</p><p>ونسعى إلى أن نكون الأفضل أداءً والخيار الأول لعملائنا، مع الحفاظ على صحة الإنسان.</p><p>أولويتنا الأولى هي الاستفادة من التقنيات المتقدمة وخطوط الإنتاج الجديدة لإنتاج سريع وعالي الجودة. ونؤمن بأن أهم واجباتنا هو رضا العملاء، وأن سر نجاحنا هو استمرارية خدماتنا.</p></div></section>
+    <div class="about-end rv"><p class="about-close">نبحث عن عملاء ومستوردين في جميع أنحاء العالم.</p><p>أخبرنا باحتياجاتك وعروضك وتوقعاتك، ونتمنى أن نبدأ معك شراكة تجارية طويلة.</p>
+      <div class="about-go"><a href="#contact" class="quote-btn">اطلب عرض سعر</a><a href="#botanicals" class="ghost-btn">تصفح منتجاتنا <span class="arrow">←</span></a></div>
+    </div>
+  </div>
+</div>
+<div id="cursor-ring" class="cursor-ring"></div>
+
+<script>
+const FIELD_FRAMES = (window.innerWidth / window.innerHeight < 0.68 ? [
+      "assets/hero/sunrise/tall/001.avif", "assets/hero/sunrise/tall/002.avif", "assets/hero/sunrise/tall/003.avif", "assets/hero/sunrise/tall/004.avif", "assets/hero/sunrise/tall/005.avif", "assets/hero/sunrise/tall/006.avif",
+      "assets/hero/sunrise/tall/007.avif", "assets/hero/sunrise/tall/008.avif", "assets/hero/sunrise/tall/009.avif", "assets/hero/sunrise/tall/010.avif", "assets/hero/sunrise/tall/011.avif", "assets/hero/sunrise/tall/012.avif",
+      "assets/hero/sunrise/tall/013.avif", "assets/hero/sunrise/tall/014.avif", "assets/hero/sunrise/tall/015.avif", "assets/hero/sunrise/tall/016.avif", "assets/hero/sunrise/tall/017.avif", "assets/hero/sunrise/tall/018.avif",
+      "assets/hero/sunrise/tall/019.avif", "assets/hero/sunrise/tall/020.avif", "assets/hero/sunrise/tall/021.avif", "assets/hero/sunrise/tall/022.avif", "assets/hero/sunrise/tall/023.avif", "assets/hero/sunrise/tall/024.avif",
+      "assets/hero/sunrise/tall/025.avif", "assets/hero/sunrise/tall/026.avif", "assets/hero/sunrise/tall/027.avif", "assets/hero/sunrise/tall/028.avif"] : [
+      "assets/hero/sunrise/wide/001.avif", "assets/hero/sunrise/wide/002.avif", "assets/hero/sunrise/wide/003.avif", "assets/hero/sunrise/wide/004.avif", "assets/hero/sunrise/wide/005.avif", "assets/hero/sunrise/wide/006.avif",
+      "assets/hero/sunrise/wide/007.avif", "assets/hero/sunrise/wide/008.avif", "assets/hero/sunrise/wide/009.avif", "assets/hero/sunrise/wide/010.avif", "assets/hero/sunrise/wide/011.avif", "assets/hero/sunrise/wide/012.avif",
+      "assets/hero/sunrise/wide/013.avif", "assets/hero/sunrise/wide/014.avif", "assets/hero/sunrise/wide/015.avif", "assets/hero/sunrise/wide/016.avif", "assets/hero/sunrise/wide/017.avif", "assets/hero/sunrise/wide/018.avif",
+      "assets/hero/sunrise/wide/019.avif", "assets/hero/sunrise/wide/020.avif", "assets/hero/sunrise/wide/021.avif", "assets/hero/sunrise/wide/022.avif", "assets/hero/sunrise/wide/023.avif", "assets/hero/sunrise/wide/024.avif",
+      "assets/hero/sunrise/wide/025.avif", "assets/hero/sunrise/wide/026.avif", "assets/hero/sunrise/wide/027.avif", "assets/hero/sunrise/wide/028.avif"]);
+document.addEventListener('DOMContentLoaded', () => {
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- split the wordmark into masked letters --- */
+  const mark = document.querySelector('.wordmark');
+  if (mark) {
+    const text = mark.textContent.trim();
+    mark.innerHTML = '';
+    [...text].forEach((char, i) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'letter-wrapper';
+      const inner = document.createElement('span');
+      inner.className = 'letter-inner';
+      inner.textContent = char === ' ' ? ' ' : char;
+      inner.style.animationDelay = (5.6 + i * 0.075) + 's';
+      wrap.appendChild(inner);
+      mark.appendChild(wrap);
+    });
+  }
+
+  /* --- split the headline into masked words, keeping <em> --- */
+  const title = document.querySelector('.hero-title');
+  if (title) {
+    const parts = title.innerHTML.split(/(\s+|<br\s*\/?>)/i);
+    title.innerHTML = '';
+    let w = 0;
+    parts.forEach(part => {
+      if (part.trim() === '') {
+        title.appendChild(document.createTextNode(' '));
+      } else if (part.toLowerCase().startsWith('<br')) {
+        title.appendChild(document.createElement('br'));
+      } else {
+        const wrap = document.createElement('span');
+        wrap.className = 'word-wrapper';
+        const inner = document.createElement('span');
+        inner.className = 'word-inner';
+        inner.innerHTML = part;
+        inner.style.animationDelay = (2.6 + w * 0.085) + 's';
+        w++;
+        wrap.appendChild(inner);
+        title.appendChild(wrap);
+      }
+    });
+  }
+
+  /* --- scroll: progress, nav state, hero furniture, stage dimming --- */
+  const stage = document.getElementById('stage');
+  const heroH = () => { const h = document.querySelector('.hero'); return h ? h.offsetHeight : 0; };
+  const nav = document.getElementById('nav');
+  const furniture = document.getElementById('furniture');
+  const progress = document.getElementById('progress');
+
+  let ticking = false;
+  const onScroll = () => {
+    /* sy, never window.scrollY: the bar, the nav and the stage used to read
+       the raw position while the scenes read the eased one, so a wheel notch
+       moved them a hundred pixels in a single frame while the film drifted in
+       behind. one number, one clock. */
+    const y = sy;
+    const vh = window.innerHeight;
+    const doc = document.documentElement.scrollHeight - vh;
+
+    progress.style.transform = 'scaleX(' + (doc > 0 ? y / doc : 0) + ')';
+    nav.classList.toggle('stuck', y > vh * 0.35);
+    furniture.classList.toggle('gone', y > vh * 0.25);
+
+    /* the film used to be faded out here, over a single viewport. the hero
+       is two and a half viewports long now and runs that handover itself;
+       two places writing one element only fought each other. */
+    if (window.__pollen) window.__pollen(y < heroH());
+
+    driveLoads();
+    driveHero();
+    driveField();
+    driveFilm();
+    driveNav();
+    ticking = false;
+  };
+  /* the scenes were driven straight off the scroll position, so they moved
+     exactly as much as the wheel did and every notch of it was a visible
+     step. this number chases the scroll instead of matching it — it lags,
+     catches up and settles, which is what gives a camera move weight. */
+  /* the page scrolls natively; this is what the SCENES are driven from. it
+     chases the real position rather than matching it, so a wheel notch does
+     not move the film a hundred pixels in one frame — it lags, catches up and
+     settles, which is what gives a camera move weight.
+
+     eased per second, not per frame: at a fixed amount of the remaining gap
+     per frame the film settles in a fixed number of frames, so it takes twice
+     as long in real time on a machine running at 30fps as at 60 — slowest
+     exactly where the page is already struggling.
+
+     SMOOTH is true only when the wheel is being taken over below, in which
+     case the number is already eased and damping it twice only puts the
+     scenes behind everything else. */
+  let sy = window.scrollY, ty = sy, raf = 0, glideLast = 0;
+  let SMOOTH = false;
+  const glide = (now) => {
+    if (SMOOTH) sy = ty;
+    else {
+      const dt = glideLast ? Math.min(now - glideLast, 64) : 16.67;
+      sy += (ty - sy) * (1 - Math.pow(1 - 0.22, dt / 16.67));
+    }
+    glideLast = now;
+    if (Math.abs(ty - sy) < 0.08) sy = ty;
+    ticking = true; onScroll();
+    if (sy !== ty) raf = requestAnimationFrame(glide);
+    else { raf = 0; glideLast = 0; }
+  };
+  const requestScroll = () => {
+    ty = window.scrollY;
+    if (!raf) raf = requestAnimationFrame(glide);
+  };
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+
+  /* ============================================================
+     SMOOTH SCROLL — the wheel stops moving the page. it moves a
+     number, that number is eased, and the page is put where the
+     eased number says. so the text, the pinned scenes, the bar and
+     the film all move off one value at one speed.
+
+     the page position itself is what gets smoothed, rather than the
+     content being translated inside a fixed wrapper: position:sticky
+     does not work inside a transformed ancestor, and every scene in
+     this page is a sticky pin.
+
+     touch is left alone. a phone's own momentum scrolling is better
+     than anything this could do, and fighting it feels awful.
+
+     ---- OFF BY DEFAULT ----
+     taking the wheel means owning every way a wheel can behave, and the
+     browsers do not agree on any of it. this cost, in order: a snap-back
+     from scroll events that arrive frames late, a dead wheel where deltaY
+     is counted in lines rather than pixels, and a reversed one. none of
+     them were reproducible in the one browser available to test in, which
+     is the real problem — each was found by the person using the site.
+
+     none of it was buying much either. the stepping that started this was
+     the bar and the scenes reading the raw scroll while the film read an
+     eased one; that is the "one clock" fix below and it does not need the
+     wheel. native scrolling cannot scroll the wrong way, cannot go dead,
+     and cannot fight the page back.
+
+     set SMOOTH_SCROLL to true to put it back — it is intact, and it works
+     in chrome.
+     ============================================================ */
+  const SMOOTH_SCROLL = false;
+  if (SMOOTH_SCROLL && !reduced && window.matchMedia('(pointer: fine)').matches) {
+    SMOOTH = true;
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    /* a fixed duration with an exponential ease-out, restarted from wherever
+       the page currently is each time the wheel moves. this is the curve the
+       reference sites use and the reason they feel both immediate and heavy:
+       easeOutExpo puts ninety per cent of the distance in the first third of
+       the time, so your hand is answered at once, and spends the rest of the
+       duration settling, which is the part you read as smooth.
+
+       an exponential decay per frame cannot do both — whatever constant makes
+       the start quick also makes the tail short. */
+    const DUR = 900;             // ms from a wheel notch to a full stop
+    const WHEEL = 1.0;           // a notch moves as far as it always did
+    const ease = (t) => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+    let cur = window.scrollY, dest = cur, from = cur, t0 = 0, running = false;
+
+    const limit = () => document.documentElement.scrollHeight - window.innerHeight;
+    const clamp = (v) => Math.max(0, Math.min(limit(), v));
+
+    /* every position we put the page at, kept for a few frames. a scroll
+       event does not arrive in the frame that caused it — measured, it can
+       report a position 500px behind where the animation has already got to.
+       comparing it against the current position therefore reads our own
+       movement as somebody else scrolling, and the guard below would reset
+       the animation to that stale value: the page snapped back, and the
+       target was lost. a value we wrote recently is ours, however late it
+       shows up. */
+    const mine = [];
+    const wrote = (v) => { mine.push(v); if (mine.length > 12) mine.shift(); };
+    const isMine = (v) => {
+      for (let i = 0; i < mine.length; i++) if (Math.abs(mine[i] - v) < 2) return true;
+      return false;
+    };
+
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / DUR);
+      cur = from + (dest - from) * ease(t);
+      if (t >= 1 || Math.abs(dest - cur) < 0.15) cur = dest;
+      wrote(cur);
+      window.scrollTo(0, cur);
+      running = cur !== dest;
+      if (running) requestAnimationFrame(frame);
+    };
+    // every new input re-aims from where the page is right now, so a flick
+    // mid-glide adds to the movement instead of restarting it from a standstill
+    const start = () => {
+      from = cur; t0 = performance.now();
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    };
+
+    /* a wheel event does not report pixels. it reports a number in whatever
+       unit deltaMode names: pixels (0), LINES (1) or pages (2). chrome sends
+       pixels, about a hundred to a notch. firefox sends lines — three to a
+       notch — so taking deltaY at face value moved the page three pixels per
+       notch there and the wheel looked dead, while the scrollbar, which never
+       comes through here, worked perfectly. */
+    const LINE = 38, PAGE = () => window.innerHeight * 0.88;
+    const pixels = (e) =>
+      e.deltaMode === 1 ? e.deltaY * LINE :
+      e.deltaMode === 2 ? e.deltaY * PAGE() :
+      e.deltaY;
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || (e.target.closest && e.target.closest('.sheet'))) return;                       // pinch-zoom is the browser's
+      e.preventDefault();
+      dest = clamp(dest + pixels(e) * WHEEL);
+      start();
+    }, { passive: false });
+
+    // anything that is not us — the scrollbar, a key, the browser restoring a
+    // position — is the truth, so take it rather than fight it back.
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (isMine(y)) return;
+      cur = dest = y;
+      wrote(y);
+    }, { passive: true });
+
+    // in-page links: aim the same number at the target instead of letting the
+    // browser jump, so a nav click reads as the same movement as a scroll.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      /* href="#" is a placeholder on the links that have no scene yet, and
+         the browser's own behaviour for it is to go to the top of the page —
+         so these have to be stopped before anything else, not returned from. */
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      let y = 0, n = el;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      dest = clamp(y);
+      start();
+    });
+
+    window.addEventListener('resize', () => { cur = dest = clamp(window.scrollY); });
+  }
+
+  /* --- the categories: cards rise as they arrive, the count runs once --- */
+  const botsN = document.querySelector('[data-count]');
+  let botsCounted = false;
+
+  const cats = [...document.querySelectorAll('.cat')];
+  cats.forEach((el, i) => { el.style.transitionDelay = (i * 0.09) + 's'; });
+
+  // the tally runs up once, the first time the catalogue reaches the sky
+  const driveBots = () => {
+    if (!botsN || botsCounted) return;
+    botsCounted = true;
+    if (reduced) { botsN.textContent = '47'; return; }
+    const t0 = performance.now(), dur = 1300;
+    const step = (now) => {
+      const k = Math.min((now - t0) / dur, 1);
+      botsN.textContent = String(Math.round(47 * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* --- the nav follows the film: each link owns a scene --- */
+  const navLinks = [...document.querySelectorAll('.nav-link[data-scene]')];
+  const sceneFor = (name) => name === 'top' ? null : document.getElementById(name);
+
+  const driveNav = () => {
+    if (!navLinks.length) return;
+    const mark = window.innerHeight * 0.42;
+    let active = 'top';
+    /* only some of the links own a scene yet. matching strictly on the one
+       straddling the mark meant that past the last of them nothing matched
+       and this fell back to 'top' — so the whole bottom half of the page lit
+       Home. the last scene you have actually entered is the answer. */
+    navLinks.forEach(l => {
+      const el = sceneFor(l.dataset.scene);
+      if (!el) return;
+      if (el.getBoundingClientRect().top <= mark) active = l.dataset.scene;
+    });
+    navLinks.forEach(l => l.classList.toggle('current', l.dataset.scene === active));
+  };
+
+  /* --- the field: scroll scrubs a frame sequence and warms the whole page ---
+     a <video> cannot be seeked reliably frame by frame, and not at all from a
+     data URI, so the sunrise ships as stills we draw ourselves. --- */
+  const field = document.getElementById('field');
+  const fieldPin = document.getElementById('fieldPin');
+  const canvas = document.getElementById('fieldCanvas');
+  const fieldSky = document.getElementById('fieldSky');
+  const fieldVig = document.getElementById('fieldVig');
+  const fieldGlow = document.getElementById('fieldGlow');
+  const skyProducts = document.getElementById('skyProducts');
+  const fieldLabel = document.getElementById('fieldPlace');
+  const fieldTime = document.getElementById('fieldTime');
+  const topFade = document.querySelector('.top-fade');
+  const root = document.documentElement;
+
+  const FRAME_COUNT = FIELD_FRAMES.length;
+  // a browser from before AVIF: four stills it can read stand in for the run
+  const OLD_BLOOM = ["assets/hero/bloom/b001.webp", "assets/hero/bloom/b038.webp", "assets/hero/bloom/b075.webp", "assets/hero/bloom/b112.webp"];
+  const OLD_FIELD = ["assets/hero/sunrise/f001.webp", "assets/hero/sunrise/f010.webp", "assets/hero/sunrise/f019.webp", "assets/hero/sunrise/f028.webp"];
+  const older = (im, t, set) => { if (im.older) return false; im.older = true; im.src = set[Math.round(t * (set.length - 1))]; return true; };
+  const frames = [];
+  let drawField = null, loadField = null;
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0, lastDrawn = -1;
+
+    const sizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = canvas.clientWidth; ch = canvas.clientHeight;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const paint = (i, alpha) => {
+      const img = frames[i];
+      if (!img || !img.complete || !img.naturalWidth) return false;
+      if (!cw || !ch) sizeCanvas();
+      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      ctx.globalAlpha = 1;
+      return true;
+    };
+
+    let wanted = 0, blend = 0;
+
+    // on a slow machine the exact frame may not have decoded yet. draw the
+    // nearest one that has, so the scene always moves, and let it sharpen as
+    // the rest arrive rather than freezing on whatever was drawn last.
+    const nearestReady = (i) => {
+      const ready = (k) => frames[k] && frames[k].complete && frames[k].naturalWidth;
+      if (ready(i)) return i;
+      for (let d = 1; d < FRAME_COUNT; d++) {
+        if (ready(i - d)) return i - d;
+        if (ready(i + d)) return i + d;
+      }
+      return -1;
+    };
+
+    // twenty-eight photographs across five screens of scroll is a slideshow:
+    // snapping to the nearest one made the sun climb in visible steps. so
+    // carry the fraction between two frames and lay the next one over the
+    // last at that opacity — every scroll pixel gets its own picture, built
+    // from the two it sits between. no extra frames, no extra bytes.
+    const tryPaint = () => {
+      const i = nearestReady(wanted);
+      if (i < 0) return;
+      if (!paint(i)) return;
+      lastDrawn = i;
+      // only blend when the exact frame was the one we wanted; substituting a
+      // neighbour already means the real one has not decoded yet.
+      if (i === wanted && blend > 0.004 && wanted + 1 < FRAME_COUNT) {
+        paint(wanted + 1, blend);
+      }
+    };
+
+    drawField = (p) => {
+      const f = Math.max(0, Math.min(1, p)) * (FRAME_COUNT - 1);
+      wanted = Math.min(FRAME_COUNT - 1, Math.floor(f));
+      blend = f - wanted;
+      tryPaint();
+    };
+
+    FIELD_FRAMES.forEach((src, i) => {
+      const img = new Image();
+      img.decoding = 'async';
+      // a frame that arrives after we asked for it still has to get drawn,
+      // otherwise a fast scroll leaves the canvas stuck on an early frame
+      img.onload = () => { if (lastDrawn !== wanted || i === wanted + 1) tryPaint(); };
+      img.onerror = () => older(img, i / (FRAME_COUNT - 1), OLD_FIELD);
+      frames.push(img);
+    });
+    // requested by the loader below, once the opening has what it needs
+    loadField = () => FIELD_FRAMES.forEach((src, i) => { frames[i].src = src; });
+
+    // resizing the canvas clears it, so repaint straight away rather than
+    // waiting for the next scroll — otherwise the scene goes blank
+    window.addEventListener('resize', () => { sizeCanvas(); lastDrawn = -1; tryPaint(); });
+  }
+
+  // the page's own light, graded from the same number that drives the sun
+  // where an element sits in the document, so a scene can be measured
+  // against the damped scroll rather than against the live viewport
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const docTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+
+  const NIGHT = { ground: [4, 10, 26],  sun: [122, 138, 190] };
+  const MORN  = { ground: [22, 16, 10], sun: [232, 199, 102] };
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = (c) => 'rgb(' + c.join(',') + ')';
+
+  /* a custom property on :root invalidates style for the whole document and
+     makes every rule that reads it recompute — and the ones below are read by
+     full-screen gradients. these were being written eight times a frame, and
+     because the colours are rounded to whole rgb steps most of those writes
+     set the string that was already there. the sky crosses maybe sixty
+     distinct colours over a climb that lasts hundreds of frames; this pays
+     for sixty of them instead of all of them. */
+  const varCache = Object.create(null);
+  const setVar = (name, value) => {
+    if (varCache[name] === value) return;
+    varCache[name] = value;
+    root.style.setProperty(name, value);
+  };
+
+  const NOON = { ground: [26, 22, 17], sun: [244, 226, 168] };
+
+  /* one journey, no cuts: the sun comes up (to SCRUB), then the camera
+     tilts up until nothing is left but sky (to SKY). the sky carries the
+     products, and hands over to the view from directly above. */
+  const SCRUB = 0.387, SKY = 0.515;
+
+  /* a clear sky at first light and at noon — same shape, different colour.
+     every layer that shows sky reads these same three variables, so the
+     seams between the scenes cannot drift apart. */
+  /* the dawn values are sampled straight out of the last sunrise frame —
+     top, middle and horizon — so the drawn sky starts as literally the
+     same colour as the photograph it continues, and the only thing that
+     changes across the climb is the hour. guessing them by eye put a band
+     of near-black navy above a bright morning sky. */
+  const DAWN_SKY = { top: [98, 119, 147], mid: [163, 159, 163], bot: [198, 174, 151] };
+  const NOON_SKY = { top: [44, 96, 168],  mid: [138, 180, 214], bot: [186, 206, 216] };
+  const setSky = (t) => {
+    setVar('--sky-top', rgb(mix(DAWN_SKY.top, NOON_SKY.top, t)));
+    setVar('--sky-mid', rgb(mix(DAWN_SKY.mid, NOON_SKY.mid, t)));
+    setVar('--sky-bot', rgb(mix(DAWN_SKY.bot, NOON_SKY.bot, t)));
+  };
+  setSky(0);
+  const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' +
+                      String(Math.round(m) % 60).padStart(2, '0');
+
+  /* the scene is timed by its own clock rather than by arbitrary scroll
+     fractions: the catalogue arrives at quarter past seven, holds through the middle of
+     the day, and is gone by the time the camera looks down at noon. */
+  const minsAt = (p) => p <= SCRUB ? 292 + (378 - 292) * (p / SCRUB)
+                                   : 378 + (720 - 378) * ((p - SCRUB) / (1 - SCRUB));
+  const atMins = (m) => SCRUB + (1 - SCRUB) * ((m - 378) / (720 - 378));
+  const IN_A = atMins(7 * 60 + 15), IN_B = atMins(7 * 60 + 55);
+  /* the climb used to run on to a view of the estate at noon. the day now
+     leaves the sky at twenty to nine and the film takes the screen: the
+     section is shorter, and p still means what it always did up to there. */
+  const LAST = 0.7;
+  const FILM_IN = 0.64;
+  const clockAt = (p) => p <= SCRUB
+    ? hhmm(292 + (378 - 292) * (p / SCRUB))          // 04:52 -> 06:18, on the ground
+    : hhmm(378 + (718 - 378) * ((p - SCRUB) / (1 - SCRUB)));  // -> 12:00, on the way up
+
+  const CLOCK_OUT = 378 + (718 - 378) * ((FILM_IN - SCRUB) / (1 - SCRUB));
+
+  const driveField = () => {
+    if (!field || !fieldPin) return;
+    const rt = docTop(field) - sy, rb = rt + field.offsetHeight;
+    const span = field.offsetHeight - window.innerHeight;
+    const p = LAST * Math.max(0, Math.min(1, -rt / span));
+    const inView = rt < window.innerHeight && rb > 0;
+
+    // the sunrise plays out over the first stretch, then holds on its last
+    // frame while the camera leaves it behind
+    // and once the climb is over the ground is out of frame: nothing to draw
+    if (drawField && inView && p < SKY) drawField(Math.min(1, p / SCRUB));
+    /* each scene owns the clock only while it is on screen — otherwise the
+       field kept writing noon over the hall's afternoon from off stage */
+    // the clock starts when the day does, not in the opening
+    const clock = fieldTime ? fieldTime.parentElement : null;
+    /* the field now begins a screen early, tucked under the hero's handover,
+       so "in view" starts while the flower is still open — and the clock was
+       appearing over the opening. it starts when the field actually takes the
+       screen, which is the moment its pin reaches the top. */
+    if (clock) clock.style.opacity = rt <= 0 ? '1' : '0';
+    if (fieldTime && inView) fieldTime.textContent = clockAt(p);
+    if (fieldTime && rt > window.innerHeight) {
+      fieldTime.textContent = '04:52';
+      if (fieldLabel) fieldLabel.textContent = 'الفيوم \u00b7 قبل الفجر';
+    }
+    fieldPin.classList.toggle('lit', p > 0.22 && p < SCRUB);
+    if (topFade) topFade.style.opacity = inView ? '0' : '1';
+    if (!inView) return;
+
+    /* the climb. the camera tilts up: the ground slides down out of frame
+       while the sky comes over the top of it. nothing dissolves — one is
+       simply above the other, the way it is when you look up. */
+    const q = Math.max(0, Math.min(1, (p - SCRUB) / (SKY - SCRUB)));
+    const ease = q * q * (3 - 2 * q);
+
+    if (canvas) {
+      canvas.style.transform = 'translateY(' + (108 * ease).toFixed(2) + '%)';
+      canvas.style.filter = 'none';
+      canvas.style.opacity = '1';
+      /* the photograph's top edge is feathered so it can dissolve into the
+         drawn sky during the climb. before the climb there is no sky to
+         dissolve into, and the feather let a pale band show above the
+         night field — so the mask is only worn while it is needed. */
+      /* the feather widens as the camera lifts. the photograph is darker at
+         the top than the bright sky it hands over to, and with a narrow edge
+         that darkness crossed the screen as a dirty band. opened right down
+         to the horizon, only the warm light above the palms is left of it. */
+      const wide = clamp01(ease * 3.2);
+      const m = ease > 0.001
+        ? 'linear-gradient(to bottom,transparent ' + (16 * wide).toFixed(1) + '%,rgba(0,0,0,' +
+          (0.5 - 0.32 * wide).toFixed(2) + ') ' + (32 * wide).toFixed(1) + '%,#000 ' + (58 * wide).toFixed(1) + '%)'
+        : 'none';
+      canvas.style.webkitMaskImage = m;
+      canvas.style.maskImage = m;
+    }
+    // solid from the first step: half-faded, the night showed through behind it
+    if (fieldSky) fieldSky.style.opacity = ease > 0 ? '1' : '0';
+
+    /* nine o'clock: the catalogue rises into the sky, holds through the
+       middle of the day, and clears again before the camera looks down. */
+    /* one slow move under the whole sky act, from the climb to the moment
+       the ground has covered it. it never stops, so the hold in the middle
+       is a pause for reading rather than a frozen frame. */
+    const air = reduced ? 0.5 : clamp01((p - IN_A) / (LAST - IN_A));
+    if (fieldGlow) {
+      fieldGlow.style.opacity = clamp01((ease - 0.55) / 0.45).toFixed(3);
+      fieldGlow.style.transform = 'translate3d(' + (-34 + 68 * air).toFixed(2) + 'vw,' +
+                                  (34 - 62 * air).toFixed(2) + 'vh,0)';
+    }
+
+    if (skyProducts) {
+      // up into the sky, held to be read, and out with the light
+      const on  = clamp01((p - IN_A) / (IN_B - IN_A));
+      const off = clamp01((p - FILM_IN) / (LAST - FILM_IN) / 0.42);
+      skyProducts.style.opacity = (on * (1 - off)).toFixed(3);
+      skyProducts.style.transform = 'translateY(' + ((1 - on) * 7 - off * 9 + 2 - 4 * air).toFixed(2) + 'vh)';
+      skyProducts.classList.toggle('on', on > 0.5 && off < 0.3);
+      if (on > 0.05) { driveBots(); cats.forEach(el => el.classList.add('seen')); }
+    }
+
+    // the scene's vignette belongs to the ground; open sky needs none of it
+    if (fieldVig) fieldVig.style.opacity = (1 - ease).toFixed(3);
+    if (fieldLabel) fieldLabel.textContent = ease > 0.6 ? 'الفيوم \u00b7 من أعلى' : 'الفيوم \u00b7 صباح الحصاد';
+    setSky(ease);
+
+    // night warms to morning on the ground, then flattens to overhead noon
+    const t = Math.max(0, Math.min(1, (p - 0.12) / 0.4));
+    const base = mix(NIGHT.ground, MORN.ground, t);
+    const bsun = mix(NIGHT.sun, MORN.sun, t);
+    setVar('--ground', rgb(mix(base, NOON.ground, ease)));
+    setVar('--sun', rgb(mix(bsun, NOON.sun, ease)));
+  };
+
+
+
+  /* ============================================================
+     THE FILM — a seed is cleaned, then poured, shut and stacked.
+
+     two shots on one canvas. the camera sinks out of the first and into the
+     second, so the seed that falls into the sack is falling from the pile
+     you were just looking at.
+     ============================================================ */
+  const CLIPS = {
+    // a phone gets a tall crop: sharper on its screen, a third of the weight
+    wide: [[
+      "assets/seeds/wide/001.avif", "assets/seeds/wide/002.avif", "assets/seeds/wide/003.avif", "assets/seeds/wide/004.avif", "assets/seeds/wide/005.avif", "assets/seeds/wide/006.avif",
+      "assets/seeds/wide/007.avif", "assets/seeds/wide/008.avif", "assets/seeds/wide/009.avif", "assets/seeds/wide/010.avif", "assets/seeds/wide/011.avif", "assets/seeds/wide/012.avif",
+      "assets/seeds/wide/013.avif", "assets/seeds/wide/014.avif", "assets/seeds/wide/015.avif", "assets/seeds/wide/016.avif", "assets/seeds/wide/017.avif", "assets/seeds/wide/018.avif",
+      "assets/seeds/wide/019.avif", "assets/seeds/wide/020.avif", "assets/seeds/wide/021.avif", "assets/seeds/wide/022.avif", "assets/seeds/wide/023.avif", "assets/seeds/wide/024.avif",
+      "assets/seeds/wide/025.avif", "assets/seeds/wide/026.avif", "assets/seeds/wide/027.avif", "assets/seeds/wide/028.avif", "assets/seeds/wide/029.avif", "assets/seeds/wide/030.avif",
+      "assets/seeds/wide/031.avif", "assets/seeds/wide/032.avif", "assets/seeds/wide/033.avif", "assets/seeds/wide/034.avif", "assets/seeds/wide/035.avif", "assets/seeds/wide/036.avif",
+      "assets/seeds/wide/037.avif", "assets/seeds/wide/038.avif", "assets/seeds/wide/039.avif", "assets/seeds/wide/040.avif", "assets/seeds/wide/041.avif", "assets/seeds/wide/042.avif",
+      "assets/seeds/wide/043.avif", "assets/seeds/wide/044.avif", "assets/seeds/wide/045.avif", "assets/seeds/wide/046.avif", "assets/seeds/wide/047.avif", "assets/seeds/wide/048.avif",
+      "assets/seeds/wide/049.avif", "assets/seeds/wide/050.avif", "assets/seeds/wide/051.avif", "assets/seeds/wide/052.avif", "assets/seeds/wide/053.avif", "assets/seeds/wide/054.avif",
+      "assets/seeds/wide/055.avif", "assets/seeds/wide/056.avif", "assets/seeds/wide/057.avif", "assets/seeds/wide/058.avif", "assets/seeds/wide/059.avif", "assets/seeds/wide/060.avif",
+      "assets/seeds/wide/061.avif", "assets/seeds/wide/062.avif", "assets/seeds/wide/063.avif", "assets/seeds/wide/064.avif", "assets/seeds/wide/065.avif", "assets/seeds/wide/066.avif",
+      "assets/seeds/wide/067.avif", "assets/seeds/wide/068.avif", "assets/seeds/wide/069.avif", "assets/seeds/wide/070.avif", "assets/seeds/wide/071.avif", "assets/seeds/wide/072.avif",
+      "assets/seeds/wide/073.avif", "assets/seeds/wide/074.avif", "assets/seeds/wide/075.avif", "assets/seeds/wide/076.avif", "assets/seeds/wide/077.avif", "assets/seeds/wide/078.avif",
+      "assets/seeds/wide/079.avif", "assets/seeds/wide/080.avif", "assets/seeds/wide/081.avif", "assets/seeds/wide/082.avif", "assets/seeds/wide/083.avif", "assets/seeds/wide/084.avif"], [
+      "assets/pack/wide/001.avif", "assets/pack/wide/002.avif", "assets/pack/wide/003.avif", "assets/pack/wide/004.avif", "assets/pack/wide/005.avif", "assets/pack/wide/006.avif",
+      "assets/pack/wide/007.avif", "assets/pack/wide/008.avif", "assets/pack/wide/009.avif", "assets/pack/wide/010.avif", "assets/pack/wide/011.avif", "assets/pack/wide/012.avif",
+      "assets/pack/wide/013.avif", "assets/pack/wide/014.avif", "assets/pack/wide/015.avif", "assets/pack/wide/016.avif", "assets/pack/wide/017.avif", "assets/pack/wide/018.avif",
+      "assets/pack/wide/019.avif", "assets/pack/wide/020.avif", "assets/pack/wide/021.avif", "assets/pack/wide/022.avif", "assets/pack/wide/023.avif", "assets/pack/wide/024.avif",
+      "assets/pack/wide/025.avif", "assets/pack/wide/026.avif", "assets/pack/wide/027.avif", "assets/pack/wide/028.avif", "assets/pack/wide/029.avif", "assets/pack/wide/030.avif",
+      "assets/pack/wide/031.avif", "assets/pack/wide/032.avif", "assets/pack/wide/033.avif", "assets/pack/wide/034.avif", "assets/pack/wide/035.avif", "assets/pack/wide/036.avif",
+      "assets/pack/wide/037.avif", "assets/pack/wide/038.avif", "assets/pack/wide/039.avif", "assets/pack/wide/040.avif", "assets/pack/wide/041.avif", "assets/pack/wide/042.avif",
+      "assets/pack/wide/043.avif", "assets/pack/wide/044.avif", "assets/pack/wide/045.avif", "assets/pack/wide/046.avif", "assets/pack/wide/047.avif", "assets/pack/wide/048.avif",
+      "assets/pack/wide/049.avif", "assets/pack/wide/050.avif", "assets/pack/wide/051.avif", "assets/pack/wide/052.avif", "assets/pack/wide/053.avif", "assets/pack/wide/054.avif",
+      "assets/pack/wide/055.avif", "assets/pack/wide/056.avif", "assets/pack/wide/057.avif", "assets/pack/wide/058.avif", "assets/pack/wide/059.avif", "assets/pack/wide/060.avif",
+      "assets/pack/wide/061.avif", "assets/pack/wide/062.avif", "assets/pack/wide/063.avif", "assets/pack/wide/064.avif", "assets/pack/wide/065.avif", "assets/pack/wide/066.avif",
+      "assets/pack/wide/067.avif", "assets/pack/wide/068.avif", "assets/pack/wide/069.avif", "assets/pack/wide/070.avif", "assets/pack/wide/071.avif", "assets/pack/wide/072.avif"]],
+    tall: [[
+      "assets/seeds/tall/001.avif", "assets/seeds/tall/002.avif", "assets/seeds/tall/003.avif", "assets/seeds/tall/004.avif", "assets/seeds/tall/005.avif", "assets/seeds/tall/006.avif",
+      "assets/seeds/tall/007.avif", "assets/seeds/tall/008.avif", "assets/seeds/tall/009.avif", "assets/seeds/tall/010.avif", "assets/seeds/tall/011.avif", "assets/seeds/tall/012.avif",
+      "assets/seeds/tall/013.avif", "assets/seeds/tall/014.avif", "assets/seeds/tall/015.avif", "assets/seeds/tall/016.avif", "assets/seeds/tall/017.avif", "assets/seeds/tall/018.avif",
+      "assets/seeds/tall/019.avif", "assets/seeds/tall/020.avif", "assets/seeds/tall/021.avif", "assets/seeds/tall/022.avif", "assets/seeds/tall/023.avif", "assets/seeds/tall/024.avif",
+      "assets/seeds/tall/025.avif", "assets/seeds/tall/026.avif", "assets/seeds/tall/027.avif", "assets/seeds/tall/028.avif", "assets/seeds/tall/029.avif", "assets/seeds/tall/030.avif",
+      "assets/seeds/tall/031.avif", "assets/seeds/tall/032.avif", "assets/seeds/tall/033.avif", "assets/seeds/tall/034.avif", "assets/seeds/tall/035.avif", "assets/seeds/tall/036.avif",
+      "assets/seeds/tall/037.avif", "assets/seeds/tall/038.avif", "assets/seeds/tall/039.avif", "assets/seeds/tall/040.avif", "assets/seeds/tall/041.avif", "assets/seeds/tall/042.avif",
+      "assets/seeds/tall/043.avif", "assets/seeds/tall/044.avif", "assets/seeds/tall/045.avif", "assets/seeds/tall/046.avif", "assets/seeds/tall/047.avif", "assets/seeds/tall/048.avif",
+      "assets/seeds/tall/049.avif", "assets/seeds/tall/050.avif", "assets/seeds/tall/051.avif", "assets/seeds/tall/052.avif", "assets/seeds/tall/053.avif", "assets/seeds/tall/054.avif",
+      "assets/seeds/tall/055.avif", "assets/seeds/tall/056.avif", "assets/seeds/tall/057.avif", "assets/seeds/tall/058.avif", "assets/seeds/tall/059.avif", "assets/seeds/tall/060.avif",
+      "assets/seeds/tall/061.avif", "assets/seeds/tall/062.avif", "assets/seeds/tall/063.avif", "assets/seeds/tall/064.avif", "assets/seeds/tall/065.avif", "assets/seeds/tall/066.avif",
+      "assets/seeds/tall/067.avif", "assets/seeds/tall/068.avif", "assets/seeds/tall/069.avif", "assets/seeds/tall/070.avif", "assets/seeds/tall/071.avif", "assets/seeds/tall/072.avif",
+      "assets/seeds/tall/073.avif", "assets/seeds/tall/074.avif", "assets/seeds/tall/075.avif", "assets/seeds/tall/076.avif", "assets/seeds/tall/077.avif", "assets/seeds/tall/078.avif",
+      "assets/seeds/tall/079.avif", "assets/seeds/tall/080.avif", "assets/seeds/tall/081.avif", "assets/seeds/tall/082.avif", "assets/seeds/tall/083.avif", "assets/seeds/tall/084.avif"], [
+      "assets/pack/tall/001.avif", "assets/pack/tall/002.avif", "assets/pack/tall/003.avif", "assets/pack/tall/004.avif", "assets/pack/tall/005.avif", "assets/pack/tall/006.avif",
+      "assets/pack/tall/007.avif", "assets/pack/tall/008.avif", "assets/pack/tall/009.avif", "assets/pack/tall/010.avif", "assets/pack/tall/011.avif", "assets/pack/tall/012.avif",
+      "assets/pack/tall/013.avif", "assets/pack/tall/014.avif", "assets/pack/tall/015.avif", "assets/pack/tall/016.avif", "assets/pack/tall/017.avif", "assets/pack/tall/018.avif",
+      "assets/pack/tall/019.avif", "assets/pack/tall/020.avif", "assets/pack/tall/021.avif", "assets/pack/tall/022.avif", "assets/pack/tall/023.avif", "assets/pack/tall/024.avif",
+      "assets/pack/tall/025.avif", "assets/pack/tall/026.avif", "assets/pack/tall/027.avif", "assets/pack/tall/028.avif", "assets/pack/tall/029.avif", "assets/pack/tall/030.avif",
+      "assets/pack/tall/031.avif", "assets/pack/tall/032.avif", "assets/pack/tall/033.avif", "assets/pack/tall/034.avif", "assets/pack/tall/035.avif", "assets/pack/tall/036.avif",
+      "assets/pack/tall/037.avif", "assets/pack/tall/038.avif", "assets/pack/tall/039.avif", "assets/pack/tall/040.avif", "assets/pack/tall/041.avif", "assets/pack/tall/042.avif",
+      "assets/pack/tall/043.avif", "assets/pack/tall/044.avif", "assets/pack/tall/045.avif", "assets/pack/tall/046.avif", "assets/pack/tall/047.avif", "assets/pack/tall/048.avif",
+      "assets/pack/tall/049.avif", "assets/pack/tall/050.avif", "assets/pack/tall/051.avif", "assets/pack/tall/052.avif", "assets/pack/tall/053.avif", "assets/pack/tall/054.avif",
+      "assets/pack/tall/055.avif", "assets/pack/tall/056.avif", "assets/pack/tall/057.avif", "assets/pack/tall/058.avif", "assets/pack/tall/059.avif", "assets/pack/tall/060.avif",
+      "assets/pack/tall/061.avif", "assets/pack/tall/062.avif", "assets/pack/tall/063.avif", "assets/pack/tall/064.avif", "assets/pack/tall/065.avif", "assets/pack/tall/066.avif",
+      "assets/pack/tall/067.avif", "assets/pack/tall/068.avif", "assets/pack/tall/069.avif", "assets/pack/tall/070.avif", "assets/pack/tall/071.avif", "assets/pack/tall/072.avif"]]
+  };
+  const film = document.getElementById('film'), filmPin = document.getElementById('filmPin');
+  const FILM_TAIL = 0.8;                 // matches the overlap on .end
+  const DARK_IN = { ground: [0, 0, 0], sun: [206, 178, 120] };
+  const PLAY = [[0.045, 0.455], [0.50, 0.965]], MOVE = [0.475, 0.555];
+  const WHEN = [[0.06, 0.12], [0.145, 0.235], [0.262, 0.36], [0.415, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
+  const SHADED = [0, 1, 1, 0, 1, 1, 1];
+
+  const shots = (() => {
+    const cv = document.getElementById('filmCanvas'), cx = cv.getContext('2d', { alpha: false });
+    const set = CLIPS[window.innerWidth / window.innerHeight < 0.68 ? 'tall' : 'wide'];
+    const STILLS = [
+      ['assets/seeds/still/1.webp', 'assets/seeds/still/2.webp', 'assets/seeds/still/3.webp', 'assets/seeds/still/4.webp'],
+      ['assets/pack/still/1.webp', 'assets/pack/still/2.webp', 'assets/pack/still/3.webp', 'assets/pack/still/4.webp']];
+    let key = '';
+    const clip = set.map((src, c) => {
+      const imgs = [], N = src.length, order = [], still = STILLS[c]; let at = 0, on = false, old = false;
+      // every eighth frame first, so the whole shot is there quickly, then the ones between
+      [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
+      const next = () => {
+        if (at >= N) return;
+        const i = order[at++], im = new Image(); im.src = src[i];
+        im.decode().then(() => { imgs[i] = im; key = ''; requestScroll(); }, () => {
+          // a browser from before this format: a few stills it can read, not a black screen
+          if (old || imgs.some(Boolean)) return;
+          old = true; at = N;
+          still.forEach((s, n) => { const b = new Image(); b.src = s; b.decode().then(() => { imgs[Math.round(n * (N - 1) / (still.length - 1))] = b; key = ''; requestScroll(); }, () => {}); });
+        }).then(next);
+      };
+      return {
+        N, img: (i) => imgs[i],
+        load: () => { if (!on) { on = true; for (let i = 0; i < 6; i++) next(); } },
+        near: (i) => { for (let d = 0; d < N; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; }
+      };
+    });
+    const put = (im, y) => {
+      const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      cx.save(); cx.beginPath(); cx.rect(0, y, W, H); cx.clip();
+      cx.drawImage(im, (W - w) * 0.6, (H - h) * 0.5 + y, w, h); cx.restore();
+    };
+    const fadeDown = (y, h, stops) => {
+      const g = cx.createLinearGradient(0, y, 0, y + h);
+      stops.forEach(([o, a]) => g.addColorStop(o, 'rgba(0,0,0,' + a + ')'));
+      cx.fillStyle = g; cx.fillRect(0, y - 1, cv.width, h + 2);
+    };
+    return {
+      clip,
+      draw: (p) => {
+        const d = Math.min(window.devicePixelRatio || 1, 2);
+        const W = Math.round(cv.clientWidth * d), H = Math.round(cv.clientHeight * d);
+        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; key = ''; }
+        const k = clip.map((c, i) => c.near(Math.round(clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1))));
+        const m = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0])), q = m * m * (3 - 2 * m);
+        const now = k.join() + ':' + Math.round(q * H);
+        if (now === key) return;
+        key = now;
+        cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
+        if (q < 1 && k[0] >= 0) {
+          put(clip[0].img(k[0]), -q * H);
+          if (q > 0) { const h = 0.46 * H * Math.min(1, q * 5); fadeDown(H - q * H - h, h, [[0, 0], [0.62, 0.74], [0.95, 1], [1, 1]]); }
+        }
+        if (q > 0 && k[1] >= 0) {
+          const y = (1 - q) * H;
+          put(clip[1].img(k[1]), y);
+          if (q < 1) fadeDown(y, 0.3 * H * Math.min(1, (1 - q) * 4), [[0, 1], [1, 0]]);
+        }
+      }
+    };
+  })();
+  const filmSteps = [...document.querySelectorAll('.film .step')], filmShade = document.getElementById('filmShade');
+
+  const driveFilm = () => {
+    if (!film || !filmPin) return;
+    const vh = window.innerHeight, rt = docTop(film) - sy, tail = vh * FILM_TAIL;
+    const span = film.offsetHeight - vh - tail;
+    const p = clamp01(-rt / span);
+    // fetched a scene ahead of the scroll, never before
+    if (rt < vh * 2.5) shots.clip[0].load();
+    if (p > 0.16) shots.clip[1].load();
+
+    /* the catalogue goes up, the light goes out of the sky, and before it is
+       quite gone it is coming up on the seed. no black is held between them */
+    const inn = clamp01((-rt / (vh * 0.62) - 0.24) / 0.5), ie = inn * inn * (3 - 2 * inn);
+    const lit = clamp01((-rt / (vh * 0.62) - 0.5) / 0.5);
+    const te = clamp01((-rt - span) / tail / 0.85);
+    filmPin.style.visibility = rt <= 0 && ie > 0 ? 'visible' : 'hidden';
+    filmPin.style.opacity = ie.toFixed(3);
+    if (rt > 0) return;
+    shots.draw(p);
+    document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
+
+    let dark = false;
+    filmSteps.forEach((el, i) => {
+      const on = p >= WHEN[i][0] && p < WHEN[i][1] && te < 0.12;
+      if (on && SHADED[i]) dark = true;
+      if (on) filmShade.classList.toggle('sack', i > 3);
+      el.classList.toggle('on', on);
+    });
+    filmShade.classList.toggle('on', dark);
+    if (topFade) topFade.style.opacity = '0';
+    // twenty to nine in the sky, half past five when the last sack is shut
+    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * p);
+    if (fieldLabel && ie > 0.5) fieldLabel.textContent = p > 0.82 ? 'الفيوم \u00b7 آخر النهار' : 'الفيوم \u00b7 داخل المصنع';
+    // the clock stops with the day, and clears before the form reaches it
+    if (fieldTime) fieldTime.parentElement.style.opacity = te > 0.45 ? '0' : '1';
+    const t = clamp01(ie);
+    setVar('--ground', rgb(mix(NOON.ground, DARK_IN.ground, t)));
+    setVar('--sun', rgb(mix(NOON.sun, DARK_IN.sun, t)));
+  };
+
+  /* --- the quote: written here, sent from the visitor's own mail or phone --- */
+  const ask = document.getElementById('ask');
+  if (ask) ask.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(ask), v = (k) => String(f.get(k) || '').trim();
+    const text = ['مرحبًا، أرجو إرسال عرض سعر.', '', 'المنتج: ' + v('product'), 'شكل المنتج: ' + v('form'),
+      'الكمية: ' + v('quantity'), 'جهة الوصول: ' + v('port')].concat(v('note') ? ['', v('note')] : []).join('\n');
+    if (e.submitter && e.submitter.value === 'wa') window.open('https://wa.me/201007982007?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    else window.location.href = 'mailto:info@herbalforworld.com?subject=' + encodeURIComponent('طلب عرض سعر: ' + v('product')) + '&body=' + encodeURIComponent(text);
+  });
+  /* --- a category opens: its products, the forms, the bags. photos are only asked for here --- */
+  const LINES = {"Leaves":[["ريحان","basil","أوراق 30 مش، أوراق 1 مم، مقطع، مقطع ناعم، بودرة",[["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","كراتين 15 كجم أو أكياس 20 كجم",""]]],["ورق لورا","bay-laurel","",[]],["كرفس","celery","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، بودرة",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["شبت","dill","أوراق 30 مش، 1 مم، أطراف، مقطع، مقطع ناعم، بودرة",[["أوراق","أكياس 10 كجم","5,000 كجم"],["أطراف","كراتين 10 كجم","3,300 كجم"]]],["حشيشة الليمون","lemongrass","من 2 إلى 5 سم، من 5 إلى 10 مم، تقطيع أكياس الشاي",[["من 2 إلى 5 سم","أكياس 12.5 كجم","5,000 كجم"],["من 5 إلى 10 مم","أكياس 12.5 كجم","5,000 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["بردقوش","marjoram","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[["مجروش","أكياس 7 كجم","3,500 كجم"]]],["ملوخية","molokhia","أوراق صحيحة، مقطع، مقطع ناعم، بودرة، بذور",[]],["ورق زيتون","olive-leaf","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[]],["بقدونس","parsley","أوراق",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["نعناع فلفلي","peppermint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["روزماري (إكليل الجبل)","rosemary","أوراق 30 مش، 1 مم، بودرة",[]],["ميرمية","sage","أوراق صحيحة، مقطع، مقطع ناعم، بودرة",[]],["نعناع بلدي","spearmint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["زعتر","thyme","أوراق 30 مش، 1 مم، مجروش، بودرة",[["مجروش","أكياس 5 كجم","2,500 كجم"]]]],"Spices":[["حبهان","cardamom","",[]],["قرفة","cinnamon","أعواد 25 و8 و5 و2 سم، حبيبات، مطحون",[["تقطيع أكياس الشاي أو مجروش","أكياس 20 كجم","6,000 كجم"]]],["قرنفل","cloves","",[]],["كاري","curry","",[]],["ثوم","garlic","شرائح، حبيبات، بودرة",[]],["بودرة ثوم","garlic-powder","بودرة",[]],["زنجبيل","ginger","",[]],["جوزة الطيب","nutmeg","",[]],["بصل","onion","أبيض، أحمر، شرائح، بودرة",[]],["بابريكا","paprika","",[]],["فلفل أحمر","red-pepper","",[]],["كركم","turmeric","",[]]],"Seeds":[["يانسون","anise","بذور، بودرة",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["حبة البركة","black-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كراوية","caraway-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["بذور كرفس","celery-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["بذور بابونج","chamomile-seed","بذور، بودرة",[]],["بذور برسيم","clover-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كزبرة","coriander","بذور، أوراق، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 12.5 كجم","10,000 كجم"],["أوراق","كراتين 10 كجم","3,300 كجم"]]],["كمون","cumin","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["شمر","fennel","صحيح، مكسر، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"],["مكسر","أكياس 25 كجم","12,500 كجم"]]],["حلبة","fenugreek","بذور، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["سمسم","sesame","أبيض، ذهبي، مقشور، مفروز بالألوان",[["بذور","أكياس 25 كجم","12,500 كجم"]]]],"Flowers":[["كالنديولا (أقحوان)","calendula","زهور، بتلات",[["زهور","كراتين 8 كجم","2,640 كجم"],["بتلات","كراتين 5 كجم","1,650 كجم"]]],["زهور البابونج","chamomile-flower","",[]],["شيكوريا","chicory","أوراق صحيحة، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي",[["أوراق","كراتين 5 كجم","1,650 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["كركديه","hibiscus","زهور، مجروش، تقطيع أكياس الشاي",[["زهور","كراتين 10 كجم","3,300 كجم"],["مجروش","كراتين 15 كجم","4,950 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"]]],["عصفر (قرطم)","safflower","",[]]],"Dried":[["ليمون مجفف أسود","black-dried-lemon","",[]],["دوم","doum","",[]],["ليمون","lemon","صحيح، قشر مجروش، قشر بتقطيع أكياس الشاي",[["صحيح","أكياس 15 كجم","7,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"],["قشر مجروش","أكياس 20 كجم","10,000 كجم"]]],["فاصوليا بيضاء","white-beans","صحيح، مجروش",[]],["ليمون مجفف أصفر","yellow-dried-lemon","",[]]]};
+  const LABEL = { Flowers: 'زهور', Leaves: 'أوراق وأعشاب', Seeds: 'بذور', Spices: 'توابل', Dried: 'منتجات مجففة' };
+  const PHOTO = { 'basil': 'assets/products/tile/basil.webp', 'bay-laurel': 'assets/products/tile/bay-laurel.webp', 'celery': 'assets/products/tile/celery.webp', 'dill': 'assets/products/tile/dill.webp', 'lemongrass': 'assets/products/tile/lemongrass.webp', 'marjoram': 'assets/products/tile/marjoram.webp', 'molokhia': 'assets/products/tile/molokhia.webp', 'olive-leaf': 'assets/products/tile/olive-leaf.webp', 'parsley': 'assets/products/tile/parsley.webp', 'peppermint': 'assets/products/tile/peppermint.webp', 'rosemary': 'assets/products/tile/rosemary.webp', 'sage': 'assets/products/tile/sage.webp', 'spearmint': 'assets/products/tile/spearmint.webp', 'thyme': 'assets/products/tile/thyme.webp', 'cardamom': 'assets/products/tile/cardamom.webp', 'cinnamon': 'assets/products/tile/cinnamon.webp', 'cloves': 'assets/products/tile/cloves.webp', 'curry': 'assets/products/tile/curry.webp', 'garlic': 'assets/products/tile/garlic.webp', 'garlic-powder': 'assets/products/tile/garlic-powder.webp', 'ginger': 'assets/products/tile/ginger.webp', 'nutmeg': 'assets/products/tile/nutmeg.webp', 'onion': 'assets/products/tile/onion.webp', 'paprika': 'assets/products/tile/paprika.webp', 'red-pepper': 'assets/products/tile/red-pepper.webp', 'turmeric': 'assets/products/tile/turmeric.webp', 'anise': 'assets/products/tile/anise.webp', 'black-seed': 'assets/products/tile/black-seed.webp', 'caraway-seed': 'assets/products/tile/caraway-seed.webp', 'celery-seed': 'assets/products/tile/celery-seed.webp', 'chamomile-seed': 'assets/products/tile/chamomile-seed.webp', 'clover-seed': 'assets/products/tile/clover-seed.webp', 'coriander': 'assets/products/tile/coriander.webp', 'cumin': 'assets/products/tile/cumin.webp', 'fennel': 'assets/products/tile/fennel.webp', 'fenugreek': 'assets/products/tile/fenugreek.webp', 'sesame': 'assets/products/tile/sesame.webp', 'calendula': 'assets/products/tile/calendula.webp', 'chamomile-flower': 'assets/products/tile/chamomile-flower.webp', 'chicory': 'assets/products/tile/chicory.webp', 'hibiscus': 'assets/products/tile/hibiscus.webp', 'safflower': 'assets/products/tile/safflower.webp', 'black-dried-lemon': 'assets/products/tile/black-dried-lemon.webp', 'doum': 'assets/products/tile/doum.webp', 'lemon': 'assets/products/tile/lemon.webp', 'white-beans': 'assets/products/tile/white-beans.webp', 'yellow-dried-lemon': 'assets/products/tile/yellow-dried-lemon.webp' };
+  const sheet = document.getElementById('sheet'), sheetTabs = document.getElementById('sheetTabs'), sheetGrid = document.getElementById('sheetGrid');
+  const about = document.getElementById('about'), rest = [...document.body.children].filter(el => el !== sheet && el !== about && el.tagName !== 'SCRIPT' && !/cursor/.test(el.id));
+  let opener = null;
+  const fill = (k) => {
+    document.getElementById('sheetName').textContent = LABEL[k];
+    sheetTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    sheetGrid.innerHTML = LINES[k].map(([name, pic, forms, packs]) =>
+      '<a class="item" href="#contact" data-name="' + name + '"><div class="item-shot">' + (pic ? '<img src="' + PHOTO[pic] + '" alt="' + name + '" width="600" height="400" loading="lazy">' : '<i aria-hidden="true">' + name[0] + '</i>') +
+      '</div><div><h3>' + name + '</h3>' + (forms ? '<p>' + forms + '</p>' : '') +
+      (packs.length ? '<dl>' + packs.map(([a, b, c]) => '<div><dt>' + a + '، ' + b + '</dt><dd>' + c + '</dd></div>').join('') + '</dl>' : '') +
+      '<span class="item-ask">اطلب السعر</span></div></a>').join('');
+    sheet.scrollTop = 0;
+  };
+  const shut = (box) => {
+    box.classList.remove('on'); rest.forEach(el => { el.inert = false; });
+    setTimeout(() => { box.hidden = true; }, 350);
+    if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+  };
+  sheetTabs.innerHTML = Object.keys(LINES).map(k => '<button type="button" data-k="' + k + '">' + LABEL[k].replace('&', '&amp;') + '</button>').join('');
+  sheetTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fill(b.dataset.k); });
+  [sheet, about].forEach(box => {
+    box.querySelector('.sheet-x').addEventListener('click', () => shut(box));
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') shut(box); });
+  });
+  const seen = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { root: about, rootMargin: '0px 0px -8% 0px' });
+  about.querySelectorAll('.rv').forEach(el => seen.observe(el));
+  about.querySelectorAll('.about-go a').forEach(a => a.addEventListener('click', () => { opener = null; shut(about); }));
+  sheetGrid.addEventListener('click', e => {
+    const a = e.target.closest('.item'); if (!a) return;      // the link itself then travels to the form
+    ask.elements.product.value = a.dataset.name; opener = null; shut(sheet);
+  });
+  const open = (e, el, box) => {
+    e.preventDefault(); e.stopPropagation();
+    opener = el; if (box === sheet) fill(el.dataset.cat); else { box.hidden = false; const to = document.getElementById('about-' + el.dataset.about); box.scrollTop = 0; if (to) box.scrollTop = to.getBoundingClientRect().top - box.getBoundingClientRect().top; }
+    box.hidden = false; rest.forEach(x => { x.inert = true; });
+    requestAnimationFrame(() => box.classList.add('on')); box.querySelector('.sheet-x').focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-cat],[data-about]').forEach(a => {
+    const box = 'about' in a.dataset ? about : sheet;
+    a.addEventListener('click', e => open(e, a, box));
+    a.addEventListener('keydown', e => { if (e.key === ' ') open(e, a, box); });
+  });
+
+  /* --- the hero hands its colour to the field ---
+     the opening was a neutral near-black while the field starts on the deep
+     blue of a sky before dawn, so the join between them was a step. the
+     hero now grades toward that blue as it leaves, and its glow goes with it. */
+  const hero = document.querySelector('.hero');
+  const heroStage = document.querySelector('.stage');
+  const heroInner = document.querySelector('.hero-inner');
+
+  /* ---- the bloom, scrubbed ------------------------------------------
+     the flower is not played, it is scrubbed: the scroll is the hand on it.
+     down opens it, up closes it, and it stops exactly where you do.
+
+     a hundred and twelve frames, chosen so each one moves the petals about
+     as much as the last, and never blended. laying two of them over each
+     other works for a sky, but a petal has a hard edge and two positions of
+     it at once is a double image. */
+  /* written out in full rather than built from a counter: the preview
+     build inlines every asset it can find a path to, and a path that
+     only exists once the page is running is not one it can find. */
+  const bloomFrames = (window.innerWidth / window.innerHeight < 0.68 ? [
+      "assets/hero/bloom/tall/001.avif", "assets/hero/bloom/tall/002.avif", "assets/hero/bloom/tall/003.avif", "assets/hero/bloom/tall/004.avif", "assets/hero/bloom/tall/005.avif", "assets/hero/bloom/tall/006.avif",
+      "assets/hero/bloom/tall/007.avif", "assets/hero/bloom/tall/008.avif", "assets/hero/bloom/tall/009.avif", "assets/hero/bloom/tall/010.avif", "assets/hero/bloom/tall/011.avif", "assets/hero/bloom/tall/012.avif",
+      "assets/hero/bloom/tall/013.avif", "assets/hero/bloom/tall/014.avif", "assets/hero/bloom/tall/015.avif", "assets/hero/bloom/tall/016.avif", "assets/hero/bloom/tall/017.avif", "assets/hero/bloom/tall/018.avif",
+      "assets/hero/bloom/tall/019.avif", "assets/hero/bloom/tall/020.avif", "assets/hero/bloom/tall/021.avif", "assets/hero/bloom/tall/022.avif", "assets/hero/bloom/tall/023.avif", "assets/hero/bloom/tall/024.avif",
+      "assets/hero/bloom/tall/025.avif", "assets/hero/bloom/tall/026.avif", "assets/hero/bloom/tall/027.avif", "assets/hero/bloom/tall/028.avif", "assets/hero/bloom/tall/029.avif", "assets/hero/bloom/tall/030.avif",
+      "assets/hero/bloom/tall/031.avif", "assets/hero/bloom/tall/032.avif", "assets/hero/bloom/tall/033.avif", "assets/hero/bloom/tall/034.avif", "assets/hero/bloom/tall/035.avif", "assets/hero/bloom/tall/036.avif",
+      "assets/hero/bloom/tall/037.avif", "assets/hero/bloom/tall/038.avif", "assets/hero/bloom/tall/039.avif", "assets/hero/bloom/tall/040.avif", "assets/hero/bloom/tall/041.avif", "assets/hero/bloom/tall/042.avif",
+      "assets/hero/bloom/tall/043.avif", "assets/hero/bloom/tall/044.avif", "assets/hero/bloom/tall/045.avif", "assets/hero/bloom/tall/046.avif", "assets/hero/bloom/tall/047.avif", "assets/hero/bloom/tall/048.avif",
+      "assets/hero/bloom/tall/049.avif", "assets/hero/bloom/tall/050.avif", "assets/hero/bloom/tall/051.avif", "assets/hero/bloom/tall/052.avif", "assets/hero/bloom/tall/053.avif", "assets/hero/bloom/tall/054.avif",
+      "assets/hero/bloom/tall/055.avif", "assets/hero/bloom/tall/056.avif", "assets/hero/bloom/tall/057.avif", "assets/hero/bloom/tall/058.avif", "assets/hero/bloom/tall/059.avif", "assets/hero/bloom/tall/060.avif",
+      "assets/hero/bloom/tall/061.avif", "assets/hero/bloom/tall/062.avif", "assets/hero/bloom/tall/063.avif", "assets/hero/bloom/tall/064.avif", "assets/hero/bloom/tall/065.avif", "assets/hero/bloom/tall/066.avif",
+      "assets/hero/bloom/tall/067.avif", "assets/hero/bloom/tall/068.avif", "assets/hero/bloom/tall/069.avif", "assets/hero/bloom/tall/070.avif", "assets/hero/bloom/tall/071.avif", "assets/hero/bloom/tall/072.avif",
+      "assets/hero/bloom/tall/073.avif", "assets/hero/bloom/tall/074.avif", "assets/hero/bloom/tall/075.avif", "assets/hero/bloom/tall/076.avif", "assets/hero/bloom/tall/077.avif", "assets/hero/bloom/tall/078.avif",
+      "assets/hero/bloom/tall/079.avif", "assets/hero/bloom/tall/080.avif", "assets/hero/bloom/tall/081.avif", "assets/hero/bloom/tall/082.avif", "assets/hero/bloom/tall/083.avif", "assets/hero/bloom/tall/084.avif",
+      "assets/hero/bloom/tall/085.avif", "assets/hero/bloom/tall/086.avif", "assets/hero/bloom/tall/087.avif", "assets/hero/bloom/tall/088.avif", "assets/hero/bloom/tall/089.avif", "assets/hero/bloom/tall/090.avif",
+      "assets/hero/bloom/tall/091.avif", "assets/hero/bloom/tall/092.avif", "assets/hero/bloom/tall/093.avif", "assets/hero/bloom/tall/094.avif", "assets/hero/bloom/tall/095.avif", "assets/hero/bloom/tall/096.avif",
+      "assets/hero/bloom/tall/097.avif", "assets/hero/bloom/tall/098.avif", "assets/hero/bloom/tall/099.avif", "assets/hero/bloom/tall/100.avif", "assets/hero/bloom/tall/101.avif", "assets/hero/bloom/tall/102.avif",
+      "assets/hero/bloom/tall/103.avif", "assets/hero/bloom/tall/104.avif", "assets/hero/bloom/tall/105.avif", "assets/hero/bloom/tall/106.avif", "assets/hero/bloom/tall/107.avif", "assets/hero/bloom/tall/108.avif",
+      "assets/hero/bloom/tall/109.avif", "assets/hero/bloom/tall/110.avif", "assets/hero/bloom/tall/111.avif", "assets/hero/bloom/tall/112.avif"] : [
+      "assets/hero/bloom/wide/001.avif", "assets/hero/bloom/wide/002.avif", "assets/hero/bloom/wide/003.avif", "assets/hero/bloom/wide/004.avif", "assets/hero/bloom/wide/005.avif", "assets/hero/bloom/wide/006.avif",
+      "assets/hero/bloom/wide/007.avif", "assets/hero/bloom/wide/008.avif", "assets/hero/bloom/wide/009.avif", "assets/hero/bloom/wide/010.avif", "assets/hero/bloom/wide/011.avif", "assets/hero/bloom/wide/012.avif",
+      "assets/hero/bloom/wide/013.avif", "assets/hero/bloom/wide/014.avif", "assets/hero/bloom/wide/015.avif", "assets/hero/bloom/wide/016.avif", "assets/hero/bloom/wide/017.avif", "assets/hero/bloom/wide/018.avif",
+      "assets/hero/bloom/wide/019.avif", "assets/hero/bloom/wide/020.avif", "assets/hero/bloom/wide/021.avif", "assets/hero/bloom/wide/022.avif", "assets/hero/bloom/wide/023.avif", "assets/hero/bloom/wide/024.avif",
+      "assets/hero/bloom/wide/025.avif", "assets/hero/bloom/wide/026.avif", "assets/hero/bloom/wide/027.avif", "assets/hero/bloom/wide/028.avif", "assets/hero/bloom/wide/029.avif", "assets/hero/bloom/wide/030.avif",
+      "assets/hero/bloom/wide/031.avif", "assets/hero/bloom/wide/032.avif", "assets/hero/bloom/wide/033.avif", "assets/hero/bloom/wide/034.avif", "assets/hero/bloom/wide/035.avif", "assets/hero/bloom/wide/036.avif",
+      "assets/hero/bloom/wide/037.avif", "assets/hero/bloom/wide/038.avif", "assets/hero/bloom/wide/039.avif", "assets/hero/bloom/wide/040.avif", "assets/hero/bloom/wide/041.avif", "assets/hero/bloom/wide/042.avif",
+      "assets/hero/bloom/wide/043.avif", "assets/hero/bloom/wide/044.avif", "assets/hero/bloom/wide/045.avif", "assets/hero/bloom/wide/046.avif", "assets/hero/bloom/wide/047.avif", "assets/hero/bloom/wide/048.avif",
+      "assets/hero/bloom/wide/049.avif", "assets/hero/bloom/wide/050.avif", "assets/hero/bloom/wide/051.avif", "assets/hero/bloom/wide/052.avif", "assets/hero/bloom/wide/053.avif", "assets/hero/bloom/wide/054.avif",
+      "assets/hero/bloom/wide/055.avif", "assets/hero/bloom/wide/056.avif", "assets/hero/bloom/wide/057.avif", "assets/hero/bloom/wide/058.avif", "assets/hero/bloom/wide/059.avif", "assets/hero/bloom/wide/060.avif",
+      "assets/hero/bloom/wide/061.avif", "assets/hero/bloom/wide/062.avif", "assets/hero/bloom/wide/063.avif", "assets/hero/bloom/wide/064.avif", "assets/hero/bloom/wide/065.avif", "assets/hero/bloom/wide/066.avif",
+      "assets/hero/bloom/wide/067.avif", "assets/hero/bloom/wide/068.avif", "assets/hero/bloom/wide/069.avif", "assets/hero/bloom/wide/070.avif", "assets/hero/bloom/wide/071.avif", "assets/hero/bloom/wide/072.avif",
+      "assets/hero/bloom/wide/073.avif", "assets/hero/bloom/wide/074.avif", "assets/hero/bloom/wide/075.avif", "assets/hero/bloom/wide/076.avif", "assets/hero/bloom/wide/077.avif", "assets/hero/bloom/wide/078.avif",
+      "assets/hero/bloom/wide/079.avif", "assets/hero/bloom/wide/080.avif", "assets/hero/bloom/wide/081.avif", "assets/hero/bloom/wide/082.avif", "assets/hero/bloom/wide/083.avif", "assets/hero/bloom/wide/084.avif",
+      "assets/hero/bloom/wide/085.avif", "assets/hero/bloom/wide/086.avif", "assets/hero/bloom/wide/087.avif", "assets/hero/bloom/wide/088.avif", "assets/hero/bloom/wide/089.avif", "assets/hero/bloom/wide/090.avif",
+      "assets/hero/bloom/wide/091.avif", "assets/hero/bloom/wide/092.avif", "assets/hero/bloom/wide/093.avif", "assets/hero/bloom/wide/094.avif", "assets/hero/bloom/wide/095.avif", "assets/hero/bloom/wide/096.avif",
+      "assets/hero/bloom/wide/097.avif", "assets/hero/bloom/wide/098.avif", "assets/hero/bloom/wide/099.avif", "assets/hero/bloom/wide/100.avif", "assets/hero/bloom/wide/101.avif", "assets/hero/bloom/wide/102.avif",
+      "assets/hero/bloom/wide/103.avif", "assets/hero/bloom/wide/104.avif", "assets/hero/bloom/wide/105.avif", "assets/hero/bloom/wide/106.avif", "assets/hero/bloom/wide/107.avif", "assets/hero/bloom/wide/108.avif",
+      "assets/hero/bloom/wide/109.avif", "assets/hero/bloom/wide/110.avif", "assets/hero/bloom/wide/111.avif", "assets/hero/bloom/wide/112.avif"]);
+  /* ---- what loads when ---------------------------------------------
+     everything used to be asked for at once, so the opening competed for
+     the line with photographs that are eight screens away. now the flower
+     goes first, the sunrise follows as soon as the flower is in, and each
+     later scene is fetched a scene ahead of the scroll. arriving somewhere
+     directly (a nav click, a reload half way down) fetches whatever that
+     position needs straight away. */
+  const fetched = {};
+  const once = (k, fn) => { if (!fetched[k]) { fetched[k] = true; fn(); } };
+  let bloomLeft = bloomFrames.length;
+  const bloomDone = () => { if (--bloomLeft === 0) once('field', () => loadField && loadField()); };
+  const driveLoads = () => {
+    const vh = window.innerHeight;
+    if (sy > vh * 0.6) once('field', () => loadField && loadField());
+  };
+
+  let drawBloom = null;
+  {
+    const cv = document.getElementById('bloom');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      const imgs = [];
+      const N = bloomFrames.length;
+      let cw = 0, ch = 0, want = 0, home = 1, dx = 0, dy = 0, sized = false;
+
+      const size = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = cv.clientWidth; ch = cv.clientHeight;
+        if (!cw || !ch) return false;
+        cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        /* where the bud waits while the copy is up. side by side there is
+           room for it on the right; on a narrow screen it waits low, with
+           its tip just under the last button. either way nothing is ever
+           written across it. */
+        dx = dy = 0;
+        if (window.matchMedia('(min-width:1000px)').matches) dx = 0.215 * window.innerWidth;
+        else if (heroInner) {
+          const vh = window.innerHeight;
+          const words = vh * 0.19 + heroInner.offsetHeight + 28;
+          dy = Math.max(0, words - (vh - ch * (1 - 0.43)));
+        }
+        sized = true;
+        return true;
+      };
+      const ready = (k) => imgs[k] && imgs[k].complete && imgs[k].naturalWidth;
+      const nearest = (i) => {
+        if (ready(i)) return i;
+        for (let d = 1; d < N; d++) {
+          if (ready(i - d)) return i - d;
+          if (ready(i + d)) return i + d;
+        }
+        return -1;
+      };
+      const repaint = () => {
+        const i = nearest(want);
+        if (i < 0) return;
+        if (!sized && !size()) return;
+        // the frames are shot on black, so black is what fills the space the
+        // flower leaves when it is off centre — no edge of the frame shows
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(imgs[i], dx * home, dy * home, cw, ch);
+      };
+
+      // p opens it; h is how far it still is from the centre, 1 at rest
+      let last = '';
+      drawBloom = (p, h) => {
+        want = Math.round(clamp01(p) * (N - 1));
+        home = h;
+        const key = want + '|' + h.toFixed(4);
+        if (key === last) return;
+        last = key;
+        repaint();
+      };
+      window.addEventListener('resize', () => { sized = false; repaint(); });
+
+      /* the bud, then every eighth frame, then the gaps between them: the
+         whole opening can be scrubbed as soon as a few are in, and it gets
+         finer from there. */
+      bloomFrames.forEach(() => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { repaint(); bloomDone(); };
+        im.onerror = () => older(im, imgs.indexOf(im) / (N - 1), OLD_BLOOM) || bloomDone();
+        imgs.push(im);
+      });
+      const asked = new Set();
+      [8, 4, 2, 1].forEach(step => {
+        for (let i = 0; i < N; i += step) {
+          if (asked.has(i)) continue;
+          asked.add(i);
+          imgs[i].src = bloomFrames[i];
+        }
+      });
+      // the fonts change how tall the words are, and the bud waits under them
+      if (document.fonts && document.fonts.ready)
+        document.fonts.ready.then(() => { sized = false; repaint(); });
+    }
+  }
+  const HERO_DARK = [8, 7, 14], DAWN_DARK = [4, 10, 26];   // the field's own first colour
+
+  /* the last third of the hero is the handover. the flower finishes opening,
+     then goes with the light — it lifts, loosens and dissolves while the
+     field's own first colour comes up underneath it, so the two scenes are
+     never both sharp at the same moment and there is no edge to catch.
+
+     the copy leaves earlier than the flower, so the seam itself is one image
+     dissolving into another with nothing else moving across it. */
+  const HAND = 0.64;
+  const driveHero = () => {
+    if (!hero) return;
+    const h = hero.offsetHeight;
+    const p = Math.max(0, Math.min(1, sy / Math.max(1, h)));
+
+    /* they share the screen in turn, not in layers. the words go first; the
+       flower comes to the middle as they leave and opens into the space. */
+    const come = clamp01((p - 0.09) / 0.25);
+    if (drawBloom) drawBloom((p - 0.1) / (HAND - 0.1), 1 - come * come * (3 - 2 * come));
+    setVar('--ground', rgb(mix(HERO_DARK, DAWN_DARK, p)));
+
+    const out = Math.max(0, (p - HAND) / (1 - HAND));
+    const oe = out * out * (3 - 2 * out);        // no kink where it begins
+    if (heroStage) {
+      heroStage.style.opacity = (1 - oe).toFixed(3);
+      heroStage.style.transform =
+        'translateY(' + (-13 * oe).toFixed(2) + 'vh) scale(' + (1 + 0.13 * oe).toFixed(4) + ')';
+      heroStage.style.filter = oe > 0.002 ? 'blur(' + (18 * oe).toFixed(1) + 'px)' : 'none';
+    }
+    if (heroInner) {
+      const w = clamp01((p - 0.02) / 0.11);
+      heroInner.style.opacity = (1 - w).toFixed(3);
+      heroInner.style.transform = 'translateY(' + (-6 * w).toFixed(2) + 'vh)';
+      heroInner.style.visibility = w >= 1 ? 'hidden' : 'visible';
+    }
+  };
+
+  /* --- drifting pollen in the brand gradient --- */
+  const cv = document.getElementById('pollen');
+  if (cv) {
+    const ctx = cv.getContext('2d');
+    const TINTS = ['217,58,111', '123,87,199', '55,87,201', '232,208,122'];
+    let motes = [], W = 0, H = 0;
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    const seed = () => {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * DPR; cv.height = H * DPR;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const count = Math.round((W * H) / 24000);
+      motes = Array.from({ length: count }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.4,
+        vy: -(Math.random() * 0.17 + 0.04),
+        vx: (Math.random() - 0.5) * 0.11,
+        a: Math.random() * 0.42 + 0.08,
+        tint: TINTS[(Math.random() * TINTS.length) | 0],
+        ph: Math.random() * Math.PI * 2
+      }));
+    };
+
+    /* the pollen lives behind the whole page at z-index -1, so it is only
+       ever seen over the hero — but it was clearing a full-screen canvas at
+       device resolution and stroking every mote, sixty times a second, for
+       the entire length of the page. millions of pixels a frame, invisible.
+       it now sleeps as soon as the field covers it. */
+    let awake = true;
+    window.__pollen = (on) => {
+      if (on === awake) return;
+      awake = on;
+      // going to sleep mid-drift left the last frame painted on the canvas,
+      // and it sits behind the whole page — those motes showed through every
+      // dark section below as a scatter of dots that never moved.
+      if (on) requestAnimationFrame(draw); else ctx.clearRect(0, 0, W, H);
+    };
+
+    const draw = () => {
+      if (!awake) return;
+      ctx.clearRect(0, 0, W, H);
+      const t = performance.now() * 0.001;
+      for (const m of motes) {
+        m.y += m.vy;
+        m.x += m.vx + Math.sin(t * 0.4 + m.ph) * 0.13;
+        if (m.y < -6) { m.y = H + 6; m.x = Math.random() * W; }
+        if (m.x < -6) m.x = W + 6;
+        if (m.x > W + 6) m.x = -6;
+        const tw = m.a * (0.65 + 0.35 * Math.sin(t * 1.1 + m.ph));
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + m.tint + ',' + tw + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+
+    seed();
+    window.addEventListener('resize', seed);
+    if (reduced) {
+      for (const m of motes) {
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + m.tint + ',' + m.a + ')'; ctx.fill();
+      }
+    } else { draw(); }
+  }
+
+  /* --- custom cursor --- */
+  const ring = document.getElementById('cursor-ring');
+  if (ring && window.matchMedia('(pointer: fine)').matches) {
+    let mx = 0, my = 0, scale = 0, target = 0, raf = 0, last = 0;
+    // the ring sits exactly on the pointer; only its size eases
+    const tick = now => {
+      const dt = last ? Math.min(now - last, 64) : 16.67; last = now;
+      scale += (target - scale) * (1 - Math.pow(0.78, dt / 16.67));
+      const still = Math.abs(target - scale) < 0.003; if (still) scale = target;
+      ring.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%) scale(' + scale + ')';
+      if (still) { raf = 0; last = 0; } else raf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      mx = e.clientX; my = e.clientY; ring.classList.add('active');
+      const over = !!(e.target.closest && e.target.closest('a,button,input,textarea,label,[role=button]'));
+      ring.classList.toggle('expanded', over); target = over ? 1.45 : 1; wake();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { target = 0; wake(); });
+  }
+});
+</script>
+</body>
+</html>
