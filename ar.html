@@ -10,7 +10,7 @@
 <title>هيربال وورلد | أعشاب وتوابل وبذور بالجملة من الفيوم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Outfit:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Outfit:wght@500&display=swap">
 
 <style>
   :root{
@@ -25,8 +25,8 @@
     --muted:rgba(240,237,244,.55);
     --faint:rgba(240,237,244,.32);
     --line:rgba(240,237,244,.12);
-    --serif:'El Messiri','Noto Naskh Arabic','Geeza Pro',serif;
-    --sans:'IBM Plex Sans Arabic','Noto Sans Arabic','Geeza Pro',system-ui,sans-serif;
+    --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+    --sans:'Outfit',ui-sans-serif,system-ui,-apple-system,sans-serif;
     --ease:cubic-bezier(.05,.9,.1,1);
     --ease-out:cubic-bezier(.16,1,.3,1);
   }
@@ -164,7 +164,7 @@
   .nav-links{display:flex;gap:2.75rem;align-items:center;
     animation:soft-in 1s var(--ease) .3s both;}
   .nav-link{
-    font-size:1.03rem;font-weight:400;letter-spacing:.015em;color:rgba(240,237,244,.72);
+    font-size:1.03rem;font-weight:600;letter-spacing:.01em;color:rgba(240,237,244,.92);
     position:relative;padding:.45rem 0;transition:color .3s var(--ease);
   }
   .nav-link::after{
@@ -897,30 +897,6 @@
     .film-copy{top:max(5.7rem,11.5vh);}   /* clear of the seam on the sack below */
     .step{gap:.75rem;} .step .ghost-btn{padding:.8rem 1.4rem;margin-top:.2rem;}
   }
-
-  /* ---------- arabic ---------- */
-  body *{letter-spacing:0 !important;}
-  .hero-title,.field-h,.film h2,.end h2,.sheet h2{line-height:1.28;font-weight:400;}
-  .hero-title{line-height:1.34;} .hero-title em,.field-h em,.end h2 em{font-style:normal;padding:0;}
-  .film h2,.end h2{font-size:clamp(2rem,3.8vw,3.4rem);} .cat-name,.item h3,.about-row h3{font-weight:400;line-height:1.4;}
-  .about p,.about .about-lead{line-height:1.85;} .about .about-close{font-weight:400;line-height:1.4;}
-  .eyebrow,.field-ix,.field-time-l,.chapters-label,.scroll-hint,.scene-label{text-transform:none;font-size:.9rem;}
-  .field-ix{color:rgba(240,237,244,.72);} .hero-sub,.field-note,.film p,.sheet-p{line-height:1.85;}
-  .chapter{font-size:.88rem;} .base-meta{font-size:.82rem;}
-  .nav-link{font-size:1rem;} .nav-link::after{transform-origin:right;}
-  .item dd{text-align:left;} .foot img{margin-right:0;margin-left:auto;}
-  .ghost-btn:hover .arrow,.field-cta:hover .arrow{transform:translateX(-4px);}
-  .field-time{direction:ltr;text-align:right;}
-  .step,.film-copy{text-align:right;} .step .ghost-btn{align-self:flex-start;}
-  /* the flower has no letters in it, so the opening can turn round whole */
-  .hero-motion{scale:-1 1;translate:-100% 0;}
-  .chapters,.scroll-hint{right:auto;left:2.2rem;} .chapters-label{text-align:left;}
-  @media (min-width:1000px){
-    .hero-inner{padding-right:clamp(2.2rem,6vw,7rem);padding-left:42vw;text-align:right;}
-    .furniture .base-meta{left:auto;right:calc(4vw + clamp(2.2rem,6vw,7rem));}
-  }
-  /* the clock has the right side, as over the film, so the words take the left */
-  @media (min-width:761px){ .film-copy{top:max(17vh,7.6rem);} .step{gap:.7rem;} .field-copy{width:44%;margin-right:auto;padding-right:0;padding-left:clamp(1.5rem,4vw,5rem);} .field-h{font-size:clamp(1.9rem,4.1vw,4rem);} .field-note{max-width:44ch;} }
   .cursor-ring{
     position:fixed;top:0;left:0;width:44px;height:44px;
     border:1.5px solid rgba(240,237,244,.42);border-radius:50%;
@@ -955,6 +931,34 @@
     .base-meta,.scroll-hint{display:none;}
     .hero-flower{width:130vw;}
   }
+  .hero-title.set .word-inner{animation:none;opacity:1;transform:none;filter:none;}
+</style>
+<style id="arCss" media="all">
+  :root{--serif:'El Messiri','Noto Naskh Arabic','Geeza Pro',serif;
+    --sans:'IBM Plex Sans Arabic','Noto Sans Arabic','Geeza Pro',system-ui,sans-serif;}
+  /* ---------- arabic ---------- */
+  body *{letter-spacing:0 !important;}
+  .hero-title,.field-h,.film h2,.end h2,.sheet h2{line-height:1.28;font-weight:400;}
+  .hero-title{line-height:1.34;} .hero-title em,.field-h em,.end h2 em{font-style:normal;padding:0;}
+  .film h2,.end h2{font-size:clamp(2rem,3.8vw,3.4rem);} .cat-name,.item h3,.about-row h3{font-weight:400;line-height:1.4;}
+  .about p,.about .about-lead{line-height:1.85;} .about .about-close{font-weight:400;line-height:1.4;}
+  .eyebrow,.field-ix,.field-time-l,.chapters-label,.scroll-hint,.scene-label{text-transform:none;font-size:.9rem;}
+  .field-ix{color:rgba(240,237,244,.72);} .hero-sub,.field-note,.film p,.sheet-p{line-height:1.85;}
+  .chapter{font-size:.88rem;} .base-meta{font-size:.82rem;}
+  .nav-link{font-size:1rem;} .nav-link::after{transform-origin:right;}
+  .item dd{text-align:left;} .foot img{margin-right:0;margin-left:auto;}
+  .ghost-btn:hover .arrow,.field-cta:hover .arrow{transform:translateX(-4px);}
+  .field-time{direction:ltr;text-align:right;}
+  .step,.film-copy{text-align:right;} .step .ghost-btn{align-self:flex-start;}
+  /* the flower has no letters in it, so the opening can turn round whole */
+  .hero-motion{scale:-1 1;translate:-100% 0;}
+  .chapters,.scroll-hint{right:auto;left:2.2rem;} .chapters-label{text-align:left;}
+  @media (min-width:1000px){
+    .hero-inner{padding-right:clamp(2.2rem,6vw,7rem);padding-left:42vw;text-align:right;}
+    .furniture .base-meta{left:auto;right:calc(4vw + clamp(2.2rem,6vw,7rem));}
+  }
+  /* the clock has the right side, as over the film, so the words take the left */
+  @media (min-width:761px){ .film-copy{top:max(17vh,7.6rem);} .step{gap:.7rem;} .field-copy{width:44%;margin-right:auto;padding-right:0;padding-left:clamp(1.5rem,4vw,5rem);} .field-h{font-size:clamp(1.9rem,4.1vw,4rem);} .field-note{max-width:44ch;} }
 </style>
 </head>
 <body>
@@ -1209,12 +1213,21 @@ const FIELD_FRAMES = (window.innerWidth / window.innerHeight < 0.68 ? [
       "assets/hero/sunrise/wide/019.avif", "assets/hero/sunrise/wide/020.avif", "assets/hero/sunrise/wide/021.avif", "assets/hero/sunrise/wide/022.avif", "assets/hero/sunrise/wide/023.avif", "assets/hero/sunrise/wide/024.avif",
       "assets/hero/sunrise/wide/025.avif", "assets/hero/sunrise/wide/026.avif", "assets/hero/sunrise/wide/027.avif", "assets/hero/sunrise/wide/028.avif"]);
 document.addEventListener('DOMContentLoaded', () => {
+  /* both languages are in the page. every word that differs is listed here with
+     its place, found once before anything below moves the elements about */
+  let AR = document.documentElement.lang === 'ar';
+  const WORDS = [[12,"0","Alfayoum · before first light","الفيوم · قبل الفجر"],[17,"0","Home","الرئيسية"],[18,"0","Our Fields","مزارعنا"],[19,"0","Products","منتجاتنا"],[20,"0","Process","الإنتاج"],[21,"0","Packing","التعبئة"],[22,"0","About us","عن الشركة"],[23,"0","Contact","اتصل بنا"],[26,"class","on",null],[26,"aria-current","page",null],[26,"hreflang",null,"en"],[26,"aria-label",null,"English"],[28,"hreflang","ar",null],[28,"aria-label","العربية",null],[28,"class",null,"on"],[28,"aria-current",null,"page"],[29,"0","Request a Quote","اطلب عرض سعر"],[32,"","<span class=\"dot\"><\/span> ISO 22000 · 100% Sampling &amp; Inspection","<span class=\"dot\"><\/span> <bdi>ISO 22000<\/bdi> · فحص وسحب عينات بنسبة 100%"],[35,"","Egyptian herbs, spices and seeds in bulk, from our farms in <em>Fayoum<\/em>.","أعشاب وتوابل وبذور مصرية بالجملة، من مزارعنا في <em>الفيوم<\/em>."],[37,"0","We clean, cut, grind and pack 47 products in our own plant. ","ننظف ونقطع ونطحن ونعبئ 47 منتجًا في مصنعنا. "],[38,"0","Every lot is analysed before it ships","نحلل كل دفعة إنتاج قبل شحنها"],[37,"2"," and can be traced back to the farm.","، ويمكن تتبع مصدرها حتى المزرعة."],[40,"0","See our products ","تصفح منتجاتنا "],[41,"0","→","←"],[42,"0","Ask for a sample","اطلب عينة"],[45,"0","The Harvest","من محاصيلنا"],[47,"0","Hibiscus Flower","زهور الكركديه"],[50,"0","Chamomile Flower","زهور البابونج"],[53,"0","Calendula Flower","زهور الكالنديولا"],[56,"0","Black Seed","حبة البركة"],[59,"0","Molokhia Leaf","أوراق الملوخية"],[62,"0","Caraway Seed","بذور الكراوية"],[66,"0","Drying","التجفيف"],[65,"1",": solar and industrial",": شمسي وصناعي"],[68,"0","20 ft container","حاوية 20 قدمًا"],[67,"1",": 500 bags of anise, 12.5 t",": 500 كيس يانسون، 12.5 طن"],[69,"1"," Scroll"," مرر للأسفل"],[83,"0","Our products","منتجاتنا"],[87,"0","Herbs, spices, seeds and flowers","أعشاب وتوابل وبذور وزهور"],[86,"1",", supplied whole, cut, crushed or ground.","، صحيحة أو مقطعة أو مجروشة أو مطحونة."],[93,"0","Leaves & herbs","أوراق وأعشاب"],[94,"0","14 products","14 منتجًا"],[99,"0","Spices","توابل"],[100,"0","12 products","12 منتجًا"],[105,"0","Seeds","بذور"],[106,"0","11 products","11 منتجًا"],[111,"0","Flowers","زهور"],[112,"0","5 products","5 منتجات"],[117,"0","Dried produce","منتجات مجففة"],[118,"0","5 products","5 منتجات"],[120,"0","Ask for a price ","اطلب السعر "],[121,"0","→","←"],[122,"0","Open a category to see its products, the forms we supply and how we pack them.","اختر أي قسم لترى منتجاته وأشكال توريدها وطرق تعبئتها."],[124,"1"," Our fields"," مزارعنا"],[126,"0","50 hectares of our own, ","50 هكتارًا من مزارعنا، "],[127,"0","and the farms we supervise","ومزارع أخرى تحت إشرافنا"],[128,"0","We grow on our own land in Fayoum and supervise the farms that supply us, so your supply stays steady.","نزرع أرضنا في الفيوم ونشرف على المزارع التي نتعامل معها، لنضمن لك توريدًا مستمرًا."],[129,"0","See our products ","تصفح منتجاتنا "],[130,"0","→","←"],[131,"0","About the company","عن الشركة"],[140,"1"," The process"," عملية الإنتاج"],[142,"0","Cleaning the seed.","تنظيف البذور"],[143,"0","Our cleaning line is designed for anise, fennel and caraway seeds.","خط التنظيف في مصنعنا مصمم لبذور اليانسون والشمر والكراوية."],[144,"0","See the seeds ","شاهد البذور "],[145,"0","→","←"],[147,"1"," Air cleaning"," التنظيف بالهواء"],[149,"0","Dust and lint removed.","إزالة الغبار والشوائب"],[150,"0","A stream of air takes out dust, lint, hair and other light impurities.","يزيل تيار الهواء الغبار والوبر والشعر وغيرها من الشوائب الخفيفة."],[151,"0","Our story ","قصتنا "],[152,"0","→","←"],[154,"1"," Destoner"," فصل الحصى"],[156,"0","Stones removed.","إزالة الحصى"],[157,"0","The destoner separates small stones and other heavy pieces from the seed.","تفصل الماكينة الحصى والشوائب الثقيلة عن البذور."],[158,"0","Ask for a sample ","اطلب عينة "],[159,"0","→","←"],[161,"1"," Anise"," اليانسون"],[163,"0","Clean and ready.","بذور نظيفة وجاهزة"],[164,"0","After cleaning, we can grind the seed cold with liquid nitrogen, blend it, or sterilise it with dry steam.","بعد التنظيف يمكننا طحن البذور على البارد بالنيتروجين السائل، أو خلطها، أو تعقيمها بالبخار الجاف."],[165,"0","See the herbs ","شاهد الأعشاب "],[166,"0","→","←"],[168,"1"," Packing"," التعبئة"],[170,"0","Packed to your order.","تعبئة حسب طلبك"],[171,"0","Whole, crushed or ground. We pack anise in 25 kg bags, 500 bags to a 20 ft container. Small packages are also available.","صحيح أو مجروش أو مطحون. نعبئ اليانسون في أكياس وزن 25 كجم، بواقع 500 كيس للحاوية 20 قدمًا. وتتوفر أيضًا عبوات صغيرة."],[172,"0","Ask for a price ","اطلب السعر "],[173,"0","→","←"],[175,"1"," Metal detection"," كشف المعادن"],[177,"0","Every package checked.","نفحص كل عبوة"],[178,"0","Our detector finds iron as small as 0.4 mm. We sample every package.","يرصد جهاز كشف المعادن أجزاء الحديد حتى حجم 0.4 مم، ونأخذ عينة من كل عبوة."],[179,"0","Our mission ","مهمتنا "],[180,"0","→","←"],[182,"1"," Alfayoum"," الفيوم"],[184,"0","Ready to load.","جاهز للشحن"],[185,"0","Every product ships with its own detailed specification, through the port of Alexandria.","نشحن كل منتج مع مواصفاته التفصيلية، عن طريق ميناء الإسكندرية."],[186,"0","Request a quote ","اطلب عرض سعر "],[187,"0","→","←"],[191,"0","Tell us what you ","أخبرنا بما "],[192,"0","need","تحتاج إليه"],[193,"0","Ask for a price, a sample or a specification. Fill in the form, then send it by email or WhatsApp.","اطلب سعرًا أو عينة أو مواصفات. املأ النموذج، ثم أرسله بالبريد الإلكتروني أو عبر واتساب."],[196,"0","WhatsApp","واتساب"],[198,"","+20 100 798 2007","<bdi dir=\"ltr\">+20 100 798 2007<\/bdi>"],[201,"0","Phone","هاتف"],[203,"","+20 84 276 0459","<bdi dir=\"ltr\">+20 84 276 0459<\/bdi>"],[206,"0","Email","البريد الإلكتروني"],[212,"0","Factory","المصنع"],[213,"0","Aleidami, Ebshaway, Elfayoum, Egypt","الإيدامي، إبشواي، الفيوم، مصر"],[215,"0","Office","المكتب"],[216,"0","Hospital Street, Ebshaway, Elfayoum, Egypt","شارع المستشفى، إبشواي، الفيوم، مصر"],[218,"0","Product","المنتج"],[219,"placeholder","Anise","يانسون"],[221,"value","Anise","يانسون"],[222,"value","Basil","ريحان"],[223,"value","Bay Laurel","ورق لورا"],[224,"value","Black Dried Lemon","ليمون مجفف أسود"],[225,"value","Black Seed","حبة البركة"],[226,"value","Calendula","كالنديولا (أقحوان)"],[227,"value","Caraway Seed","كراوية"],[228,"value","Cardamom","حبهان"],[229,"value","Celery","كرفس"],[230,"value","Celery Seed","بذور كرفس"],[231,"value","Chamomile Flower","زهور البابونج"],[232,"value","Chamomile Seed","بذور بابونج"],[233,"value","Chicory","شيكوريا"],[234,"value","Cinnamon","قرفة"],[235,"value","Clover Seed","بذور برسيم"],[236,"value","Cloves","قرنفل"],[237,"value","Coriander","كزبرة"],[238,"value","Cumin","كمون"],[239,"value","Curry","كاري"],[240,"value","Dill","شبت"],[241,"value","Doum","دوم"],[242,"value","Fennel","شمر"],[243,"value","Fenugreek","حلبة"],[244,"value","Garlic","ثوم"],[245,"value","Garlic Powder","بودرة ثوم"],[246,"value","Ginger","زنجبيل"],[247,"value","Hibiscus","كركديه"],[248,"value","Lemon","ليمون"],[249,"value","Lemongrass","حشيشة الليمون"],[250,"value","Marjoram","بردقوش"],[251,"value","Molokhia","ملوخية"],[252,"value","Nutmeg","جوزة الطيب"],[253,"value","Olive Leaf","ورق زيتون"],[254,"value","Onion","بصل"],[255,"value","Paprika","بابريكا"],[256,"value","Parsley","بقدونس"],[257,"value","Peppermint","نعناع فلفلي"],[258,"value","Red Pepper","فلفل أحمر"],[259,"value","Rosemary","روزماري (إكليل الجبل)"],[260,"value","Safflower","عصفر (قرطم)"],[261,"value","Sage","ميرمية"],[262,"value","Sesame","سمسم"],[263,"value","Spearmint","نعناع بلدي"],[264,"value","Thyme","زعتر"],[265,"value","Turmeric","كركم"],[266,"value","White Beans","فاصوليا بيضاء"],[267,"value","Yellow Dried Lemon","ليمون مجفف أصفر"],[269,"0","Packed","شكل المنتج"],[271,"value","Whole","صحيح"],[272,"0","Whole","صحيح"],[274,"value","Crushed","مجروش"],[275,"0","Crushed","مجروش"],[277,"value","Ground","مطحون"],[278,"0","Ground","مطحون"],[280,"0","Quantity","الكمية"],[281,"placeholder","Tonnes or kg","بالطن أو الكيلوجرام"],[282,"0","Destination","جهة الوصول"],[283,"placeholder","Port or country","الميناء أو الدولة"],[284,"0","Anything else","ملاحظات أخرى"],[287,"0","Send by email","أرسل بالبريد الإلكتروني"],[288,"0","Send on WhatsApp","أرسل عبر واتساب"],[292,"0","Home","الرئيسية"],[293,"0","Our Fields","مزارعنا"],[294,"0","Products","منتجاتنا"],[295,"0","Process","الإنتاج"],[296,"0","Packing","التعبئة"],[297,"0","About us","عن الشركة"],[299,"0","Facebook","فيسبوك"],[300,"0","LinkedIn","لينكد إن"],[304,"aria-label","Close","إغلاق"],[304,"0","Close","إغلاق"],[307,"0","Any product can be packed whole, crushed or ground, or cut to your specification. Quantities are for one 20 ft container. Pictures are for illustration only, so please ask us for a sample.","يمكن تعبئة أي منتج صحيحًا أو مجروشًا أو مطحونًا، أو تقطيعه حسب مواصفاتك. الكميات المذكورة لحاوية واحدة 20 قدمًا. الصور للتوضيح فقط، ويمكنك طلب عينة منا."],[312,"aria-label","Close","إغلاق"],[312,"0","Close","إغلاق"],[316,"alt","Herbs, spices and dried flowers in silver spoons on a dark wooden table","أعشاب وتوابل وزهور مجففة في ملاعق فضية على طاولة خشبية داكنة"],[318,"0","About Us","عن الشركة"],[319,"0","Following our recent merger, Herbal for World is the largest provider of bulk, 100% culinary and botanical ingredients.","بعد عملية الدمج الأخيرة، أصبحت شركة Herbal for World أكبر مورّد بالجملة لمكونات الطهي والمكونات النباتية الطبيعية 100%."],[320,"0","We also offer custom blending and flavour formulation to suit your product.","كما نقدم خدمة الخلط وتركيب النكهات حسب احتياجات منتجك."],[325,"0","Since","منذ"],[326,"0","trusted with herbal production","ثقة في إنتاج الأعشاب"],[329,"0","of the domestic market","من السوق المحلي"],[332,"0","of the export market","من سوق التصدير"],[335,"0","continents","قارات"],[336,"0","with customers in almost every country","عملاؤنا في جميع البلدان تقريبًا"],[338,"0","We serve industrial, food service and retail clients, from family-owned businesses to international corporations. We supply natural and certified organic herbs, spices, vegetables and flavours, and we control every step of the supply line. Our growers around the world are chosen for their commitment to quality and consistency.","نخدم عملاء قطاع الصناعة وخدمات الطعام وتجارة التجزئة، من الشركات العائلية إلى الشركات العالمية. نورّد الأعشاب والتوابل والخضروات والنكهات، الطبيعية منها والعضوية المعتمدة، ونتابع كل خطوة في سلسلة التوريد. ونختار المزارعين الذين نتعامل معهم حول العالم لالتزامهم بالجودة وثباتها."],[339,"0","We are one of the leading manufacturers and processors of herbs and spices, such as dried peppermint and dried thyme. We are located in Fayoum, Egypt.","نحن من الشركات الرائدة في تصنيع الأعشاب والتوابل وتجهيزها، مثل النعناع المجفف والزعتر المجفف. ومقرنا في الفيوم، مصر."],[341,"alt","Anise pouring into a burlap sack in the packing hall","اليانسون ينسكب في جوال خيش داخل صالة التعبئة"],[343,"0","Our Mission","مهمتنا"],[344,"0","Companies have trusted Herbal for World (Elashry) with herbal production since 1973.","تثق الشركات في Herbal for World (العشري) في إنتاج الأعشاب منذ عام 1973."],[345,"0","We work in herbs, spices, medicinal plants and food. The quality and range of our work have made us a leader in Egyptian industry, with 17% of the domestic market and 15% of the export market for organic herbs and herbal products. Our customers are in almost every country on six continents.","نعمل في مجال الأعشاب والتوابل والنباتات الطبية والأغذية. وبفضل جودة أعمالنا وتنوعها أصبحنا من الشركات الرائدة في الصناعة المصرية، بحصة 17% من السوق المحلي و15% من سوق تصدير الأعشاب العضوية والمنتجات العشبية. ويوجد عملاؤنا في جميع بلدان العالم تقريبًا، في ست قارات."],[346,"0","We use the latest technology and equipment in all our herb and spice production, and we employ skilled, dedicated people. Our concern is to give every customer the best quality and taste in organic herbs.","نستخدم أحدث التقنيات والمعدات في إنتاج الأعشاب والتوابل، ونوظف عمالة ماهرة ومخلصة في عملها. وهدفنا أن يحصل كل عميل على أفضل جودة وأفضل طعم للأعشاب العضوية."],[347,"0","Elashry is an active member of the American FAD, ECOA (the Egyptian Center of Organic Agriculture) and the Fair Trade Federation. Our work with the international community has helped us become experts in organic agriculture.","العشري عضو نشط في منظمة FAD الأمريكية، والمركز المصري للزراعة العضوية (ECOA)، واتحاد التجارة العادلة. وقد ساعدنا تعاوننا مع المجتمع الدولي على أن نصبح خبراء في الزراعة العضوية."],[349,"alt","Sunrise over a field in Fayoum","شروق الشمس فوق حقل في الفيوم"],[351,"0","Our Story","قصتنا"],[352,"0","Our story begins in 1977, when the founder of Great Spice entered the retail natural food business.","تبدأ قصتنا عام 1977، حين دخل مؤسس Great Spice مجال تجارة الأغذية الطبيعية بالتجزئة."],[353,"0","As appreciation for natural and organic herbs grew, he became a dedicated, hands-on grower and producer, and learned every step of this long-established trade.","ومع تزايد الإقبال على الأعشاب الطبيعية والعضوية، أصبح مزارعًا ومنتجًا يعمل بيده، وتعلم كل خطوة في هذه المهنة العريقة."],[354,"0","Today that experience and attention to detail live on at Elashry Herbs, the industry leader in natural and organic culinary ingredients, including blending and flavour formulation.","واليوم تستمر هذه الخبرة وهذا الاهتمام بالتفاصيل في شركة العشري للأعشاب، الشركة الرائدة في مكونات الطهي الطبيعية والعضوية، بما في ذلك الخلط وتركيب النكهات."],[355,"0","We control every step of the supply line, from growing to processing, and we guide our suppliers to produce bulk herbs and spices to our exact specifications. Our growers around the world are recognised for both their quality and their consistency.","نتابع كل خطوة في سلسلة التوريد، من الزراعة إلى التصنيع، ونوجّه موردينا لإنتاج الأعشاب والتوابل بالجملة وفق مواصفاتنا الدقيقة. ويُعرف مزارعونا حول العالم بجودة إنتاجهم وثباتها."],[357,"alt","Clean anise seed falling onto the sieve","بذور يانسون نظيفة تتساقط على الغربال"],[359,"0","Our Strategy","استراتيجيتنا"],[360,"0","Our strategy is to keep our present market share and to grow by expanding into international markets.","تقوم استراتيجيتنا على الحفاظ على حصتنا الحالية في السوق، وتحقيق النمو بالتوسع في الأسواق الدولية."],[361,"0","We aim to be the best performer in our markets and the first choice of our customers, while protecting human health.","ونسعى إلى أن نكون الأفضل أداءً والخيار الأول لعملائنا، مع الحفاظ على صحة الإنسان."],[362,"0","Our first priority is to use advanced technology and new production lines for fast, high-quality production. We believe that our most important duty is customer satisfaction, and that the secret of our success is the continuity of our service.","أولويتنا الأولى هي الاستفادة من التقنيات المتقدمة وخطوط الإنتاج الجديدة لإنتاج سريع وعالي الجودة. ونؤمن بأن أهم واجباتنا هو رضا العملاء، وأن سر نجاحنا هو استمرارية خدماتنا."],[364,"0","We are looking for clients and importers all over the world.","نبحث عن عملاء ومستوردين في جميع أنحاء العالم."],[365,"0","Tell us about your needs, offers and expectations. We hope to start a long business partnership with you.","أخبرنا باحتياجاتك وعروضك وتوقعاتك، ونتمنى أن نبدأ معك شراكة تجارية طويلة."],[367,"0","Request a quote","اطلب عرض سعر"],[368,"0","See our products ","تصفح منتجاتنا "],[369,"0","→","←"]];
+  {
+    const all = document.body.querySelectorAll('*');
+    WORDS.forEach(w => { w[0] = all[w[0]]; if (/^\d+$/.test(w[1])) w[0] = w[0].childNodes[w[1]]; });
+  }
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- split the headline into masked words, keeping <em> --- */
   const title = document.querySelector('.hero-title');
-  if (title) {
+  const splitTitle = () => {
+    if (!title) return;
     const parts = title.innerHTML.split(/(\s+|<br\s*\/?>)/i);
     title.innerHTML = '';
     let w = 0;
@@ -1235,7 +1248,8 @@ document.addEventListener('DOMContentLoaded', () => {
         title.appendChild(wrap);
       }
     });
-  }
+  };
+  splitTitle();
 
   /* --- scroll: progress, nav state, hero furniture, stage dimming --- */
   const stage = document.getElementById('stage');
@@ -1679,7 +1693,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fieldTime && inView) fieldTime.textContent = clockAt(p);
     if (fieldTime && rt > window.innerHeight) {
       fieldTime.textContent = '04:52';
-      if (fieldLabel) fieldLabel.textContent = 'الفيوم \u00b7 قبل الفجر';
+      if (fieldLabel) fieldLabel.textContent = (AR ? 'الفيوم \u00b7 قبل الفجر' : 'Alfayoum \u00b7 before first light');
     }
     fieldPin.classList.toggle('lit', p > 0.12 && p < SCRUB);
     if (topFade) topFade.style.opacity = inView ? '0' : '1';
@@ -1738,7 +1752,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // the scene's vignette belongs to the ground; open sky needs none of it
     if (fieldVig) fieldVig.style.opacity = (1 - ease).toFixed(3);
-    if (fieldLabel) fieldLabel.textContent = ease > 0.6 ? 'الفيوم \u00b7 من أعلى' : 'الفيوم \u00b7 صباح الحصاد';
+    if (fieldLabel) fieldLabel.textContent = ease > 0.6 ? (AR ? 'الفيوم \u00b7 من أعلى' : 'Alfayoum \u00b7 overhead') : (AR ? 'الفيوم \u00b7 صباح الحصاد' : 'Alfayoum \u00b7 harvest morning');
     setSky(ease);
 
     // night warms to morning on the ground, then flattens to overhead noon
@@ -1916,7 +1930,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (topFade) topFade.style.opacity = '0';
     // twenty to nine in the sky, half past five when the last sack is shut
     if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * p);
-    if (fieldLabel && ie > 0.5) fieldLabel.textContent = p > 0.82 ? 'الفيوم \u00b7 آخر النهار' : 'الفيوم \u00b7 داخل المصنع';
+    if (fieldLabel && ie > 0.5) fieldLabel.textContent = p > 0.82 ? (AR ? 'الفيوم \u00b7 آخر النهار' : 'Alfayoum \u00b7 end of the day') : (AR ? 'الفيوم \u00b7 داخل المصنع' : 'Alfayoum \u00b7 inside');
     // the clock stops with the day, and clears before the form reaches it
     if (fieldTime) fieldTime.parentElement.style.opacity = te > 0.45 ? '0' : '1';
     const t = clamp01(ie);
@@ -1929,26 +1943,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ask) ask.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(ask), v = (k) => String(f.get(k) || '').trim();
-    const text = ['مرحبًا، أرجو إرسال عرض سعر.', '', 'المنتج: ' + v('product'), 'شكل المنتج: ' + v('form'),
-      'الكمية: ' + v('quantity'), 'جهة الوصول: ' + v('port')].concat(v('note') ? ['', v('note')] : []).join('\n');
+    const text = [(AR ? 'مرحبًا، أرجو إرسال عرض سعر.' : 'Hello HerbalWorld, please send me a quote.'), '', (AR ? 'المنتج: ' : 'Product: ') + v('product'), (AR ? 'شكل المنتج: ' : 'Packed: ') + v('form'),
+      (AR ? 'الكمية: ' : 'Quantity: ') + v('quantity'), (AR ? 'جهة الوصول: ' : 'Destination: ') + v('port')].concat(v('note') ? ['', v('note')] : []).join('\n');
     if (e.submitter && e.submitter.value === 'wa') window.open('https://wa.me/201007982007?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    else window.location.href = 'mailto:info@herbalforworld.com?subject=' + encodeURIComponent('طلب عرض سعر: ' + v('product')) + '&body=' + encodeURIComponent(text);
+    else window.location.href = 'mailto:info@herbalforworld.com?subject=' + encodeURIComponent((AR ? 'طلب عرض سعر: ' : 'Quote request: ') + v('product')) + '&body=' + encodeURIComponent(text);
   });
   /* --- a category opens: its products, the forms, the bags. photos are only asked for here --- */
-  const LINES = {"Leaves":[["ريحان","basil","أوراق 30 مش، أوراق 1 مم، مقطع، مقطع ناعم، بودرة",[["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","كراتين 15 كجم أو أكياس 20 كجم",""]]],["ورق لورا","bay-laurel","",[]],["كرفس","celery","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، بودرة",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["شبت","dill","أوراق 30 مش، 1 مم، أطراف، مقطع، مقطع ناعم، بودرة",[["أوراق","أكياس 10 كجم","5,000 كجم"],["أطراف","كراتين 10 كجم","3,300 كجم"]]],["حشيشة الليمون","lemongrass","من 2 إلى 5 سم، من 5 إلى 10 مم، تقطيع أكياس الشاي",[["من 2 إلى 5 سم","أكياس 12.5 كجم","5,000 كجم"],["من 5 إلى 10 مم","أكياس 12.5 كجم","5,000 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["بردقوش","marjoram","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[["مجروش","أكياس 7 كجم","3,500 كجم"]]],["ملوخية","molokhia","أوراق صحيحة، مقطع، مقطع ناعم، بودرة، بذور",[]],["ورق زيتون","olive-leaf","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[]],["بقدونس","parsley","أوراق",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["نعناع فلفلي","peppermint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["روزماري (إكليل الجبل)","rosemary","أوراق 30 مش، 1 مم، بودرة",[]],["ميرمية","sage","أوراق صحيحة، مقطع، مقطع ناعم، بودرة",[]],["نعناع بلدي","spearmint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["زعتر","thyme","أوراق 30 مش، 1 مم، مجروش، بودرة",[["مجروش","أكياس 5 كجم","2,500 كجم"]]]],"Spices":[["حبهان","cardamom","",[]],["قرفة","cinnamon","أعواد 25 و8 و5 و2 سم، حبيبات، مطحون",[["تقطيع أكياس الشاي أو مجروش","أكياس 20 كجم","6,000 كجم"]]],["قرنفل","cloves","",[]],["كاري","curry","",[]],["ثوم","garlic","شرائح، حبيبات، بودرة",[]],["بودرة ثوم","garlic-powder","بودرة",[]],["زنجبيل","ginger","",[]],["جوزة الطيب","nutmeg","",[]],["بصل","onion","أبيض، أحمر، شرائح، بودرة",[]],["بابريكا","paprika","",[]],["فلفل أحمر","red-pepper","",[]],["كركم","turmeric","",[]]],"Seeds":[["يانسون","anise","بذور، بودرة",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["حبة البركة","black-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كراوية","caraway-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["بذور كرفس","celery-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["بذور بابونج","chamomile-seed","بذور، بودرة",[]],["بذور برسيم","clover-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كزبرة","coriander","بذور، أوراق، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 12.5 كجم","10,000 كجم"],["أوراق","كراتين 10 كجم","3,300 كجم"]]],["كمون","cumin","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["شمر","fennel","صحيح، مكسر، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"],["مكسر","أكياس 25 كجم","12,500 كجم"]]],["حلبة","fenugreek","بذور، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["سمسم","sesame","أبيض، ذهبي، مقشور، مفروز بالألوان",[["بذور","أكياس 25 كجم","12,500 كجم"]]]],"Flowers":[["كالنديولا (أقحوان)","calendula","زهور، بتلات",[["زهور","كراتين 8 كجم","2,640 كجم"],["بتلات","كراتين 5 كجم","1,650 كجم"]]],["زهور البابونج","chamomile-flower","",[]],["شيكوريا","chicory","أوراق صحيحة، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي",[["أوراق","كراتين 5 كجم","1,650 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["كركديه","hibiscus","زهور، مجروش، تقطيع أكياس الشاي",[["زهور","كراتين 10 كجم","3,300 كجم"],["مجروش","كراتين 15 كجم","4,950 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"]]],["عصفر (قرطم)","safflower","",[]]],"Dried":[["ليمون مجفف أسود","black-dried-lemon","",[]],["دوم","doum","",[]],["ليمون","lemon","صحيح، قشر مجروش، قشر بتقطيع أكياس الشاي",[["صحيح","أكياس 15 كجم","7,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"],["قشر مجروش","أكياس 20 كجم","10,000 كجم"]]],["فاصوليا بيضاء","white-beans","صحيح، مجروش",[]],["ليمون مجفف أصفر","yellow-dried-lemon","",[]]]};
-  const LABEL = { Flowers: 'زهور', Leaves: 'أوراق وأعشاب', Seeds: 'بذور', Spices: 'توابل', Dried: 'منتجات مجففة' };
+  const LINES = [{"Leaves":[["Basil","basil","Leaf 30 mesh, leaf 1 mm, cut, fine cut, powder",[["Crushed","10 kg cartons","3,300 kg"],["Tea bag cut","15 kg cartons or 20 kg bags",""]]],["Bay Laurel","bay-laurel","",[]],["Celery","celery","Leaves 30 mesh, 1 mm, cut, fine cut, powder",[["Leaves","10 kg cartons","3,300 kg"]]],["Dill","dill","Leaves 30 mesh, 1 mm, tips, cut, fine cut, powder",[["Leaves","10 kg bags","5,000 kg"],["Tips","10 kg cartons","3,300 kg"]]],["Lemongrass","lemongrass","2–5 cm, 5–10 mm, tea bag cut",[["2–5 cm","12.5 kg bags","5,000 kg"],["5–10 mm","12.5 kg bags","5,000 kg"],["Tea bag cut","20 kg bags","6,000 kg"]]],["Marjoram","marjoram","Leaves 30 mesh, 1 mm, cut, fine cut, crushed, powder",[["Crushed","7 kg bags","3,500 kg"]]],["Molokhia","molokhia","Whole leaf, cut, fine cut, powder, seeds",[]],["Olive Leaf","olive-leaf","Leaf 30 mesh, 1 mm, cut, fine cut, crushed, powder",[]],["Parsley","parsley","Leaves",[["Leaves","10 kg cartons","3,300 kg"]]],["Peppermint","peppermint","Leaves 30 mesh, 1 mm, cut, fine cut, crushed, tea bag cut, powder",[["Leaves","5 kg cartons","1,650 kg"],["Crushed","10 kg cartons","3,300 kg"],["Tea bag cut","20 kg bags","6,000 kg"]]],["Rosemary","rosemary","Leaves 30 mesh, 1 mm, powder",[]],["Sage","sage","Whole leaf, cut, fine cut, powder",[]],["Spearmint","spearmint","Leaves 30 mesh, 1 mm, cut, fine cut, crushed, tea bag cut, powder",[["Leaves","5 kg cartons","1,650 kg"],["Crushed","10 kg cartons","3,300 kg"],["Tea bag cut","20 kg bags","6,000 kg"]]],["Thyme","thyme","Leaves 30 mesh, 1 mm, crushed, powder",[["Crushed","5 kg bags","2,500 kg"]]]],"Spices":[["Cardamom","cardamom","",[]],["Cinnamon","cinnamon","Sticks 25, 8, 5 and 2 cm, granules, ground",[["Tea bag cut or crushed","20 kg bags","6,000 kg"]]],["Cloves","cloves","",[]],["Curry","curry","",[]],["Garlic","garlic","Slices, granules, powder",[]],["Garlic Powder","garlic-powder","Powder",[]],["Ginger","ginger","",[]],["Nutmeg","nutmeg","",[]],["Onion","onion","White, red, slices, powder",[]],["Paprika","paprika","",[]],["Red Pepper","red-pepper","",[]],["Turmeric","turmeric","",[]]],"Seeds":[["Anise","anise","Seed, powder",[["Seed","25 kg bags","12,500 kg"],["Tea bag cut","25 kg bags","15,000 kg"]]],["Black Seed","black-seed","Seed",[["Seed","25 kg bags","12,500 kg"]]],["Caraway Seed","caraway-seed","Whole, ground, tea bag cut",[["Seed","25 kg bags","12,500 kg"],["Tea bag cut","25 kg bags","15,000 kg"]]],["Celery Seed","celery-seed","Whole, ground, tea bag cut",[["Seed","25 kg bags","12,500 kg"]]],["Chamomile Seed","chamomile-seed","Seed, powder",[]],["Clover Seed","clover-seed","Seed",[["Seed","25 kg bags","12,500 kg"]]],["Coriander","coriander","Seed, leaves, ground, tea bag cut",[["Seed","12.5 kg bags","10,000 kg"],["Leaves","10 kg cartons","3,300 kg"]]],["Cumin","cumin","Whole, ground, tea bag cut",[["Seed","25 kg bags","12,500 kg"]]],["Fennel","fennel","Whole, cracked, ground",[["Seed","25 kg bags","12,500 kg"],["Cracked","25 kg bags","12,500 kg"]]],["Fenugreek","fenugreek","Seed, ground",[["Seed","25 kg bags","12,500 kg"]]],["Sesame","sesame","White, golden, hulled, colour sorted",[["Seed","25 kg bags","12,500 kg"]]]],"Flowers":[["Calendula","calendula","Flowers, petals",[["Flowers","8 kg cartons","2,640 kg"],["Petals","5 kg cartons","1,650 kg"]]],["Chamomile Flower","chamomile-flower","",[]],["Chicory","chicory","Whole leaf, cut, fine cut, crushed, tea bag cut",[["Leaves","5 kg cartons","1,650 kg"],["Tea bag cut","20 kg bags","6,000 kg"]]],["Hibiscus","hibiscus","Flowers, crushed, tea bag cut",[["Flowers","10 kg cartons","3,300 kg"],["Crushed","15 kg cartons","4,950 kg"],["Tea bag cut","25 kg bags","12,500 kg"]]],["Safflower","safflower","",[]]],"Dried":[["Black Dried Lemon","black-dried-lemon","",[]],["Doum","doum","",[]],["Lemon","lemon","Whole, peel crushed, peel tea bag cut",[["Whole","15 kg bags","7,500 kg"],["Tea bag cut","25 kg bags","12,500 kg"],["Peel crushed","20 kg bags","10,000 kg"]]],["White Beans","white-beans","Whole, crushed",[]],["Yellow Dried Lemon","yellow-dried-lemon","",[]]]}, {"Leaves":[["ريحان","basil","أوراق 30 مش، أوراق 1 مم، مقطع، مقطع ناعم، بودرة",[["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","كراتين 15 كجم أو أكياس 20 كجم",""]]],["ورق لورا","bay-laurel","",[]],["كرفس","celery","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، بودرة",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["شبت","dill","أوراق 30 مش، 1 مم، أطراف، مقطع، مقطع ناعم، بودرة",[["أوراق","أكياس 10 كجم","5,000 كجم"],["أطراف","كراتين 10 كجم","3,300 كجم"]]],["حشيشة الليمون","lemongrass","من 2 إلى 5 سم، من 5 إلى 10 مم، تقطيع أكياس الشاي",[["من 2 إلى 5 سم","أكياس 12.5 كجم","5,000 كجم"],["من 5 إلى 10 مم","أكياس 12.5 كجم","5,000 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["بردقوش","marjoram","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[["مجروش","أكياس 7 كجم","3,500 كجم"]]],["ملوخية","molokhia","أوراق صحيحة، مقطع، مقطع ناعم، بودرة، بذور",[]],["ورق زيتون","olive-leaf","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، بودرة",[]],["بقدونس","parsley","أوراق",[["أوراق","كراتين 10 كجم","3,300 كجم"]]],["نعناع فلفلي","peppermint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["روزماري (إكليل الجبل)","rosemary","أوراق 30 مش، 1 مم، بودرة",[]],["ميرمية","sage","أوراق صحيحة، مقطع، مقطع ناعم، بودرة",[]],["نعناع بلدي","spearmint","أوراق 30 مش، 1 مم، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي، بودرة",[["أوراق","كراتين 5 كجم","1,650 كجم"],["مجروش","كراتين 10 كجم","3,300 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["زعتر","thyme","أوراق 30 مش، 1 مم، مجروش، بودرة",[["مجروش","أكياس 5 كجم","2,500 كجم"]]]],"Spices":[["حبهان","cardamom","",[]],["قرفة","cinnamon","أعواد 25 و8 و5 و2 سم، حبيبات، مطحون",[["تقطيع أكياس الشاي أو مجروش","أكياس 20 كجم","6,000 كجم"]]],["قرنفل","cloves","",[]],["كاري","curry","",[]],["ثوم","garlic","شرائح، حبيبات، بودرة",[]],["بودرة ثوم","garlic-powder","بودرة",[]],["زنجبيل","ginger","",[]],["جوزة الطيب","nutmeg","",[]],["بصل","onion","أبيض، أحمر، شرائح، بودرة",[]],["بابريكا","paprika","",[]],["فلفل أحمر","red-pepper","",[]],["كركم","turmeric","",[]]],"Seeds":[["يانسون","anise","بذور، بودرة",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["حبة البركة","black-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كراوية","caraway-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","15,000 كجم"]]],["بذور كرفس","celery-seed","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["بذور بابونج","chamomile-seed","بذور، بودرة",[]],["بذور برسيم","clover-seed","بذور",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["كزبرة","coriander","بذور، أوراق، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 12.5 كجم","10,000 كجم"],["أوراق","كراتين 10 كجم","3,300 كجم"]]],["كمون","cumin","صحيح، مطحون، تقطيع أكياس الشاي",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["شمر","fennel","صحيح، مكسر، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"],["مكسر","أكياس 25 كجم","12,500 كجم"]]],["حلبة","fenugreek","بذور، مطحون",[["بذور","أكياس 25 كجم","12,500 كجم"]]],["سمسم","sesame","أبيض، ذهبي، مقشور، مفروز بالألوان",[["بذور","أكياس 25 كجم","12,500 كجم"]]]],"Flowers":[["كالنديولا (أقحوان)","calendula","زهور، بتلات",[["زهور","كراتين 8 كجم","2,640 كجم"],["بتلات","كراتين 5 كجم","1,650 كجم"]]],["زهور البابونج","chamomile-flower","",[]],["شيكوريا","chicory","أوراق صحيحة، مقطع، مقطع ناعم، مجروش، تقطيع أكياس الشاي",[["أوراق","كراتين 5 كجم","1,650 كجم"],["تقطيع أكياس الشاي","أكياس 20 كجم","6,000 كجم"]]],["كركديه","hibiscus","زهور، مجروش، تقطيع أكياس الشاي",[["زهور","كراتين 10 كجم","3,300 كجم"],["مجروش","كراتين 15 كجم","4,950 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"]]],["عصفر (قرطم)","safflower","",[]]],"Dried":[["ليمون مجفف أسود","black-dried-lemon","",[]],["دوم","doum","",[]],["ليمون","lemon","صحيح، قشر مجروش، قشر بتقطيع أكياس الشاي",[["صحيح","أكياس 15 كجم","7,500 كجم"],["تقطيع أكياس الشاي","أكياس 25 كجم","12,500 كجم"],["قشر مجروش","أكياس 20 كجم","10,000 كجم"]]],["فاصوليا بيضاء","white-beans","صحيح، مجروش",[]],["ليمون مجفف أصفر","yellow-dried-lemon","",[]]]}];
+  const LABEL = [{ Flowers: 'Flowers', Leaves: 'Leaves & herbs', Seeds: 'Seeds', Spices: 'Spices', Dried: 'Dried produce' }, { Flowers: 'زهور', Leaves: 'أوراق وأعشاب', Seeds: 'بذور', Spices: 'توابل', Dried: 'منتجات مجففة' }];
   const PHOTO = { 'basil': 'assets/products/tile/basil.webp', 'bay-laurel': 'assets/products/tile/bay-laurel.webp', 'celery': 'assets/products/tile/celery.webp', 'dill': 'assets/products/tile/dill.webp', 'lemongrass': 'assets/products/tile/lemongrass.webp', 'marjoram': 'assets/products/tile/marjoram.webp', 'molokhia': 'assets/products/tile/molokhia.webp', 'olive-leaf': 'assets/products/tile/olive-leaf.webp', 'parsley': 'assets/products/tile/parsley.webp', 'peppermint': 'assets/products/tile/peppermint.webp', 'rosemary': 'assets/products/tile/rosemary.webp', 'sage': 'assets/products/tile/sage.webp', 'spearmint': 'assets/products/tile/spearmint.webp', 'thyme': 'assets/products/tile/thyme.webp', 'cardamom': 'assets/products/tile/cardamom.webp', 'cinnamon': 'assets/products/tile/cinnamon.webp', 'cloves': 'assets/products/tile/cloves.webp', 'curry': 'assets/products/tile/curry.webp', 'garlic': 'assets/products/tile/garlic.webp', 'garlic-powder': 'assets/products/tile/garlic-powder.webp', 'ginger': 'assets/products/tile/ginger.webp', 'nutmeg': 'assets/products/tile/nutmeg.webp', 'onion': 'assets/products/tile/onion.webp', 'paprika': 'assets/products/tile/paprika.webp', 'red-pepper': 'assets/products/tile/red-pepper.webp', 'turmeric': 'assets/products/tile/turmeric.webp', 'anise': 'assets/products/tile/anise.webp', 'black-seed': 'assets/products/tile/black-seed.webp', 'caraway-seed': 'assets/products/tile/caraway-seed.webp', 'celery-seed': 'assets/products/tile/celery-seed.webp', 'chamomile-seed': 'assets/products/tile/chamomile-seed.webp', 'clover-seed': 'assets/products/tile/clover-seed.webp', 'coriander': 'assets/products/tile/coriander.webp', 'cumin': 'assets/products/tile/cumin.webp', 'fennel': 'assets/products/tile/fennel.webp', 'fenugreek': 'assets/products/tile/fenugreek.webp', 'sesame': 'assets/products/tile/sesame.webp', 'calendula': 'assets/products/tile/calendula.webp', 'chamomile-flower': 'assets/products/tile/chamomile-flower.webp', 'chicory': 'assets/products/tile/chicory.webp', 'hibiscus': 'assets/products/tile/hibiscus.webp', 'safflower': 'assets/products/tile/safflower.webp', 'black-dried-lemon': 'assets/products/tile/black-dried-lemon.webp', 'doum': 'assets/products/tile/doum.webp', 'lemon': 'assets/products/tile/lemon.webp', 'white-beans': 'assets/products/tile/white-beans.webp', 'yellow-dried-lemon': 'assets/products/tile/yellow-dried-lemon.webp' };
   const sheet = document.getElementById('sheet'), sheetTabs = document.getElementById('sheetTabs'), sheetGrid = document.getElementById('sheetGrid');
   const about = document.getElementById('about'), rest = [...document.body.children].filter(el => el !== sheet && el !== about && el.tagName !== 'SCRIPT' && !/cursor/.test(el.id));
   let opener = null;
   const fill = (k) => {
-    document.getElementById('sheetName').textContent = LABEL[k];
+    document.getElementById('sheetName').textContent = LABEL[+AR][k];
     sheetTabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-    sheetGrid.innerHTML = LINES[k].map(([name, pic, forms, packs]) =>
+    sheetGrid.innerHTML = LINES[+AR][k].map(([name, pic, forms, packs]) =>
       '<a class="item" href="#contact" data-name="' + name + '"><div class="item-shot">' + (pic ? '<img src="' + PHOTO[pic] + '" alt="' + name + '" width="600" height="400" loading="lazy">' : '<i aria-hidden="true">' + name[0] + '</i>') +
       '</div><div><h3>' + name + '</h3>' + (forms ? '<p>' + forms + '</p>' : '') +
-      (packs.length ? '<dl>' + packs.map(([a, b, c]) => '<div><dt>' + a + '، ' + b + '</dt><dd>' + c + '</dd></div>').join('') + '</dl>' : '') +
-      '<span class="item-ask">اطلب السعر</span></div></a>').join('');
+      (packs.length ? '<dl>' + packs.map(([a, b, c]) => '<div><dt>' + a + (AR ? '، ' : ', ') + b + '</dt><dd>' + c + '</dd></div>').join('') + '</dl>' : '') +
+      (AR ? '<span class="item-ask">اطلب السعر</span></div></a>' : '<span class="item-ask">Ask for a price</span></div></a>')).join('');
     sheet.scrollTop = 0;
   };
   const shut = (box) => {
@@ -1956,7 +1970,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { box.hidden = true; }, 350);
     if (opener) { opener.focus({ preventScroll: true }); opener = null; }
   };
-  sheetTabs.innerHTML = Object.keys(LINES).map(k => '<button type="button" data-k="' + k + '">' + LABEL[k].replace('&', '&amp;') + '</button>').join('');
+  const tabs = () => sheetTabs.innerHTML = Object.keys(LINES[0]).map(k => '<button type="button" data-k="' + k + '">' + LABEL[+AR][k].replace('&', '&amp;') + '</button>').join('');
+  tabs();
   sheetTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fill(b.dataset.k); });
   [sheet, about].forEach(box => {
     box.querySelector('.sheet-x').addEventListener('click', () => shut(box));
@@ -2274,6 +2289,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     document.documentElement.addEventListener('mouseleave', () => { target = 0; wake(); });
   }
+
+  /* --- EN / ع: the words change where they stand, the page stays where it is --- */
+  const arCss = document.getElementById('arCss'), langs = document.querySelectorAll('.lang a');
+  const setLang = (ar) => {
+    if (ar === AR) return;
+    AR = ar;
+    const top = window.scrollY;
+    root.lang = ar ? 'ar' : 'en'; if (ar) root.dir = 'rtl'; else root.removeAttribute('dir');
+    arCss.media = ar ? 'all' : 'not all';
+    document.title = ar ? "هيربال وورلد | أعشاب وتوابل وبذور بالجملة من الفيوم" : "HerbalWorld — Bulk botanicals from Fayoum";
+    WORDS.forEach(([n, k, en, a]) => {
+      const v = ar ? a : en;
+      if (n.nodeType === 3) n.data = v; else if (k === '') n.innerHTML = v; else if (v === null) n.removeAttribute(k); else n.setAttribute(k, v);
+    });
+    if (title) { title.classList.add('set'); splitTitle(); }
+    tabs();
+    window.scrollTo({ top, behavior: 'instant' });
+    window.dispatchEvent(new Event('resize'));
+    onScroll();
+  };
+  const fonts = () => {
+    if (document.getElementById('font2')) return;
+    const l = document.createElement('link'); l.id = 'font2'; l.rel = 'stylesheet'; l.href = AR ? "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Outfit:wght@300;400;500;600&display=swap" : "https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Outfit:wght@500&display=swap";
+    l.onload = () => (AR ? ['300 20px Fraunces', '400 20px Outfit'] : ['400 20px "El Messiri"', '400 20px "IBM Plex Sans Arabic"', '300 20px "IBM Plex Sans Arabic"', '600 20px "IBM Plex Sans Arabic"']).forEach(f => document.fonts.load(f, AR ? 'A' : 'ع'));
+    document.head.appendChild(l);
+  };
+  langs.forEach(a => {
+    ['pointerenter', 'touchstart', 'focus'].forEach(t => a.addEventListener(t, fonts, { passive: true }));
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); fonts(); setLang(a.lang === 'ar');
+      try { history.replaceState(null, '', a.getAttribute('href')); } catch (x) {}      // a refresh or a shared link keeps the language
+    });
+  });
+  // the other language's letters come in once the page is quiet, so the first press is instant too
+  window.addEventListener('load', () => setTimeout(fonts, 4000));
+
 });
 </script>
 </body>
