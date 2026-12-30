@@ -1664,7 +1664,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setVar('--sky-bot', rgb(mix(DAWN_SKY.bot, NOON_SKY.bot, t)));
   };
   setSky(0);
-  const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' +
+  const hhmm = (at) => clockFace(Math.round(at));
+  const clockFace = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' +
                       String(Math.round(m) % 60).padStart(2, '0');
 
   /* the scene is timed by its own clock rather than by arbitrary scroll
@@ -1806,12 +1807,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const CUT = 0.475, LONG = 2.6, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1],
     SEED_END = CUT * LONG / WHOLE, OUT_END = SEED_END + (MOVE[1] - CUT) * AWAY / WHOLE;
   const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
+  let placeOf;
   const storyAt = (() => {
     const n = 600, base = LONG - REST.length * HOLD * HALF / CUT, sum = [0];
     for (let i = 0; i < n; i++) {
       const p = (i + 0.5) / n * CUT;
       sum.push(sum[i] + REST.reduce((w, c) => Math.abs(p - c) < HALF ? w + HOLD * Math.cos((p - c) / HALF * Math.PI / 2) ** 2 : w, base));
     }
+    // the other way about: how far down the scroll a moment of the story belongs
+    placeOf = (p) => {
+      if (p >= MOVE[1]) return OUT_END + (p - MOVE[1]) / (1 - MOVE[1]) * (1 - OUT_END);
+      if (p >= CUT) return SEED_END + (p - CUT) / (MOVE[1] - CUT) * (OUT_END - SEED_END);
+      const x = p / CUT * n, i = Math.min(n - 1, Math.floor(x)); return SEED_END * (sum[i] + (sum[i + 1] - sum[i]) * (x - i)) / sum[n];
+    };
     return (u) => {
       if (u >= OUT_END) return MOVE[1] + (u - OUT_END) / (1 - OUT_END) * (1 - MOVE[1]);
       if (u >= SEED_END) return CUT + (u - SEED_END) / (OUT_END - SEED_END) * (MOVE[1] - CUT);
@@ -1898,14 +1906,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (film < 0 || cut) { film = to; speed = 0; return false; }
         const far = to - film, way = Math.sign(far);
         if (!far) { speed = 0; return false; }
-        const dt = Math.min(ms, 64) / 1000, top = SLOW + (HURRY - SLOW) * clamp01((Math.abs(far) - 24) / 40);
+        const dt = Math.min(ms, 64) / 1000, top = SLOW + (HURRY - SLOW) * clamp01((Math.abs(far) - 24) / 40), back = way < 0 ? Math.max(top, -far / 1.3) : top;
         const near = Math.floor(film), wide = line[Math.min(near + 1, line.length - 1)].t - line[Math.min(near, line.length - 2)].t;
-        const aim = way * Math.min(wide > 0.9 ? top * 0.55 : top, Math.abs(far) * 4 + 1.5);           // eases to a stop, on a whole picture
+        const aim = way * Math.min(way < 0 ? back : wide > 0.9 ? top * 0.55 : top, Math.abs(far) * 4 + 1.5);           // eases to a stop, on a whole picture
         speed += (aim - speed) * (1 - Math.exp(-dt / 0.14));
         let go = film + speed * dt;
         if ((to - go) * way <= 0) go = to;
         const next = speed > 0 ? Math.floor(film) + 1 : Math.ceil(film) - 1, m = line[next];
-        if (m && !m.pic && m.blob && !old && (speed > 0 ? go > next - 1 : go < next + 1) && held < 300) { held += ms; here = line[Math.round(film)].t; dir = Math.sign(speed) || 1; open(); return true; }
+        if (m && !m.pic && m.blob && !old && speed > -30 && (speed > 0 ? go > next - 1 : go < next + 1) && held < 300) { held += ms; here = line[Math.round(film)].t; dir = Math.sign(speed) || 1; open(); return true; }
         held = 0; film = go;
         return film !== to;
       };
@@ -1951,13 +1959,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     return {
       clip,
-      draw: (p, cut, m, wait) => {
+      draw: (p, cut, m, wait, sacks) => {
         rolling = clip[0].roll(wait ? 0 : clamp01((p - PLAY[0][0]) / (PLAY[0][1] - PLAY[0][0])) * (clip[0].N - 1), gap, cut);
         const reel = clip[0].at();
         const d = Math.min(window.devicePixelRatio || 1, 2);
         const W = Math.round(M.cw * d), H = Math.round(M.ch * d);
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; key = ''; }
-        const k = clip.map((c, i) => c.pick(i ? clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1) : reel.t));
+        const k = clip.map((c, i) => c.pick(i ? clamp01((sacks - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1) : reel.t));
         // one picture melts into the next, so slow does not mean stepped
         const mix = reel.a.pic && reel.b.pic && reel.a !== reel.b ? Math.round(reel.f * reel.f * (3 - 2 * reel.f) * 12) / 12 : -1;
         const q = m * m * (3 - 2 * m);
@@ -2005,7 +2013,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the light coming up on the seed, and the camera leaving for the sacks: longer
      in the scroll, and never quicker than a set time however hard the wheel is spun.
      outside `least` and `most` the visitor is well past it, so it hurries along */
-  let opened = -1, leaving = -1;
+  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1;
+  // a link in the menu goes straight to its scene, without the ones between
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) skip = performance.now() + 1600; }, true);
   const ease3 = (x) => x * x * (3 - 2 * x);
   const unhurried = (was, to, secs, least, most) => {
     if (was < 0) return to;
@@ -2036,16 +2046,21 @@ document.addEventListener('DOMContentLoaded', () => {
     filmPin.style.visibility = rt <= 0 && ie > 0 ? 'visible' : 'hidden';
     filmPin.style.opacity = ie.toFixed(3);
     fieldPin.classList.toggle('under', rt <= 0 && ie >= 1);
-    if (rt > 0) { rolling = false; shots.clip[0].roll(0, 0, true); return; }
+    if (rt > 0) { rolling = false; leaving = 0; sacks = -1; hour = -1; shots.clip[0].roll(0, 0, true); return; }
     bakeShade();
     /* the camera waits for the last seeds to settle before it goes, then sinks slowly.
-       past a point it goes anyway: whoever is in a hurry is not kept */
+       however far ahead the hand is, the cleaning is seen to its end first */
     const still = shots.clip[0].at().t > shots.clip[0].N - 5, go = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0]));
-    leaving = unhurried(leaving, go > 0 && !still ? Math.max(0, Math.min(leaving, go)) : go, 1.9, clamp01((p - 0.535) / 0.035), clamp01((p - 0.38) / 0.07));
-    shots.draw(p, ie <= 0 || leaving >= 1, leaving, opened < 0.5);
-    if (leaving !== go || opened !== want) rolling = true;
+    const direct = performance.now() < skip, past = -rt > span + tail;
+    if (past) { leaving = go; sacks = p; }
+    leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.9, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
+    // then the filling, from its beginning
+    const fill = leaving < 0.3 ? Math.min(p, PLAY[1][0]) : leaving < 0.8 ? Math.min(p, 0.56) : p, pace = gap > 64 ? 0.064 : gap / 1000;
+    sacks = sacks < 0 || direct || leaving <= 0 ? fill : sacks + Math.max(-0.5 * pace, Math.min(0.085 * pace, fill - sacks));
+    shots.draw(p, ie <= 0 || leaving >= 1, leaving, opened < 0.5, sacks);
+    if (leaving !== go || opened !== want || sacks !== fill) rolling = true;
     // the words go with the seed, not with the hand
-    const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(p, WHEN[4][0]);
+    const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
     document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
@@ -2058,8 +2073,19 @@ document.addEventListener('DOMContentLoaded', () => {
     filmShade.classList.toggle('on', dark);
     if (topFade) topFade.style.opacity = '0';
     // twenty to nine in the sky, half past five when the last sack is shut
-    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * u);
-    if (fieldLabel && ie > 0.5) fieldLabel.textContent = p > 0.82 ? (AR ? 'الفيوم \u00b7 آخر النهار' : 'Alfayoum \u00b7 end of the day') : (AR ? 'الفيوم \u00b7 داخل المصنع' : 'Alfayoum \u00b7 inside');
+    // the hour is the hour of what is on screen. level with the hand, it runs with the scroll
+    const seedP = PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]);
+    const atP = leaving <= 0 ? Math.min(p, CUT) > seedP + 0.012 && p > PLAY[0][0] || p < seedP - 0.012 ? seedP : p : leaving < 1 ? CUT + (MOVE[1] - CUT) * leaving : sacks;
+    const due = atP === p ? u : leaving < 1 && leaving > 0 && go >= leaving ? Math.min(u, placeOf(atP)) : placeOf(atP);
+    if (u !== lastU) way = u > lastU ? 1 : -1;
+    lastU = u;
+    // it never ticks against the hand
+    const tick = (due - hour) * (1 - Math.exp(-Math.min(gap, 64) / 110));
+    if (hour < 0 || direct || past) hour = due;
+    else if (tick * way > 0) hour += tick;
+    if (Math.abs(due - hour) < 0.0004) hour = due; else if (tick * way > 0) rolling = true;
+    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * hour);
+    if (fieldLabel && ie > 0.5) fieldLabel.textContent = leaving >= 1 && sacks > 0.82 ? (AR ? 'الفيوم \u00b7 آخر النهار' : 'Alfayoum \u00b7 end of the day') : (AR ? 'الفيوم \u00b7 داخل المصنع' : 'Alfayoum \u00b7 inside');
     // the clock stops with the day, and clears before the form reaches it
     if (fieldTime) fieldTime.parentElement.style.opacity = te > 0.45 ? '0' : '1';
     const t = clamp01(ie);
