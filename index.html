@@ -220,6 +220,7 @@
   /* the words hold their place on the first screen instead of scrolling away
      up the middle of a section two and a half viewports tall */
   .hero-inner{
+    margin-bottom:-90vh;   /* stays pinned until it has faded, instead of sliding up under the menu */
     width:100%;max-width:1020px;
     position:sticky;top:19vh;
     will-change:opacity,transform;
@@ -650,7 +651,7 @@
      THE FILM — it is already pinned, unseen, while the catalogue hangs in
      the sky; the day goes out of the sky and the light comes up on the seed.
      ============================================================ */
-  .film{position:relative;height:1180vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film{position:relative;height:1750vh;margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
   .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -732,7 +733,7 @@
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
   @media (max-width:860px){
-    .film{height:900vh;}
+    .film{height:1310vh;}
     .film-copy{top:19vh;}
     .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
     .film-pin::after{display:none;}
@@ -1111,8 +1112,8 @@
 
 <!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
 <section class="film" id="film">
-  <span class="film-anchor" id="process" style="top:7%"></span>
-  <span class="film-anchor" id="packing" style="top:52%"></span>
+  <span class="film-anchor" id="process" style="top:9.6%"></span>
+  <span class="film-anchor" id="packing" style="top:66.2%"></span>
   <div class="film-pin" id="filmPin">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="film-shade" id="filmShade"></div>
@@ -1319,8 +1320,10 @@ document.addEventListener('DOMContentLoaded', () => {
      case the number is already eased and damping it twice only puts the
      scenes behind everything else. */
   let sy = window.scrollY, ty = sy, raf = 0, glideLast = 0;
+  let fy = sy;       // the seed follows a little behind the rest, and comes to a stop softly
   let SMOOTH = false;
   const glide = (now) => {
+    const gap = glideLast ? now - glideLast : 16.67;
     if (SMOOTH) sy = ty;
     else {
       const dt = glideLast ? Math.min(now - glideLast, 64) : 16.67;
@@ -1328,8 +1331,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     glideLast = now;
     if (Math.abs(ty - sy) < 0.08) sy = ty;
+    const into = M.filmH ? (sy - M.filmTop) / (M.filmH - M.vh * (1 + FILM_TAIL)) : -1;
+    if (into <= 0 || into >= SEED_END || Math.abs(sy - fy) > M.vh * 1.5) fy = sy;
+    else {
+      // the lag is let go of before the scene ends, so nothing jumps where it hands over
+      const soft = Math.max(0.13, 1 - (SEED_END - into) / 0.06, 1 - into / 0.03);
+      fy += (sy - fy) * (1 - Math.pow(1 - Math.min(soft, 0.999), Math.min(gap, 64) / 16.67));
+      if (Math.abs(sy - fy) < 0.3) fy = sy;
+    }
     ticking = true; onScroll();
-    if (sy !== ty) raf = requestAnimationFrame(glide);
+    if (sy !== ty || fy !== sy) raf = requestAnimationFrame(glide);
     else { raf = 0; glideLast = 0; }
   };
   const requestScroll = () => {
@@ -1701,7 +1712,7 @@ document.addEventListener('DOMContentLoaded', () => {
        so "in view" starts while the flower is still open — and the clock was
        appearing over the opening. it starts when the field actually takes the
        screen, which is the moment its pin reaches the top. */
-    if (clock) clock.style.opacity = rt <= 0 ? '1' : '0';
+    if (clock) clock.style.opacity = rt <= 0 && sy > M.hero * 0.83 ? '1' : '0';     // not over the opening words
     if (fieldTime && inView) fieldTime.textContent = clockAt(p);
     if (fieldTime && rt > window.innerHeight) {
       fieldTime.textContent = '04:52';
@@ -1795,8 +1806,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const FILM_TAIL = 0.8;                 // matches the overlap on .end
   const DARK_IN = { ground: [0, 0, 0], sun: [206, 178, 120] };
   const PLAY = [[0.045, 0.455], [0.50, 0.965]], MOVE = [0.475, 0.555];
-  const WHEN = [[0.06, 0.12], [0.145, 0.235], [0.262, 0.36], [0.415, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
+  const WHEN = [[0.055, 0.130], [0.142, 0.250], [0.262, 0.390], [0.402, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
   const SHADED = [0, 1, 1, 0, 1, 1, 1];
+  /* the scroll and the story are not the same length. the cleaning (the story up
+     to CUT) gets 2.2 times the scroll it had, most of it spent at the middle of
+     each text; the packing after it moves exactly as it did */
+  const CUT = 0.475, LONG = 2.2, SEED_END = CUT * LONG / (CUT * LONG + 1 - CUT);
+  const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
+  const storyAt = (() => {
+    const n = 600, base = LONG - REST.length * HOLD * HALF / CUT, sum = [0];
+    for (let i = 0; i < n; i++) {
+      const p = (i + 0.5) / n * CUT;
+      sum.push(sum[i] + REST.reduce((w, c) => Math.abs(p - c) < HALF ? w + HOLD * Math.cos((p - c) / HALF * Math.PI / 2) ** 2 : w, base));
+    }
+    return (u) => {
+      if (u >= SEED_END) return CUT + (u - SEED_END) / (1 - SEED_END) * (1 - CUT);
+      const want = u / SEED_END * sum[n]; let a = 0, b = n;
+      while (b - a > 1) { const m = (a + b) >> 1; if (sum[m] <= want) a = m; else b = m; }
+      return (a + (want - sum[a]) / (sum[b] - sum[a])) / n * CUT;
+    };
+  })();
 
   // not on a metered line, or a very slow one
   const net = navigator.connection || {}, THIN = net.saveData || /2g/.test(net.effectiveType || '');
@@ -1819,7 +1848,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const unpack = (blob) => {
       if (!helpers.length && window.Worker) try {
         const code = URL.createObjectURL(new Blob(['onmessage=e=>createImageBitmap(e.data[1]).then(b=>postMessage([e.data[0],b],[b]),()=>postMessage([e.data[0],null]))'], { type: 'text/javascript' }));
-        for (let i = 0; i < 2; i++) {
+        for (let i = 0; i < ((navigator.hardwareConcurrency || 4) > 3 ? 3 : 2); i++) {
           const w = new Worker(code);
           w.onmessage = (e) => { const j = waiting.get(e.data[0]); waiting.delete(e.data[0]); if (j) e.data[1] ? j.yes(e.data[1]) : j.no(); };
           // no helper after all: do it here
@@ -1846,7 +1875,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const wanted = () => {
         const d = (m) => { const v = (m.t - here) * dir; return v < 0 ? -v * 2 : v; };
         // the faster the hand, the fewer of them it can see: in-betweens go first, then every other one
-        const fine = pace < 16 ? 0 : pace < 48 ? 1 : 2;
+        const fine = pace < 34 ? 0 : pace < 70 ? 1 : 2;
         return new Set(all.filter(m => m.blob && (!fine || m.t % fine === 0)).sort((a, b) => d(a) - d(b)).slice(0, OPEN));
       };
       const open = () => {
@@ -1854,7 +1883,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const w = wanted();
         all.forEach(m => { if (m.pic && !m.keep && !w.has(m)) { m.pic.close(); m.pic = null; } });
         const todo = [...all.filter(m => m.keep && m.blob), ...w].filter(m => !m.pic && !m.busy);
-        while (busy < 3 && todo.length) {
+        while (busy < 4 && todo.length) {
           const m = todo.shift(); m.busy = true; busy++;
           unpack(m.blob).then((b) => {
             m.busy = false; busy--; const was = shown();
@@ -1954,7 +1983,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!film || !filmPin) return;
     const vh = M.vh, rt = M.filmTop - sy, tail = vh * FILM_TAIL;
     const span = M.filmH - vh - tail;
-    const p = clamp01(-rt / span);
+    const u = clamp01(-rt / span), p = storyAt(clamp01((fy - M.filmTop) / span));
     // fetched while the farm is on screen, so they are here in time on a slow line; opened just before they are needed
     if (rt < vh * 6) shots.clip[0].load();
     if (rt < vh * 1.8) shots.clip[0].ready();
@@ -1984,7 +2013,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filmShade.classList.toggle('on', dark);
     if (topFade) topFade.style.opacity = '0';
     // twenty to nine in the sky, half past five when the last sack is shut
-    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * p);
+    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * u);
     if (fieldLabel && ie > 0.5) fieldLabel.textContent = p > 0.82 ? (AR ? 'الفيوم \u00b7 آخر النهار' : 'Alfayoum \u00b7 end of the day') : (AR ? 'الفيوم \u00b7 داخل المصنع' : 'Alfayoum \u00b7 inside');
     // the clock stops with the day, and clears before the form reaches it
     if (fieldTime) fieldTime.parentElement.style.opacity = te > 0.45 ? '0' : '1';
@@ -2243,7 +2272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (heroInner) {
       const side = window.innerWidth > 999;
-      const w = clamp01((p - (side ? 0.5 : 0.52)) / 0.1);
+      const w = clamp01((p - 0.7) / 0.14);
       const less = side ? 0 : clamp01((p - 0.1) / 0.12);      // the small print makes room
       heroInner.querySelectorAll('.hero-sub,.hero-actions').forEach(el => {
         el.style.opacity = (1 - less).toFixed(3); el.style.visibility = less >= 1 ? 'hidden' : 'inherit';
