@@ -652,7 +652,7 @@
      THE FILM — it is already pinned, unseen, while the catalogue hangs in
      the sky; the day goes out of the sky and the light comes up on the seed.
      ============================================================ */
-  .film{position:relative;height:2036vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film{position:relative;height:2391vh;margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
   .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -734,7 +734,7 @@
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
   @media (max-width:860px){
-    .film{height:1516vh;}
+    .film{height:1772vh;}
     .film-copy{top:19vh;}
     .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
     .film-pin::after{display:none;}
@@ -1113,8 +1113,8 @@
 
 <!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
 <section class="film" id="film">
-  <span class="film-anchor" id="process" style="top:9.8%"></span>
-  <span class="film-anchor" id="packing" style="top:70.3%"></span>
+  <span class="film-anchor" id="process" style="top:7.6%"></span>
+  <span class="film-anchor" id="packing" style="top:56.1%"></span>
   <div class="film-pin" id="filmPin">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="film-shade" id="filmShade"></div>
@@ -1802,10 +1802,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHEN = [[0.055, 0.130], [0.142, 0.250], [0.262, 0.390], [0.402, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
   const SHADED = [0, 1, 1, 0, 1, 1, 1];
   /* the scroll and the story are not the same length. the cleaning (the story up
-     to CUT) gets 2.6 times the scroll it had, most of it spent at the middle of
+     to CUT) gets 2.4 times the scroll it had, most of it spent at the middle of
      each text; the way out to the sacks gets 2.2, and the packing moves as it did */
-  const CUT = 0.475, LONG = 2.6, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1],
-    SEED_END = CUT * LONG / WHOLE, OUT_END = SEED_END + (MOVE[1] - CUT) * AWAY / WHOLE;
+  const CUT = 0.475, LONG = 2.4, LAST_HOLD = 0.45, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1] + LAST_HOLD,
+    SEED_END = CUT * LONG / WHOLE, OUT_END = SEED_END + (MOVE[1] - CUT) * AWAY / WHOLE, STAY = 1 - LAST_HOLD / WHOLE;     // from STAY on, the last picture stands
   const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
   let placeOf;
   const storyAt = (() => {
@@ -1816,12 +1816,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // the other way about: how far down the scroll a moment of the story belongs
     placeOf = (p) => {
-      if (p >= MOVE[1]) return OUT_END + (p - MOVE[1]) / (1 - MOVE[1]) * (1 - OUT_END);
+      if (p >= MOVE[1]) return OUT_END + (p - MOVE[1]) / (1 - MOVE[1]) * (STAY - OUT_END);
       if (p >= CUT) return SEED_END + (p - CUT) / (MOVE[1] - CUT) * (OUT_END - SEED_END);
       const x = p / CUT * n, i = Math.min(n - 1, Math.floor(x)); return SEED_END * (sum[i] + (sum[i + 1] - sum[i]) * (x - i)) / sum[n];
     };
     return (u) => {
-      if (u >= OUT_END) return MOVE[1] + (u - OUT_END) / (1 - OUT_END) * (1 - MOVE[1]);
+      if (u >= OUT_END) return Math.min(1, MOVE[1] + (u - OUT_END) / (STAY - OUT_END) * (1 - MOVE[1]));
       if (u >= SEED_END) return CUT + (u - SEED_END) / (OUT_END - SEED_END) * (MOVE[1] - CUT);
       const want = u / SEED_END * sum[n]; let a = 0, b = n;
       while (b - a > 1) { const m = (a + b) >> 1; if (sum[m] <= want) a = m; else b = m; }
@@ -1898,7 +1898,7 @@ document.addEventListener('DOMContentLoaded', () => {
       /* slow motion. the hand says where to, the scene goes there at its own pace,
          picture by picture: none is passed over, and if the next is not open yet it
          waits for it a moment. far behind, it hurries a little, never more */
-      const line = [...all].sort((a, b) => a.t - b.t), SLOW = 18, HURRY = 24;
+      const line = [...all].sort((a, b) => a.t - b.t), SLOW = 22, HURRY = 29;
       const spot = (t) => { let i = 0; while (i < line.length - 2 && line[i + 1].t <= t) i++; return Math.min(line.length - 1, i + (t - line[i].t) / (line[i + 1].t - line[i].t)); };
       let film = -1, speed = 0, held = 0;
       const roll = (t, ms, cut) => {
@@ -2013,7 +2013,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the light coming up on the seed, and the camera leaving for the sacks: longer
      in the scroll, and never quicker than a set time however hard the wheel is spun.
      outside `least` and `most` the visitor is well past it, so it hurries along */
-  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1;
+  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1, dip = 0, end = false;
   // a link in the menu goes straight to its scene, without the ones between
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) skip = performance.now() + 1600; }, true);
   const ease3 = (x) => x * x * (3 - 2 * x);
@@ -2051,17 +2051,26 @@ document.addEventListener('DOMContentLoaded', () => {
     /* the camera waits for the last seeds to settle before it goes, then sinks slowly.
        however far ahead the hand is, the cleaning is seen to its end first */
     const still = shots.clip[0].at().t > shots.clip[0].N - 5, go = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0]));
-    const direct = performance.now() < skip, past = -rt > span + tail;
-    if (past) { leaving = go; sacks = p; }
-    leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.9, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
+    const now = performance.now(), direct = now < skip; if (direct && Math.abs(ty - sy) > 1) skip = Math.max(skip, now + 700);     // for as long as the jump lasts
+    const past = -rt > span + tail;
+    if (past) { leaving = go; sacks = p; dip = 0; end = false; }
+    /* the last scene is never lost: whoever is on the way to the form with the film
+       still running gets it now, through a short dark */
+    if (!direct && way > 0 && u > 1 - 2.1 * vh / span && (leaving < 1 || sacks < 0.9)) end = true;
+    if (u < STAY) end = false;
+    dip = clamp01(dip + (end ? 1 : -1) * Math.min(gap, 64) / 170);
+    const change = end && dip >= 1;
+    if (change) { leaving = 1; sacks = p; end = false; }
+    if (dip > 0) rolling = true;
+    leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.6, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
     // then the filling, from its beginning
     const fill = leaving < 0.3 ? Math.min(p, PLAY[1][0]) : leaving < 0.8 ? Math.min(p, 0.56) : p, pace = gap > 64 ? 0.064 : gap / 1000;
-    sacks = sacks < 0 || direct || leaving <= 0 ? fill : sacks + Math.max(-0.5 * pace, Math.min(0.085 * pace, fill - sacks));
-    shots.draw(p, ie <= 0 || leaving >= 1, leaving, opened < 0.5, sacks);
-    if (leaving !== go || opened !== want || sacks !== fill) rolling = true;
+    sacks = sacks < 0 || direct || leaving <= 0 ? fill : sacks + Math.max(-0.5 * pace, Math.min(0.12 * pace, fill - sacks));
+    shots.draw(p, ie <= 0 || leaving >= 1 || direct || change, leaving, opened < 0.5 && !direct, sacks);
+    if (leaving !== go || opened !== want || sacks !== fill || dip > 0) rolling = true;
     // the words go with the seed, not with the hand
     const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
-    document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
+    document.getElementById('filmCanvas').style.opacity = (lit * (1 - dip) * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
     filmSteps.forEach((el, i) => {
@@ -2084,7 +2093,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hour < 0 || direct || past) hour = due;
     else if (tick * way > 0) hour += tick;
     if (Math.abs(due - hour) < 0.0004) hour = due; else if (tick * way > 0) rolling = true;
-    if (fieldTime) fieldTime.textContent = hhmm(CLOCK_OUT + (1050 - CLOCK_OUT) * hour);
+    if (fieldTime) fieldTime.textContent = hhmm(hour < STAY ? CLOCK_OUT + (1012 - CLOCK_OUT) * hour / STAY : 1012 + 38 * (hour - STAY) / (1 - STAY));
     if (fieldLabel && ie > 0.5) fieldLabel.textContent = leaving >= 1 && sacks > 0.82 ? (AR ? 'الفيوم \u00b7 آخر النهار' : 'Alfayoum \u00b7 end of the day') : (AR ? 'الفيوم \u00b7 داخل المصنع' : 'Alfayoum \u00b7 inside');
     // the clock stops with the day, and clears before the form reaches it
     if (fieldTime) fieldTime.parentElement.style.opacity = te > 0.45 ? '0' : '1';
