@@ -1258,15 +1258,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const furniture = document.getElementById('furniture');
   const progress = document.getElementById('progress');
 
+  /* everything a frame needs to know about the page is read here, before any of
+     it is changed. read in between, each scene made the browser restyle the
+     page again: five times a frame where the sky hands over to the film */
+  const M = {};
+  const measure = () => {
+    M.vh = window.innerHeight; M.doc = document.documentElement.scrollHeight - M.vh; M.hero = heroH();
+    M.fieldTop = field ? docTop(field) : 0; M.fieldH = field ? field.offsetHeight : 0;
+    M.filmTop = film ? docTop(film) : 0; M.filmH = film ? film.offsetHeight : 0;
+    const c = document.getElementById('filmCanvas'); if (c) { M.cw = c.clientWidth; M.ch = c.clientHeight; }
+    M.scene = 'top';
+    navLinks.forEach(l => { const el = sceneFor(l.dataset.scene); if (el && el.getBoundingClientRect().top <= M.vh * 0.42) M.scene = l.dataset.scene; });
+  };
+
   let ticking = false;
   const onScroll = () => {
+    measure(); holdVars = true;
     /* sy, never window.scrollY: the bar, the nav and the stage used to read
        the raw position while the scenes read the eased one, so a wheel notch
        moved them a hundred pixels in a single frame while the film drifted in
        behind. one number, one clock. */
     const y = sy;
-    const vh = window.innerHeight;
-    const doc = document.documentElement.scrollHeight - vh;
+    const vh = M.vh, doc = M.doc;
 
     progress.style.transform = 'scaleX(' + (doc > 0 ? y / doc : 0) + ')';
     nav.classList.toggle('stuck', y > vh * 0.35);
@@ -1275,13 +1288,14 @@ document.addEventListener('DOMContentLoaded', () => {
     /* the film used to be faded out here, over a single viewport. the hero
        is two and a half viewports long now and runs that handover itself;
        two places writing one element only fought each other. */
-    if (window.__pollen) window.__pollen(y < heroH());
+    if (window.__pollen) window.__pollen(y < M.hero);
 
     driveLoads();
     driveHero();
     driveField();
     driveFilm();
     driveNav();
+    holdVars = false; flushVars();
     ticking = false;
   };
   /* the scenes were driven straight off the scroll position, so they moved
@@ -1484,17 +1498,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const driveNav = () => {
     if (!navLinks.length) return;
-    const mark = window.innerHeight * 0.42;
-    let active = 'top';
-    /* only some of the links own a scene yet. matching strictly on the one
-       straddling the mark meant that past the last of them nothing matched
-       and this fell back to 'top' — so the whole bottom half of the page lit
-       Home. the last scene you have actually entered is the answer. */
-    navLinks.forEach(l => {
-      const el = sceneFor(l.dataset.scene);
-      if (!el) return;
-      if (el.getBoundingClientRect().top <= mark) active = l.dataset.scene;
-    });
+    // the last scene you have entered. not the one on screen: some of them own no link
+    const active = M.scene;
     navLinks.forEach(l => l.classList.toggle('current', l.dataset.scene === active));
   };
 
@@ -1620,10 +1625,14 @@ document.addEventListener('DOMContentLoaded', () => {
      distinct colours over a climb that lasts hundreds of frames; this pays
      for sixty of them instead of all of them. */
   const varCache = Object.create(null);
+  let holdVars = false; const pendVars = {};
   const setVar = (name, value) => {
-    if (varCache[name] === value) return;
-    varCache[name] = value;
-    root.style.setProperty(name, value);
+    // two scenes can own a colour in one frame; only the last word is written
+    pendVars[name] = value;
+    if (!holdVars) flushVars();
+  };
+  const flushVars = () => {
+    for (const n in pendVars) { if (varCache[n] !== pendVars[n]) { varCache[n] = pendVars[n]; root.style.setProperty(n, pendVars[n]); } delete pendVars[n]; }
   };
 
   const NOON = { ground: [26, 22, 17], sun: [244, 226, 168] };
@@ -1672,8 +1681,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const driveField = () => {
     if (!field || !fieldPin) return;
-    const rt = docTop(field) - sy, rb = rt + field.offsetHeight;
-    const span = field.offsetHeight - window.innerHeight;
+    const rt = M.fieldTop - sy, rb = rt + M.fieldH;
+    const span = M.fieldH - M.vh;
     const p = LAST * Math.max(0, Math.min(1, -rt / span));
     const inView = rt < window.innerHeight && rb > 0;
 
@@ -1843,7 +1852,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wide: ["assets/seeds/wide/mid/051.500.avif", "assets/seeds/wide/mid/052.500.avif", "assets/seeds/wide/mid/053.500.avif", "assets/seeds/wide/mid/054.500.avif", "assets/seeds/wide/mid/055.500.avif", "assets/seeds/wide/mid/056.500.avif", "assets/seeds/wide/mid/057.333.avif", "assets/seeds/wide/mid/057.667.avif", "assets/seeds/wide/mid/058.333.avif", "assets/seeds/wide/mid/058.667.avif", "assets/seeds/wide/mid/059.333.avif", "assets/seeds/wide/mid/059.667.avif", "assets/seeds/wide/mid/060.250.avif", "assets/seeds/wide/mid/060.500.avif", "assets/seeds/wide/mid/060.750.avif", "assets/seeds/wide/mid/061.250.avif", "assets/seeds/wide/mid/061.500.avif", "assets/seeds/wide/mid/061.750.avif", "assets/seeds/wide/mid/062.250.avif", "assets/seeds/wide/mid/062.500.avif", "assets/seeds/wide/mid/062.750.avif", "assets/seeds/wide/mid/063.250.avif", "assets/seeds/wide/mid/063.500.avif", "assets/seeds/wide/mid/063.750.avif", "assets/seeds/wide/mid/064.250.avif", "assets/seeds/wide/mid/064.500.avif", "assets/seeds/wide/mid/064.750.avif", "assets/seeds/wide/mid/065.250.avif", "assets/seeds/wide/mid/065.500.avif", "assets/seeds/wide/mid/065.750.avif", "assets/seeds/wide/mid/066.500.avif", "assets/seeds/wide/mid/067.333.avif", "assets/seeds/wide/mid/067.667.avif", "assets/seeds/wide/mid/068.333.avif", "assets/seeds/wide/mid/068.667.avif", "assets/seeds/wide/mid/069.333.avif", "assets/seeds/wide/mid/069.667.avif", "assets/seeds/wide/mid/070.333.avif", "assets/seeds/wide/mid/070.667.avif", "assets/seeds/wide/mid/071.333.avif", "assets/seeds/wide/mid/071.667.avif", "assets/seeds/wide/mid/072.500.avif"],
     tall: ["assets/seeds/tall/mid/051.500.avif", "assets/seeds/tall/mid/052.500.avif", "assets/seeds/tall/mid/053.500.avif", "assets/seeds/tall/mid/054.500.avif", "assets/seeds/tall/mid/055.500.avif", "assets/seeds/tall/mid/056.500.avif", "assets/seeds/tall/mid/057.333.avif", "assets/seeds/tall/mid/057.667.avif", "assets/seeds/tall/mid/058.333.avif", "assets/seeds/tall/mid/058.667.avif", "assets/seeds/tall/mid/059.333.avif", "assets/seeds/tall/mid/059.667.avif", "assets/seeds/tall/mid/060.250.avif", "assets/seeds/tall/mid/060.500.avif", "assets/seeds/tall/mid/060.750.avif", "assets/seeds/tall/mid/061.250.avif", "assets/seeds/tall/mid/061.500.avif", "assets/seeds/tall/mid/061.750.avif", "assets/seeds/tall/mid/062.250.avif", "assets/seeds/tall/mid/062.500.avif", "assets/seeds/tall/mid/062.750.avif", "assets/seeds/tall/mid/063.250.avif", "assets/seeds/tall/mid/063.500.avif", "assets/seeds/tall/mid/063.750.avif", "assets/seeds/tall/mid/064.250.avif", "assets/seeds/tall/mid/064.500.avif", "assets/seeds/tall/mid/064.750.avif", "assets/seeds/tall/mid/065.250.avif", "assets/seeds/tall/mid/065.500.avif", "assets/seeds/tall/mid/065.750.avif", "assets/seeds/tall/mid/066.500.avif", "assets/seeds/tall/mid/067.333.avif", "assets/seeds/tall/mid/067.667.avif", "assets/seeds/tall/mid/068.333.avif", "assets/seeds/tall/mid/068.667.avif", "assets/seeds/tall/mid/069.333.avif", "assets/seeds/tall/mid/069.667.avif", "assets/seeds/tall/mid/070.333.avif", "assets/seeds/tall/mid/070.667.avif", "assets/seeds/tall/mid/071.333.avif", "assets/seeds/tall/mid/071.667.avif", "assets/seeds/tall/mid/072.500.avif"]
   };
-  const net = navigator.connection || {}, THIN = net.saveData || /2g|3g/.test(net.effectiveType || '');
+  const net = navigator.connection || {}, THIN = net.saveData || /2g/.test(net.effectiveType || '');
 
   const shots = (() => {
     const cv = document.getElementById('filmCanvas'), cx = cv.getContext('2d', { alpha: false });
@@ -1852,46 +1861,62 @@ document.addEventListener('DOMContentLoaded', () => {
       ['assets/seeds/still/1.webp', 'assets/seeds/still/2.webp', 'assets/seeds/still/3.webp', 'assets/seeds/still/4.webp'],
       ['assets/pack/still/1.webp', 'assets/pack/still/2.webp', 'assets/pack/still/3.webp', 'assets/pack/still/4.webp']];
     let key = '';
+    /* a picture is a few kilobytes packed and five megabytes open. all of them
+       are kept packed; every eighth stays open so there is always one to show,
+       and beyond that only those around the place you are, opened before they
+       are needed and shut again behind you */
+    const OPEN = 14, bitmaps = 'createImageBitmap' in window && 'fetch' in window;
     const clip = set.map((src, c) => {
-      const imgs = [], N = src.length, order = [], still = STILLS[c], mid = c || THIN ? [] : MID[shape].map(u => [parseFloat(u.slice(-12)), u, null]); let at = 0, done = 0, near = false, on = false, old = false;
-      // every eighth frame first, so the whole shot is there quickly, then the ones between
-      [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
-      const next = () => {
-        if (at >= N) { if (++done === 6 && near && !old) between(true); return; }
-        const i = order[at++], im = new Image(); im.src = src[i];
-        im.decode().then(() => { imgs[i] = im; key = ''; requestScroll(); }, () => {
-          // a browser from before this format: a few stills it can read, not a black screen
-          if (old || imgs.some(Boolean)) return;
-          old = true; at = N;
-          still.forEach((s, n) => { const b = new Image(); b.src = s; b.decode().then(() => { imgs[Math.round(n * (N - 1) / (still.length - 1))] = b; key = ''; requestScroll(); }, () => {}); });
-        }).then(next);
+      const N = src.length, still = STILLS[c], base = src.map((u, i) => ({ t: i, u, keep: i % 8 === 0 || i === N - 1 }));
+      const all = base.concat(c || THIN ? [] : MID[shape].map(u => ({ t: parseFloat(u.slice(-12)), u })));
+      const order = []; [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(base[i])) order.push(base[i]); });
+      all.forEach(m => { if (!order.includes(m)) order.push(m); });
+      let at = 0, on = false, old = false, here = -1, dir = 1, wake = false, busy = 0;
+      const shown = () => all.reduce((b, m) => m.pic && (!b || Math.abs(m.t - here) < Math.abs(b.t - here)) ? m : b, null);
+      const fallback = () => {
+        // a browser from before this format: a few stills it can read, not a black screen
+        if (old || all.some(m => m.pic)) return;
+        old = true; at = order.length;
+        still.forEach((u, n) => { const b = new Image(); b.src = u; b.decode().then(() => { const m = base[Math.round(n * (N - 1) / (still.length - 1))]; m.pic = b; m.keep = true; key = ''; requestScroll(); }, () => {}); });
       };
-      const near_ = (i) => { for (let d = 0; d < N; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
-      const between = (want) => {
-        near = want;
-        if (!want) { mid.forEach(m => { m[2] = null; }); return; }
-        if (done < 6 || old) return;
-        const todo = mid.filter(m => !m[2]);
-        const one = () => {
-          const m = todo.shift(); if (!m || !near) return;
-          const im = new Image(); im.src = m[1];
-          im.decode().then(() => { if (near) { m[2] = im; requestScroll(); } }, () => {}).then(one);
-        };
-        for (let i = 0; i < 4; i++) one();
+      const wanted = () => {
+        const d = (m) => { const v = (m.t - here) * dir; return v < 0 ? -v * 2 : v; };
+        return new Set(all.filter(m => m.blob).sort((a, b) => d(a) - d(b)).slice(0, OPEN));
+      };
+      const open = () => {
+        if (!wake || old || !bitmaps) return;
+        const w = wanted();
+        all.forEach(m => { if (m.pic && !m.keep && !w.has(m)) { m.pic.close(); m.pic = null; } });
+        const todo = [...all.filter(m => m.keep && m.blob), ...w].filter(m => !m.pic && !m.busy);
+        while (busy < 4 && todo.length) {
+          const m = todo.shift(); m.busy = true; busy++;
+          createImageBitmap(m.blob).then((b) => {
+            m.busy = false; busy--; const was = shown();
+            if (m.keep || wanted().has(m)) { m.pic = b; if (shown() !== was) { key = ''; requestScroll(); } } else b.close();
+            open();
+          }, () => { m.busy = false; m.blob = null; busy--; fallback(); });
+        }
+      };
+      const next = () => {
+        if (at >= order.length) return;
+        const m = order[at++];
+        (bitmaps ? fetch(m.u).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { m.blob = b; open(); })
+          : (() => { const im = new Image(); im.src = m.u; return im.decode().then(() => { m.pic = im; key = ''; requestScroll(); }, fallback); })()
+        ).catch(() => {}).then(next);
       };
       return {
-        N, mid: (want) => { if (mid.length && want !== near) between(want); },
+        N,
+        load: () => { if (!on) { on = true; for (let i = 0; i < 6; i++) next(); } },
+        ready: () => { if (!wake) { wake = true; here = 0; open(); } },
         // the nearest picture there is to a place that need not be a whole number
         pick: (t) => {
-          const i = near_(Math.round(t)); let im = i < 0 ? null : imgs[i], d = i < 0 ? 1e9 : Math.abs(i - t);
-          mid.forEach(m => { if (m[2] && Math.abs(m[0] - t) < d) { d = Math.abs(m[0] - t); im = m[2]; } });
-          return im;
-        },
-        load: () => { if (!on) { on = true; for (let i = 0; i < 6; i++) next(); } },
+          if (t !== here) { if (Math.abs(t - here) > 0.02) dir = t > here ? 1 : -1; here = t; if (wake) open(); }
+          return shown();
+        }
       };
     });
     const put = (im, y) => {
-      const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      const W = cv.width, H = cv.height, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.max(W / iw, H / ih), w = iw * k, h = ih * k;
       cx.save(); cx.beginPath(); cx.rect(0, y, W, H); cx.clip();
       cx.drawImage(im, (W - w) * 0.6, (H - h) * 0.5 + y, w, h); cx.restore();
     };
@@ -1904,21 +1929,21 @@ document.addEventListener('DOMContentLoaded', () => {
       clip,
       draw: (p) => {
         const d = Math.min(window.devicePixelRatio || 1, 2);
-        const W = Math.round(cv.clientWidth * d), H = Math.round(cv.clientHeight * d);
+        const W = Math.round(M.cw * d), H = Math.round(M.ch * d);
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; key = ''; }
         const k = clip.map((c, i) => c.pick(clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1)));
         const m = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0])), q = m * m * (3 - 2 * m);
-        const now = k.map(im => im ? im.src : '').join() + ':' + Math.round(q * H);
+        const now = k.map(m => m ? m.t : '').join() + ':' + Math.round(q * H);
         if (now === key) return;
         key = now;
         cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
         if (q < 1 && k[0]) {
-          put(k[0], -q * H);
+          put(k[0].pic, -q * H);
           if (q > 0) { const h = 0.46 * H * Math.min(1, q * 5); fadeDown(H - q * H - h, h, [[0, 0], [0.62, 0.74], [0.95, 1], [1, 1]]); }
         }
         if (q > 0 && k[1]) {
           const y = (1 - q) * H;
-          put(k[1], y);
+          put(k[1].pic, y);
           if (q < 1) fadeDown(y, 0.3 * H * Math.min(1, (1 - q) * 4), [[0, 1], [1, 0]]);
         }
       }
@@ -1928,13 +1953,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const driveFilm = () => {
     if (!film || !filmPin) return;
-    const vh = window.innerHeight, rt = docTop(film) - sy, tail = vh * FILM_TAIL;
-    const span = film.offsetHeight - vh - tail;
+    const vh = M.vh, rt = M.filmTop - sy, tail = vh * FILM_TAIL;
+    const span = M.filmH - vh - tail;
     const p = clamp01(-rt / span);
-    // fetched a scene ahead of the scroll, never before
-    if (rt < vh * 2.5) shots.clip[0].load();
+    // fetched while the farm is on screen, so they are here in time on a slow line; opened just before they are needed
+    if (rt < vh * 6) shots.clip[0].load();
+    if (rt < vh * 1.8) shots.clip[0].ready();
     if (p > 0.16) shots.clip[1].load();
-    shots.clip[0].mid(rt < vh * 2.5 && p < 0.6);
+    if (p > 0.38) shots.clip[1].ready();
 
     /* the catalogue goes up, the light goes out of the sky, and before it is
        quite gone it is coming up on the seed. no black is held between them */
@@ -2196,7 +2222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const HAND = 0.64;
   const driveHero = () => {
     if (!hero) return;
-    const h = hero.offsetHeight;
+    const h = M.hero;
     const p = Math.max(0, Math.min(1, sy / Math.max(1, h)));
 
     /* the words stay. an opening flower alone on black read as an empty page,
