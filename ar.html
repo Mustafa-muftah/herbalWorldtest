@@ -390,7 +390,7 @@
      field's own top edge had to travel up the viewport, and you watched a
      bright band slide in under the flower. now it is already there, behind,
      and only becomes visible as the light above it goes. */
-  .field{position:relative;height:821vh;margin-top:-100vh;margin-top:-100svh;}
+  .field{position:relative;height:1343vh;margin-top:-100vh;margin-top:-100svh;}
   .field-pin{
     margin-bottom:-220vh;     /* holds still behind the film until the film has fully come up */
     position:sticky;top:0;height:100vh;overflow:hidden;
@@ -517,7 +517,7 @@
     .field-copy > *{opacity:1;transform:none;}
   }
   @media (max-width:760px){
-    .field{height:618vh;}
+    .field{height:993vh;} #botanicals{top:584vh;}
     .field-clock{display:none;}
     /* a phone should not need two and a half screens of thumb to open one
        flower — the same bloom, over a shorter run */
@@ -539,7 +539,7 @@
      THE SKY ACT — the catalogue is read at altitude, between nine and
      noon, and the estate rises into frame as the camera tilts down.
      ============================================================ */
-  .sky-anchor{position:absolute;top:73%;left:0;width:1px;height:1px;}
+  .sky-anchor{position:absolute;top:813vh;left:0;width:1px;height:1px;}
   .sky-products{
     position:absolute;top:0;left:0;right:0;height:100vh;height:100svh;z-index:4;
     display:flex;align-items:center;justify-content:center;
@@ -652,7 +652,7 @@
      THE FILM — it is already pinned, unseen, while the catalogue hangs in
      the sky; the day goes out of the sky and the light comes up on the seed.
      ============================================================ */
-  .film{position:relative;height:2391vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film{position:relative;--tall:2141vh;height:var(--tall);margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
   .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -688,6 +688,8 @@
      THE END — rises over the sacks as the light goes off them.
      the overlap is FILM_TAIL in driveFilm.
      ============================================================ */
+  /* while the film still has something to show, the form is not on the page yet */
+  .film.held{height:calc(var(--tall) - 80vh);} .film.held + .end{display:none;}
   .end{position:relative;z-index:7;margin-top:-80vh;padding-top:16vh;}
   .end-in{width:90%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,7vw,7rem);align-items:start;}
   .end h2 em{font-style:italic;font-variation-settings:'SOFT' 44,'WONK' 1;
@@ -734,7 +736,7 @@
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
   @media (max-width:860px){
-    .film{height:1772vh;}
+    .film{--tall:1592vh;}
     .film-copy{top:19vh;}
     .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
     .film-pin::after{display:none;}
@@ -803,6 +805,7 @@
   .sky-products .cat-body{position:static;flex-direction:row;align-items:baseline;justify-content:space-between;gap:1rem;padding:.55rem 1.4rem 1rem;}
   .sky-products .cat-name{font-size:clamp(1.2rem,1.65vw,1.65rem);color:#0B1526;}
   .sky-products .cat-meta{font-size:.92rem;letter-spacing:0;text-transform:none;color:rgba(12,22,40,.66);white-space:nowrap;}
+  .film-anchor#process{top:185vh;} .film-anchor#packing{top:1361vh;} @media (max-width:860px){ .film-anchor#process{top:133vh;} .film-anchor#packing{top:980vh;} }
   .sky-products .cat{filter:none;transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);}
   .cat:focus-visible{outline:2px solid var(--violet);outline-offset:4px;}
   @media (max-width:680px){
@@ -1048,7 +1051,7 @@
 <!-- ================= SCENE TWO — the field ================= -->
 <section class="field" id="field">
   <span class="sky-anchor" id="botanicals"></span>
-  <span class="sky-anchor" id="farms" style="top:38%"></span>
+  <span class="sky-anchor" id="farms" style="top:23.4%"></span>
   <div class="field-pin" id="fieldPin">
     <div class="field-media">
       <img class="field-still" loading="lazy" src="assets/hero/field-dawn.webp" alt="" aria-hidden="true">
@@ -1114,8 +1117,8 @@
 
 <!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
 <section class="film" id="film">
-  <span class="film-anchor" id="process" style="top:7.6%"></span>
-  <span class="film-anchor" id="packing" style="top:56.1%"></span>
+  <span class="film-anchor" id="process"></span>
+  <span class="film-anchor" id="packing"></span>
   <div class="film-pin" id="filmPin">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="film-shade" id="filmShade"></div>
@@ -1271,10 +1274,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const measure = () => {
     M.vh = window.innerHeight; M.doc = document.documentElement.scrollHeight - M.vh; M.hero = heroH();
     M.fieldTop = field ? docTop(field) : 0; M.fieldH = field ? field.offsetHeight : 0;
-    M.filmTop = film ? docTop(film) : 0; M.filmH = film ? film.offsetHeight : 0;
+    M.filmTop = film ? docTop(film) : 0; M.filmH = film ? film.offsetHeight + (film.classList.contains('held') ? 0.8 * M.vh : 0) : 0;
     const c = document.getElementById('filmCanvas'); if (c) { M.cw = c.clientWidth; M.ch = c.clientHeight; }
     M.scene = 'top';
-    navLinks.forEach(l => { const el = sceneFor(l.dataset.scene); if (el && el.getBoundingClientRect().top <= M.vh * 0.42) M.scene = l.dataset.scene; });
+    navLinks.forEach(l => { const el = sceneFor(l.dataset.scene); if (el && el.getClientRects().length && el.getBoundingClientRect().top <= M.vh * 0.42) M.scene = l.dataset.scene; });
   };
 
   let ticking = false;
@@ -1681,6 +1684,15 @@ document.addEventListener('DOMContentLoaded', () => {
      section is shorter, and p still means what it always did up to there. */
   const LAST = 0.7;
   const FILM_IN = 0.64;
+  /* the products are what the page is for: they come up over twice the scroll and
+     stand for six and a half times what they had. the farm before them is as it was */
+  const PACE = [[IN_A, 1], [IN_B, 2], [FILM_IN, 6.5], [LAST, 1]];
+  const dayAt = (f) => {
+    let whole = 0, a = 0; PACE.forEach(([z, k]) => { whole += (z - a) * k; a = z; });
+    let left = f * whole; a = 0;
+    for (const [z, k] of PACE) { const len = (z - a) * k; if (left <= len) return a + left / k; left -= len; a = z; }
+    return LAST;
+  };
   const clockAt = (p) => p <= SCRUB
     ? hhmm(292 + (378 - 292) * (p / SCRUB))          // 04:52 -> 06:18, on the ground
     : hhmm(378 + (718 - 378) * ((p - SCRUB) / (1 - SCRUB)));  // -> 12:00, on the way up
@@ -1691,7 +1703,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!field || !fieldPin) return;
     const rt = M.fieldTop - sy, rb = rt + M.fieldH;
     const span = M.fieldH - M.vh;
-    const p = LAST * Math.max(0, Math.min(1, -rt / span));
+    const p = dayAt(Math.max(0, Math.min(1, -rt / span)));
     const inView = rt < window.innerHeight && rb > 0;
 
     // the sunrise plays out over the first stretch, then holds on its last
@@ -1707,7 +1719,7 @@ document.addEventListener('DOMContentLoaded', () => {
        appearing over the opening. it starts when the field actually takes the
        screen, which is the moment its pin reaches the top. */
     if (clock) clock.style.opacity = rt <= 0 && sy > M.hero * 0.83 ? '1' : '0';     // not over the opening words
-    if (fieldTime && inView) fieldTime.textContent = clockAt(p);
+    if (fieldTime && inView) fieldTime.textContent = clockAt(Math.min(p, FILM_IN));   // from there the film has the clock
     if (fieldTime && rt > window.innerHeight) {
       fieldTime.textContent = '04:52';
       if (fieldLabel) fieldLabel.textContent = (AR ? 'الفيوم \u00b7 قبل الفجر' : 'Alfayoum \u00b7 before first light');
@@ -1761,7 +1773,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (skyProducts) {
       // up into the sky, held to be read, and out with the light
       const on  = clamp01((p - IN_A) / (IN_B - IN_A));
-      const off = clamp01((p - FILM_IN) / (LAST - FILM_IN) / 0.42);
+      const off = clamp01((p - FILM_IN) / (LAST - FILM_IN) / 0.8);
       skyProducts.style.opacity = (on * (1 - off)).toFixed(3);
       skyProducts.style.visibility = on * (1 - off) > 0.002 ? 'visible' : 'hidden';
       skyProducts.style.transform = 'translateY(' + ((1 - on) * 7 - off * 9 + 2 - 4 * air).toFixed(2) + 'vh)';
@@ -1805,7 +1817,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the scroll and the story are not the same length. the cleaning (the story up
      to CUT) gets 2.4 times the scroll it had, most of it spent at the middle of
      each text; the way out to the sacks gets 2.2, and the packing moves as it did */
-  const CUT = 0.475, LONG = 2.4, LAST_HOLD = 0.45, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1] + LAST_HOLD,
+  const CUT = 0.475, LONG = 2.4, LAST_HOLD = 0.2, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1] + LAST_HOLD,
     SEED_END = CUT * LONG / WHOLE, OUT_END = SEED_END + (MOVE[1] - CUT) * AWAY / WHOLE, STAY = 1 - LAST_HOLD / WHOLE;     // from STAY on, the last picture stands
   const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
   let placeOf;
@@ -2014,9 +2026,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the light coming up on the seed, and the camera leaving for the sacks: longer
      in the scroll, and never quicker than a set time however hard the wheel is spun.
      outside `least` and `most` the visitor is well past it, so it hurries along */
-  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1, rush = 0, since = 0, hourWas = 0, panned = 0, filled = 0, speedY = 0, lastY = 0;
+  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1, toForm = location.hash === '#contact', always = reduced;
+  const hold = (on) => { if (film) film.classList.toggle('held', on && !always); };
+  // whoever goes by keyboard gets the whole page
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') { always = true; hold(false); } });
   // a link in the menu goes straight to its scene, without the ones between
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) skip = performance.now() + 1600; }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; skip = performance.now() + 1600; if (a.hash === '#contact') { toForm = true; hold(false); } }, true);
   const ease3 = (x) => x * x * (3 - 2 * x);
   const unhurried = (was, to, secs, least, most) => {
     if (was < 0) return to;
@@ -2028,6 +2043,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const driveFilm = () => {
     if (!film || !filmPin) return;
+    const now = performance.now(), direct = now < skip; if (direct && Math.abs(ty - sy) > 1) skip = Math.max(skip, now + 700);     // for as long as the jump lasts
     const vh = M.vh, rt = M.filmTop - sy, tail = vh * FILM_TAIL;
     const span = M.filmH - vh - tail;
     const u = clamp01(-rt / span), p = storyAt(u);
@@ -2047,35 +2063,27 @@ document.addEventListener('DOMContentLoaded', () => {
     filmPin.style.visibility = rt <= 0 && ie > 0 ? 'visible' : 'hidden';
     filmPin.style.opacity = ie.toFixed(3);
     fieldPin.classList.toggle('under', rt <= 0 && ie >= 1);
-    if (rt > 0) { rolling = false; leaving = 0; sacks = -1; hour = -1; shots.clip[0].roll(0, 0, true); return; }
+    if (rt > 0) { if (toForm && !direct) toForm = false; hold(!toForm); rolling = false; leaving = 0; sacks = -1; hour = -1; shots.clip[0].roll(0, 0, true); return; }
     bakeShade();
     /* the camera waits for the last seeds to settle before it goes, then sinks slowly.
        however far ahead the hand is, the cleaning is seen to its end first */
     const still = shots.clip[0].at().t > shots.clip[0].N - 5, go = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0]));
-    const now = performance.now(), direct = now < skip; if (direct && Math.abs(ty - sy) > 1) skip = Math.max(skip, now + 700);     // for as long as the jump lasts
     const past = -rt > span + tail;
     if (past) { leaving = go; sacks = p; }
-    /* the last scene is never lost. someone about to reach the form with the film still
-       running gets the same way out as everyone, only quicker: the words go, the camera
-       sinks from the seed to the finished sacks, the hour runs on. standing still never
-       sets it off, then the film simply plays */
-    speedY += ((ty - lastY) / Math.max(4, gap) * 1000 - speedY) * (1 - Math.exp(-Math.min(gap, 64) / 90)); lastY = ty;
-    const left = M.filmTop + span - ty, behind = leaving < 1 || sacks < Math.min(p, 0.93);
-    if (!rush && !direct && !past && behind && p > 0.7 && speedY > vh * 0.25 && left < Math.min(vh * 3, Math.max(vh * 0.35, speedY * 0.95))) { rush = Math.max(260, Math.min(600, left / speedY * 600)); since = now; hourWas = hour; panned = leaving; filled = sacks; }
-    if (rush && (past || direct || p < 0.6 || !behind || now - since < 80 && speedY < vh * 0.25)) rush = 0;
-    const off = rush ? clamp01((now - since - 80) / rush) : 0;
-    if (rush) leaving = panned + (1 - panned) * off;
-    else leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.6, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
+    /* the form comes onto the page when the film has been seen: until then the page
+       simply ends here, and what is left plays out. a link to the form brings it at once */
+    const behind = leaving < 1 || sacks < Math.min(p, 0.99);
+    hold(behind && !toForm && ty <= M.filmTop + span + 4);
+    if (toForm && !direct && p < 0.9) toForm = false;
+    leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.6, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
     // then the filling, from its beginning
     const fill = leaving < 0.3 ? Math.min(p, PLAY[1][0]) : leaving < 0.8 ? Math.min(p, 0.56) : p, pace = gap > 64 ? 0.064 : gap / 1000;
     sacks = sacks < 0 || direct || leaving <= 0 ? fill : sacks + Math.max(-0.5 * pace, Math.min(0.12 * pace, fill - sacks));
-    // caught before the camera moved: the sacks below are the finished ones. later than that, they finish quickly
-    if (rush) sacks = panned < 0.02 ? p : Math.max(sacks, filled + (p - filled) * off);
     shots.draw(p, ie <= 0 || leaving >= 1 || direct, leaving, opened < 0.5 && !direct, sacks);
-    if (leaving !== go || opened !== want || sacks !== fill || rush) rolling = true;
+    if (leaving !== go || opened !== want || sacks !== fill) rolling = true;
     // the words go with the seed, not with the hand
-    film.classList.toggle('brisk', !!rush || te > 0);
-    const said = rush && (off < 0.8 || sacks < WHEN[6][0]) ? -1 : leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
+    film.classList.toggle('brisk', te > 0);
+    const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
     document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
@@ -2096,8 +2104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lastU = u;
     // it never ticks against the hand
     const tick = (due - hour) * (1 - Math.exp(-Math.min(gap, 64) / 110));
-    if (rush) hour = Math.max(hour, hourWas + (u - hourWas) * off);
-    else if (hour < 0 || direct || past) hour = due;
+    if (hour < 0 || direct || past) hour = due;
     else if (tick * way > 0) hour += tick;
     if (Math.abs(due - hour) < 0.0004) hour = due; else if (tick * way > 0) rolling = true;
     if (fieldTime) fieldTime.textContent = hhmm(hour < STAY ? CLOCK_OUT + (1012 - CLOCK_OUT) * hour / STAY : 1012 + 38 * (hour - STAY) / (1 - STAY));
