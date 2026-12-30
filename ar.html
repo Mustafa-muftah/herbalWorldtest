@@ -842,6 +842,7 @@
   }
   .step{visibility:hidden;transition:opacity .4s var(--ease-out),transform .7s var(--ease-out),visibility 0s .4s;}
   .step.on{visibility:visible;transition-delay:.14s,.14s,0s;}
+  .film.brisk .step:not(.on){transition:opacity .12s linear,visibility 0s .12s;}
   .step.on a{pointer-events:auto;}   /* the film lets the scroll through, its buttons do not */
   .step .ghost-btn{align-self:flex-start;margin-top:.5rem;}
   .lang a{text-decoration:none;color:rgba(240,237,244,.62);padding:.5rem .2rem;transition:color .3s ease;}
@@ -2013,7 +2014,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the light coming up on the seed, and the camera leaving for the sacks: longer
      in the scroll, and never quicker than a set time however hard the wheel is spun.
      outside `least` and `most` the visitor is well past it, so it hurries along */
-  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1, dip = 0, end = false;
+  let opened = -1, leaving = -1, sacks = -1, hour = -1, skip = 0, lastU = 0, way = 1, rush = 0, since = 0, hourWas = 0, panned = 0, filled = 0, speedY = 0, lastY = 0;
   // a link in the menu goes straight to its scene, without the ones between
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) skip = performance.now() + 1600; }, true);
   const ease3 = (x) => x * x * (3 - 2 * x);
@@ -2053,24 +2054,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const still = shots.clip[0].at().t > shots.clip[0].N - 5, go = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0]));
     const now = performance.now(), direct = now < skip; if (direct && Math.abs(ty - sy) > 1) skip = Math.max(skip, now + 700);     // for as long as the jump lasts
     const past = -rt > span + tail;
-    if (past) { leaving = go; sacks = p; dip = 0; end = false; }
-    /* the last scene is never lost: whoever is on the way to the form with the film
-       still running gets it now, through a short dark */
-    if (!direct && way > 0 && u > 1 - 2.1 * vh / span && (leaving < 1 || sacks < 0.9)) end = true;
-    if (u < STAY) end = false;
-    dip = clamp01(dip + (end ? 1 : -1) * Math.min(gap, 64) / 170);
-    const change = end && dip >= 1;
-    if (change) { leaving = 1; sacks = p; end = false; }
-    if (dip > 0) rolling = true;
-    leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.6, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
+    if (past) { leaving = go; sacks = p; }
+    /* the last scene is never lost. someone about to reach the form with the film still
+       running gets the same way out as everyone, only quicker: the words go, the camera
+       sinks from the seed to the finished sacks, the hour runs on. standing still never
+       sets it off, then the film simply plays */
+    speedY += ((ty - lastY) / Math.max(4, gap) * 1000 - speedY) * (1 - Math.exp(-Math.min(gap, 64) / 90)); lastY = ty;
+    const left = M.filmTop + span - ty, behind = leaving < 1 || sacks < Math.min(p, 0.93);
+    if (!rush && !direct && !past && behind && p > 0.7 && speedY > vh * 0.25 && left < Math.min(vh * 3, Math.max(vh * 0.35, speedY * 0.95))) { rush = Math.max(260, Math.min(600, left / speedY * 600)); since = now; hourWas = hour; panned = leaving; filled = sacks; }
+    if (rush && (past || direct || p < 0.6 || !behind || now - since < 80 && speedY < vh * 0.25)) rush = 0;
+    const off = rush ? clamp01((now - since - 80) / rush) : 0;
+    if (rush) leaving = panned + (1 - panned) * off;
+    else leaving = unhurried(leaving, go > 0 && !still && !direct ? Math.max(0, Math.min(leaving, go)) : go, 1.6, direct ? clamp01((p - 0.535) / 0.035) : 0, clamp01((p - 0.38) / 0.07));
     // then the filling, from its beginning
     const fill = leaving < 0.3 ? Math.min(p, PLAY[1][0]) : leaving < 0.8 ? Math.min(p, 0.56) : p, pace = gap > 64 ? 0.064 : gap / 1000;
     sacks = sacks < 0 || direct || leaving <= 0 ? fill : sacks + Math.max(-0.5 * pace, Math.min(0.12 * pace, fill - sacks));
-    shots.draw(p, ie <= 0 || leaving >= 1 || direct || change, leaving, opened < 0.5 && !direct, sacks);
-    if (leaving !== go || opened !== want || sacks !== fill || dip > 0) rolling = true;
+    // caught before the camera moved: the sacks below are the finished ones. later than that, they finish quickly
+    if (rush) sacks = panned < 0.02 ? p : Math.max(sacks, filled + (p - filled) * off);
+    shots.draw(p, ie <= 0 || leaving >= 1 || direct, leaving, opened < 0.5 && !direct, sacks);
+    if (leaving !== go || opened !== want || sacks !== fill || rush) rolling = true;
     // the words go with the seed, not with the hand
-    const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
-    document.getElementById('filmCanvas').style.opacity = (lit * (1 - dip) * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
+    film.classList.toggle('brisk', !!rush || te > 0);
+    const said = rush && (off < 0.8 || sacks < WHEN[6][0]) ? -1 : leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(sacks, WHEN[4][0]);
+    document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
     filmSteps.forEach((el, i) => {
@@ -2090,7 +2096,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lastU = u;
     // it never ticks against the hand
     const tick = (due - hour) * (1 - Math.exp(-Math.min(gap, 64) / 110));
-    if (hour < 0 || direct || past) hour = due;
+    if (rush) hour = Math.max(hour, hourWas + (u - hourWas) * off);
+    else if (hour < 0 || direct || past) hour = due;
     else if (tick * way > 0) hour += tick;
     if (Math.abs(due - hour) < 0.0004) hour = due; else if (tick * way > 0) rolling = true;
     if (fieldTime) fieldTime.textContent = hhmm(hour < STAY ? CLOCK_OUT + (1012 - CLOCK_OUT) * hour / STAY : 1012 + 38 * (hour - STAY) / (1 - STAY));
