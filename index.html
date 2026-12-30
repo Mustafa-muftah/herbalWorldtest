@@ -392,6 +392,7 @@
      and only becomes visible as the light above it goes. */
   .field{position:relative;height:821vh;margin-top:-100vh;margin-top:-100svh;}
   .field-pin{
+    margin-bottom:-220vh;     /* holds still behind the film until the film has fully come up */
     position:sticky;top:0;height:100vh;overflow:hidden;
     display:flex;align-items:flex-end;
   }
@@ -651,7 +652,7 @@
      THE FILM — it is already pinned, unseen, while the catalogue hangs in
      the sky; the day goes out of the sky and the light comes up on the seed.
      ============================================================ */
-  .film{position:relative;height:1940vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film{position:relative;height:2036vh;margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
   .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -733,7 +734,7 @@
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
   @media (max-width:860px){
-    .film{height:1447vh;}
+    .film{height:1516vh;}
     .film-copy{top:19vh;}
     .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
     .film-pin::after{display:none;}
@@ -1112,8 +1113,8 @@
 
 <!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
 <section class="film" id="film">
-  <span class="film-anchor" id="process" style="top:10.3%"></span>
-  <span class="film-anchor" id="packing" style="top:68.9%"></span>
+  <span class="film-anchor" id="process" style="top:9.8%"></span>
+  <span class="film-anchor" id="packing" style="top:70.3%"></span>
   <div class="film-pin" id="filmPin">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="film-shade" id="filmShade"></div>
@@ -1801,8 +1802,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const SHADED = [0, 1, 1, 0, 1, 1, 1];
   /* the scroll and the story are not the same length. the cleaning (the story up
      to CUT) gets 2.6 times the scroll it had, most of it spent at the middle of
-     each text; the packing after it moves exactly as it did */
-  const CUT = 0.475, LONG = 2.6, SEED_END = CUT * LONG / (CUT * LONG + 1 - CUT);
+     each text; the way out to the sacks gets 2.2, and the packing moves as it did */
+  const CUT = 0.475, LONG = 2.6, AWAY = 2.2, WHOLE = CUT * LONG + (MOVE[1] - CUT) * AWAY + 1 - MOVE[1],
+    SEED_END = CUT * LONG / WHOLE, OUT_END = SEED_END + (MOVE[1] - CUT) * AWAY / WHOLE;
   const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
   const storyAt = (() => {
     const n = 600, base = LONG - REST.length * HOLD * HALF / CUT, sum = [0];
@@ -1811,7 +1813,8 @@ document.addEventListener('DOMContentLoaded', () => {
       sum.push(sum[i] + REST.reduce((w, c) => Math.abs(p - c) < HALF ? w + HOLD * Math.cos((p - c) / HALF * Math.PI / 2) ** 2 : w, base));
     }
     return (u) => {
-      if (u >= SEED_END) return CUT + (u - SEED_END) / (1 - SEED_END) * (1 - CUT);
+      if (u >= OUT_END) return MOVE[1] + (u - OUT_END) / (1 - OUT_END) * (1 - MOVE[1]);
+      if (u >= SEED_END) return CUT + (u - SEED_END) / (OUT_END - SEED_END) * (MOVE[1] - CUT);
       const want = u / SEED_END * sum[n]; let a = 0, b = n;
       while (b - a > 1) { const m = (a + b) >> 1; if (sum[m] <= want) a = m; else b = m; }
       return (a + (want - sum[a]) / (sum[b] - sum[a])) / n * CUT;
@@ -1896,7 +1899,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const far = to - film, way = Math.sign(far);
         if (!far) { speed = 0; return false; }
         const dt = Math.min(ms, 64) / 1000, top = SLOW + (HURRY - SLOW) * clamp01((Math.abs(far) - 24) / 40);
-        const aim = way * Math.min(top, Math.abs(far) * 4 + 1.5);           // eases to a stop, on a whole picture
+        const near = Math.floor(film), wide = line[Math.min(near + 1, line.length - 1)].t - line[Math.min(near, line.length - 2)].t;
+        const aim = way * Math.min(wide > 0.9 ? top * 0.55 : top, Math.abs(far) * 4 + 1.5);           // eases to a stop, on a whole picture
         speed += (aim - speed) * (1 - Math.exp(-dt / 0.14));
         let go = film + speed * dt;
         if ((to - go) * way <= 0) go = to;
@@ -1947,8 +1951,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     return {
       clip,
-      draw: (p, cut) => {
-        rolling = clip[0].roll(clamp01((p - PLAY[0][0]) / (PLAY[0][1] - PLAY[0][0])) * (clip[0].N - 1), gap, cut);
+      draw: (p, cut, m, wait) => {
+        rolling = clip[0].roll(wait ? 0 : clamp01((p - PLAY[0][0]) / (PLAY[0][1] - PLAY[0][0])) * (clip[0].N - 1), gap, cut);
         const reel = clip[0].at();
         const d = Math.min(window.devicePixelRatio || 1, 2);
         const W = Math.round(M.cw * d), H = Math.round(M.ch * d);
@@ -1956,7 +1960,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const k = clip.map((c, i) => c.pick(i ? clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1) : reel.t));
         // one picture melts into the next, so slow does not mean stepped
         const mix = reel.a.pic && reel.b.pic && reel.a !== reel.b ? Math.round(reel.f * reel.f * (3 - 2 * reel.f) * 12) / 12 : -1;
-        const m = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0])), q = m * m * (3 - 2 * m);
+        const q = m * m * (3 - 2 * m);
         const now = k.map((m, i) => !i && mix >= 0 ? reel.a.t + '+' + mix : m ? m.t : '').join() + ':' + Math.round(q * H);
         if (now === key) return;
         key = now;
@@ -1998,6 +2002,19 @@ document.addEventListener('DOMContentLoaded', () => {
     filmShade.classList.add('baked');
   };
 
+  /* the light coming up on the seed, and the camera leaving for the sacks: longer
+     in the scroll, and never quicker than a set time however hard the wheel is spun.
+     outside `least` and `most` the visitor is well past it, so it hurries along */
+  let opened = -1, leaving = -1;
+  const ease3 = (x) => x * x * (3 - 2 * x);
+  const unhurried = (was, to, secs, least, most) => {
+    if (was < 0) return to;
+    const step = Math.min(gap, 64) / 1000 / secs, dash = Math.min(gap, 64) / 1000 / 0.65;
+    if (was < least) return Math.min(least, was + dash);
+    if (was > most) return Math.max(most, was - dash);
+    return was + Math.max(-step, Math.min(step, to - was));
+  };
+
   const driveFilm = () => {
     if (!film || !filmPin) return;
     const vh = M.vh, rt = M.filmTop - sy, tail = vh * FILM_TAIL;
@@ -2011,17 +2028,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* the catalogue goes up, the light goes out of the sky, and before it is
        quite gone it is coming up on the seed. no black is held between them */
-    const inn = clamp01((-rt / (vh * 0.62) - 0.24) / 0.5), ie = inn * inn * (3 - 2 * inn);
-    const lit = clamp01((-rt / (vh * 0.62) - 0.5) / 0.5);
+    const d = -rt / vh, want = clamp01((d - 0.02) / 1.1);
+    // going back up there is only the sky to return to, so there it simply follows the hand
+    opened = d <= 0 ? 0 : want < opened ? want : unhurried(opened, want, 1.7, clamp01((d - 1.9) / 0.7), 1);
+    const ie = ease3(clamp01(opened / 0.72)), lit = ease3(clamp01((opened - 0.3) / 0.7));
     const te = clamp01((-rt - span) / tail / 0.85);
     filmPin.style.visibility = rt <= 0 && ie > 0 ? 'visible' : 'hidden';
     filmPin.style.opacity = ie.toFixed(3);
     fieldPin.classList.toggle('under', rt <= 0 && ie >= 1);
     if (rt > 0) { rolling = false; shots.clip[0].roll(0, 0, true); return; }
     bakeShade();
-    shots.draw(p, ie <= 0 || p > MOVE[1]);
+    /* the camera waits for the last seeds to settle before it goes, then sinks slowly.
+       past a point it goes anyway: whoever is in a hurry is not kept */
+    const still = shots.clip[0].at().t > shots.clip[0].N - 5, go = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0]));
+    leaving = unhurried(leaving, go > 0 && !still ? Math.max(0, Math.min(leaving, go)) : go, 1.9, clamp01((p - 0.535) / 0.035), clamp01((p - 0.38) / 0.07));
+    shots.draw(p, ie <= 0 || leaving >= 1, leaving, opened < 0.5);
+    if (leaving !== go || opened !== want) rolling = true;
     // the words go with the seed, not with the hand
-    const said = p < CUT ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : p;
+    const said = leaving > 0.12 && leaving < 0.75 ? -1 : leaving <= 0.12 ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : Math.max(p, WHEN[4][0]);
     document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
