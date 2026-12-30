@@ -651,7 +651,7 @@
      THE FILM — it is already pinned, unseen, while the catalogue hangs in
      the sky; the day goes out of the sky and the light comes up on the seed.
      ============================================================ */
-  .film{position:relative;height:1750vh;margin-top:-162vh;z-index:6;pointer-events:none;}
+  .film{position:relative;height:1940vh;margin-top:-162vh;z-index:6;pointer-events:none;}
   .film-anchor{position:absolute;left:0;width:1px;height:1px;}
   .film-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;opacity:0;visibility:hidden;}
   .film-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -733,7 +733,7 @@
     .sky-products .cats-foot{margin-top:0;padding-top:0;border:0;}
   }
   @media (max-width:860px){
-    .film{height:1310vh;}
+    .film{height:1447vh;}
     .film-copy{top:19vh;}
     .film-shade{background:linear-gradient(to bottom,rgba(0,0,0,.86),rgba(0,0,0,.68) 300px,rgba(0,0,0,.12) 430px,rgba(0,0,0,0) 520px);}
     .film-pin::after{display:none;}
@@ -1112,8 +1112,8 @@
 
 <!-- ========== THE FILM — one seed, from the sieve to the sack ========== -->
 <section class="film" id="film">
-  <span class="film-anchor" id="process" style="top:9.6%"></span>
-  <span class="film-anchor" id="packing" style="top:66.2%"></span>
+  <span class="film-anchor" id="process" style="top:10.3%"></span>
+  <span class="film-anchor" id="packing" style="top:68.9%"></span>
   <div class="film-pin" id="filmPin">
     <canvas id="filmCanvas" aria-hidden="true"></canvas>
     <div class="film-shade" id="filmShade"></div>
@@ -1319,11 +1319,10 @@ document.addEventListener('DOMContentLoaded', () => {
      SMOOTH is true only when the wheel is being taken over below, in which
      case the number is already eased and damping it twice only puts the
      scenes behind everything else. */
-  let sy = window.scrollY, ty = sy, raf = 0, glideLast = 0;
-  let fy = sy;       // the seed follows a little behind the rest, and comes to a stop softly
+  let sy = window.scrollY, ty = sy, raf = 0, glideLast = 0, gap = 16.67, rolling = false;     // rolling: the seed is still on its way
   let SMOOTH = false;
   const glide = (now) => {
-    const gap = glideLast ? now - glideLast : 16.67;
+    gap = glideLast ? now - glideLast : 16.67;
     if (SMOOTH) sy = ty;
     else {
       const dt = glideLast ? Math.min(now - glideLast, 64) : 16.67;
@@ -1331,16 +1330,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     glideLast = now;
     if (Math.abs(ty - sy) < 0.08) sy = ty;
-    const into = M.filmH ? (sy - M.filmTop) / (M.filmH - M.vh * (1 + FILM_TAIL)) : -1;
-    if (into <= 0 || into >= SEED_END || Math.abs(sy - fy) > M.vh * 1.5) fy = sy;
-    else {
-      // the lag is let go of before the scene ends, so nothing jumps where it hands over
-      const soft = Math.max(0.13, 1 - (SEED_END - into) / 0.06, 1 - into / 0.03);
-      fy += (sy - fy) * (1 - Math.pow(1 - Math.min(soft, 0.999), Math.min(gap, 64) / 16.67));
-      if (Math.abs(sy - fy) < 0.3) fy = sy;
-    }
     ticking = true; onScroll();
-    if (sy !== ty || fy !== sy) raf = requestAnimationFrame(glide);
+    if (sy !== ty || rolling) raf = requestAnimationFrame(glide);
     else { raf = 0; glideLast = 0; }
   };
   const requestScroll = () => {
@@ -1809,9 +1800,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHEN = [[0.055, 0.130], [0.142, 0.250], [0.262, 0.390], [0.402, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
   const SHADED = [0, 1, 1, 0, 1, 1, 1];
   /* the scroll and the story are not the same length. the cleaning (the story up
-     to CUT) gets 2.2 times the scroll it had, most of it spent at the middle of
+     to CUT) gets 2.6 times the scroll it had, most of it spent at the middle of
      each text; the packing after it moves exactly as it did */
-  const CUT = 0.475, LONG = 2.2, SEED_END = CUT * LONG / (CUT * LONG + 1 - CUT);
+  const CUT = 0.475, LONG = 2.6, SEED_END = CUT * LONG / (CUT * LONG + 1 - CUT);
   const REST = [0.092, 0.196, 0.326, 0.442], HALF = 0.02, HOLD = 3;
   const storyAt = (() => {
     const n = 600, base = LONG - REST.length * HOLD * HALF / CUT, sum = [0];
@@ -1893,6 +1884,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
       const place = new Map(all.map(m => [m.t, m]));
+      /* slow motion. the hand says where to, the scene goes there at its own pace,
+         picture by picture: none is passed over, and if the next is not open yet it
+         waits for it a moment. far behind, it hurries a little, never more */
+      const line = [...all].sort((a, b) => a.t - b.t), SLOW = 18, HURRY = 24;
+      const spot = (t) => { let i = 0; while (i < line.length - 2 && line[i + 1].t <= t) i++; return Math.min(line.length - 1, i + (t - line[i].t) / (line[i + 1].t - line[i].t)); };
+      let film = -1, speed = 0, held = 0;
+      const roll = (t, ms, cut) => {
+        const to = Math.round(spot(t));
+        if (film < 0 || cut) { film = to; speed = 0; return false; }
+        const far = to - film, way = Math.sign(far);
+        if (!far) { speed = 0; return false; }
+        const dt = Math.min(ms, 64) / 1000, top = SLOW + (HURRY - SLOW) * clamp01((Math.abs(far) - 24) / 40);
+        const aim = way * Math.min(top, Math.abs(far) * 4 + 1.5);           // eases to a stop, on a whole picture
+        speed += (aim - speed) * (1 - Math.exp(-dt / 0.14));
+        let go = film + speed * dt;
+        if ((to - go) * way <= 0) go = to;
+        const next = speed > 0 ? Math.floor(film) + 1 : Math.ceil(film) - 1, m = line[next];
+        if (m && !m.pic && m.blob && !old && (speed > 0 ? go > next - 1 : go < next + 1) && held < 300) { held += ms; here = line[Math.round(film)].t; dir = Math.sign(speed) || 1; open(); return true; }
+        held = 0; film = go;
+        return film !== to;
+      };
       // refused or dropped: ask again after a while, rather than leave a hole in the film
       const get = (u, n) => fetch(u).then(r => { if (!r.ok) throw 0; return r.blob(); })
         .catch(() => n > 4 ? null : new Promise(go => setTimeout(go, [1500, 4000, 12000, 31000, 31000][n])).then(() => get(u, n + 1)));
@@ -1907,6 +1919,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return {
         N,
         load: () => { if (!on) { on = true; if (!bitmaps) fallback(); else { next(); next(); } } },
+        roll,
+        at: () => { const i = Math.floor(film), a = line[i], b = line[Math.min(i + 1, line.length - 1)]; return { t: a.t + (b.t - a.t) * (film - i), a, b, f: film - i }; },
         ready: () => { if (!wake) { wake = true; here = 0; open(); } },
         // the nearest picture there is to a place that need not be a whole number
         pick: (t) => {
@@ -1933,18 +1947,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     return {
       clip,
-      draw: (p) => {
+      draw: (p, cut) => {
+        rolling = clip[0].roll(clamp01((p - PLAY[0][0]) / (PLAY[0][1] - PLAY[0][0])) * (clip[0].N - 1), gap, cut);
+        const reel = clip[0].at();
         const d = Math.min(window.devicePixelRatio || 1, 2);
         const W = Math.round(M.cw * d), H = Math.round(M.ch * d);
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; key = ''; }
-        const k = clip.map((c, i) => c.pick(clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1)));
+        const k = clip.map((c, i) => c.pick(i ? clamp01((p - PLAY[i][0]) / (PLAY[i][1] - PLAY[i][0])) * (c.N - 1) : reel.t));
+        // one picture melts into the next, so slow does not mean stepped
+        const mix = reel.a.pic && reel.b.pic && reel.a !== reel.b ? Math.round(reel.f * reel.f * (3 - 2 * reel.f) * 12) / 12 : -1;
         const m = clamp01((p - MOVE[0]) / (MOVE[1] - MOVE[0])), q = m * m * (3 - 2 * m);
-        const now = k.map(m => m ? m.t : '').join() + ':' + Math.round(q * H);
+        const now = k.map((m, i) => !i && mix >= 0 ? reel.a.t + '+' + mix : m ? m.t : '').join() + ':' + Math.round(q * H);
         if (now === key) return;
         key = now;
         cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
         if (q < 1 && k[0]) {
-          put(k[0].pic, -q * H);
+          if (mix < 0) put(k[0].pic, -q * H);
+          else { if (mix < 1) put(reel.a.pic, -q * H); if (mix > 0) { cx.globalAlpha = mix; put(reel.b.pic, -q * H); cx.globalAlpha = 1; } }
           if (q > 0) { const h = 0.46 * H * Math.min(1, q * 5); fadeDown(H - q * H - h, h, [[0, 0], [0.62, 0.74], [0.95, 1], [1, 1]]); }
         }
         if (q > 0 && k[1]) {
@@ -1983,7 +2002,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!film || !filmPin) return;
     const vh = M.vh, rt = M.filmTop - sy, tail = vh * FILM_TAIL;
     const span = M.filmH - vh - tail;
-    const u = clamp01(-rt / span), p = storyAt(clamp01((fy - M.filmTop) / span));
+    const u = clamp01(-rt / span), p = storyAt(u);
     // fetched while the farm is on screen, so they are here in time on a slow line; opened just before they are needed
     if (rt < vh * 6) shots.clip[0].load();
     if (rt < vh * 1.8) shots.clip[0].ready();
@@ -1998,14 +2017,16 @@ document.addEventListener('DOMContentLoaded', () => {
     filmPin.style.visibility = rt <= 0 && ie > 0 ? 'visible' : 'hidden';
     filmPin.style.opacity = ie.toFixed(3);
     fieldPin.classList.toggle('under', rt <= 0 && ie >= 1);
-    if (rt > 0) return;
+    if (rt > 0) { rolling = false; shots.clip[0].roll(0, 0, true); return; }
     bakeShade();
-    shots.draw(p);
+    shots.draw(p, ie <= 0 || p > MOVE[1]);
+    // the words go with the seed, not with the hand
+    const said = p < CUT ? PLAY[0][0] + shots.clip[0].at().t / (shots.clip[0].N - 1) * (PLAY[0][1] - PLAY[0][0]) : p;
     document.getElementById('filmCanvas').style.opacity = (lit * (1 - 0.94 * te * te * (3 - 2 * te))).toFixed(3);
 
     let dark = false;
     filmSteps.forEach((el, i) => {
-      const on = p >= WHEN[i][0] && p < WHEN[i][1] && te < 0.12;
+      const on = said >= WHEN[i][0] && said < WHEN[i][1] && te < 0.12;
       if (on && SHADED[i]) dark = true;
       if (on) filmShade.classList.toggle('sack', i > 3);
       el.classList.toggle('on', on);
