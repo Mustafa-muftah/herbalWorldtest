@@ -1781,63 +1781,11 @@ document.addEventListener('DOMContentLoaded', () => {
      second, so the seed that falls into the sack is falling from the pile
      you were just looking at.
      ============================================================ */
-  const CLIPS = {
-    // a phone gets a tall crop: sharper on its screen, a third of the weight
-    wide: [[
-      "assets/seeds/wide/001.avif", "assets/seeds/wide/002.avif", "assets/seeds/wide/003.avif", "assets/seeds/wide/004.avif", "assets/seeds/wide/005.avif", "assets/seeds/wide/006.avif",
-      "assets/seeds/wide/007.avif", "assets/seeds/wide/008.avif", "assets/seeds/wide/009.avif", "assets/seeds/wide/010.avif", "assets/seeds/wide/011.avif", "assets/seeds/wide/012.avif",
-      "assets/seeds/wide/013.avif", "assets/seeds/wide/014.avif", "assets/seeds/wide/015.avif", "assets/seeds/wide/016.avif", "assets/seeds/wide/017.avif", "assets/seeds/wide/018.avif",
-      "assets/seeds/wide/019.avif", "assets/seeds/wide/020.avif", "assets/seeds/wide/021.avif", "assets/seeds/wide/022.avif", "assets/seeds/wide/023.avif", "assets/seeds/wide/024.avif",
-      "assets/seeds/wide/025.avif", "assets/seeds/wide/026.avif", "assets/seeds/wide/027.avif", "assets/seeds/wide/028.avif", "assets/seeds/wide/029.avif", "assets/seeds/wide/030.avif",
-      "assets/seeds/wide/031.avif", "assets/seeds/wide/032.avif", "assets/seeds/wide/033.avif", "assets/seeds/wide/034.avif", "assets/seeds/wide/035.avif", "assets/seeds/wide/036.avif",
-      "assets/seeds/wide/037.avif", "assets/seeds/wide/038.avif", "assets/seeds/wide/039.avif", "assets/seeds/wide/040.avif", "assets/seeds/wide/041.avif", "assets/seeds/wide/042.avif",
-      "assets/seeds/wide/043.avif", "assets/seeds/wide/044.avif", "assets/seeds/wide/045.avif", "assets/seeds/wide/046.avif", "assets/seeds/wide/047.avif", "assets/seeds/wide/048.avif",
-      "assets/seeds/wide/049.avif", "assets/seeds/wide/050.avif", "assets/seeds/wide/051.avif", "assets/seeds/wide/052.avif", "assets/seeds/wide/053.avif", "assets/seeds/wide/054.avif",
-      "assets/seeds/wide/055.avif", "assets/seeds/wide/056.avif", "assets/seeds/wide/057.avif", "assets/seeds/wide/058.avif", "assets/seeds/wide/059.avif", "assets/seeds/wide/060.avif",
-      "assets/seeds/wide/061.avif", "assets/seeds/wide/062.avif", "assets/seeds/wide/063.avif", "assets/seeds/wide/064.avif", "assets/seeds/wide/065.avif", "assets/seeds/wide/066.avif",
-      "assets/seeds/wide/067.avif", "assets/seeds/wide/068.avif", "assets/seeds/wide/069.avif", "assets/seeds/wide/070.avif", "assets/seeds/wide/071.avif", "assets/seeds/wide/072.avif",
-      "assets/seeds/wide/073.avif", "assets/seeds/wide/074.avif", "assets/seeds/wide/075.avif", "assets/seeds/wide/076.avif", "assets/seeds/wide/077.avif", "assets/seeds/wide/078.avif",
-      "assets/seeds/wide/079.avif", "assets/seeds/wide/080.avif", "assets/seeds/wide/081.avif", "assets/seeds/wide/082.avif", "assets/seeds/wide/083.avif", "assets/seeds/wide/084.avif"], [
-      "assets/pack/wide/001.avif", "assets/pack/wide/002.avif", "assets/pack/wide/003.avif", "assets/pack/wide/004.avif", "assets/pack/wide/005.avif", "assets/pack/wide/006.avif",
-      "assets/pack/wide/007.avif", "assets/pack/wide/008.avif", "assets/pack/wide/009.avif", "assets/pack/wide/010.avif", "assets/pack/wide/011.avif", "assets/pack/wide/012.avif",
-      "assets/pack/wide/013.avif", "assets/pack/wide/014.avif", "assets/pack/wide/015.avif", "assets/pack/wide/016.avif", "assets/pack/wide/017.avif", "assets/pack/wide/018.avif",
-      "assets/pack/wide/019.avif", "assets/pack/wide/020.avif", "assets/pack/wide/021.avif", "assets/pack/wide/022.avif", "assets/pack/wide/023.avif", "assets/pack/wide/024.avif",
-      "assets/pack/wide/025.avif", "assets/pack/wide/026.avif", "assets/pack/wide/027.avif", "assets/pack/wide/028.avif", "assets/pack/wide/029.avif", "assets/pack/wide/030.avif",
-      "assets/pack/wide/031.avif", "assets/pack/wide/032.avif", "assets/pack/wide/033.avif", "assets/pack/wide/034.avif", "assets/pack/wide/035.avif", "assets/pack/wide/036.avif",
-      "assets/pack/wide/037.avif", "assets/pack/wide/038.avif", "assets/pack/wide/039.avif", "assets/pack/wide/040.avif", "assets/pack/wide/041.avif", "assets/pack/wide/042.avif",
-      "assets/pack/wide/043.avif", "assets/pack/wide/044.avif", "assets/pack/wide/045.avif", "assets/pack/wide/046.avif", "assets/pack/wide/047.avif", "assets/pack/wide/048.avif",
-      "assets/pack/wide/049.avif", "assets/pack/wide/050.avif", "assets/pack/wide/051.avif", "assets/pack/wide/052.avif", "assets/pack/wide/053.avif", "assets/pack/wide/054.avif",
-      "assets/pack/wide/055.avif", "assets/pack/wide/056.avif", "assets/pack/wide/057.avif", "assets/pack/wide/058.avif", "assets/pack/wide/059.avif", "assets/pack/wide/060.avif",
-      "assets/pack/wide/061.avif", "assets/pack/wide/062.avif", "assets/pack/wide/063.avif", "assets/pack/wide/064.avif", "assets/pack/wide/065.avif", "assets/pack/wide/066.avif",
-      "assets/pack/wide/067.avif", "assets/pack/wide/068.avif", "assets/pack/wide/069.avif", "assets/pack/wide/070.avif", "assets/pack/wide/071.avif", "assets/pack/wide/072.avif"]],
-    tall: [[
-      "assets/seeds/tall/001.avif", "assets/seeds/tall/002.avif", "assets/seeds/tall/003.avif", "assets/seeds/tall/004.avif", "assets/seeds/tall/005.avif", "assets/seeds/tall/006.avif",
-      "assets/seeds/tall/007.avif", "assets/seeds/tall/008.avif", "assets/seeds/tall/009.avif", "assets/seeds/tall/010.avif", "assets/seeds/tall/011.avif", "assets/seeds/tall/012.avif",
-      "assets/seeds/tall/013.avif", "assets/seeds/tall/014.avif", "assets/seeds/tall/015.avif", "assets/seeds/tall/016.avif", "assets/seeds/tall/017.avif", "assets/seeds/tall/018.avif",
-      "assets/seeds/tall/019.avif", "assets/seeds/tall/020.avif", "assets/seeds/tall/021.avif", "assets/seeds/tall/022.avif", "assets/seeds/tall/023.avif", "assets/seeds/tall/024.avif",
-      "assets/seeds/tall/025.avif", "assets/seeds/tall/026.avif", "assets/seeds/tall/027.avif", "assets/seeds/tall/028.avif", "assets/seeds/tall/029.avif", "assets/seeds/tall/030.avif",
-      "assets/seeds/tall/031.avif", "assets/seeds/tall/032.avif", "assets/seeds/tall/033.avif", "assets/seeds/tall/034.avif", "assets/seeds/tall/035.avif", "assets/seeds/tall/036.avif",
-      "assets/seeds/tall/037.avif", "assets/seeds/tall/038.avif", "assets/seeds/tall/039.avif", "assets/seeds/tall/040.avif", "assets/seeds/tall/041.avif", "assets/seeds/tall/042.avif",
-      "assets/seeds/tall/043.avif", "assets/seeds/tall/044.avif", "assets/seeds/tall/045.avif", "assets/seeds/tall/046.avif", "assets/seeds/tall/047.avif", "assets/seeds/tall/048.avif",
-      "assets/seeds/tall/049.avif", "assets/seeds/tall/050.avif", "assets/seeds/tall/051.avif", "assets/seeds/tall/052.avif", "assets/seeds/tall/053.avif", "assets/seeds/tall/054.avif",
-      "assets/seeds/tall/055.avif", "assets/seeds/tall/056.avif", "assets/seeds/tall/057.avif", "assets/seeds/tall/058.avif", "assets/seeds/tall/059.avif", "assets/seeds/tall/060.avif",
-      "assets/seeds/tall/061.avif", "assets/seeds/tall/062.avif", "assets/seeds/tall/063.avif", "assets/seeds/tall/064.avif", "assets/seeds/tall/065.avif", "assets/seeds/tall/066.avif",
-      "assets/seeds/tall/067.avif", "assets/seeds/tall/068.avif", "assets/seeds/tall/069.avif", "assets/seeds/tall/070.avif", "assets/seeds/tall/071.avif", "assets/seeds/tall/072.avif",
-      "assets/seeds/tall/073.avif", "assets/seeds/tall/074.avif", "assets/seeds/tall/075.avif", "assets/seeds/tall/076.avif", "assets/seeds/tall/077.avif", "assets/seeds/tall/078.avif",
-      "assets/seeds/tall/079.avif", "assets/seeds/tall/080.avif", "assets/seeds/tall/081.avif", "assets/seeds/tall/082.avif", "assets/seeds/tall/083.avif", "assets/seeds/tall/084.avif"], [
-      "assets/pack/tall/001.avif", "assets/pack/tall/002.avif", "assets/pack/tall/003.avif", "assets/pack/tall/004.avif", "assets/pack/tall/005.avif", "assets/pack/tall/006.avif",
-      "assets/pack/tall/007.avif", "assets/pack/tall/008.avif", "assets/pack/tall/009.avif", "assets/pack/tall/010.avif", "assets/pack/tall/011.avif", "assets/pack/tall/012.avif",
-      "assets/pack/tall/013.avif", "assets/pack/tall/014.avif", "assets/pack/tall/015.avif", "assets/pack/tall/016.avif", "assets/pack/tall/017.avif", "assets/pack/tall/018.avif",
-      "assets/pack/tall/019.avif", "assets/pack/tall/020.avif", "assets/pack/tall/021.avif", "assets/pack/tall/022.avif", "assets/pack/tall/023.avif", "assets/pack/tall/024.avif",
-      "assets/pack/tall/025.avif", "assets/pack/tall/026.avif", "assets/pack/tall/027.avif", "assets/pack/tall/028.avif", "assets/pack/tall/029.avif", "assets/pack/tall/030.avif",
-      "assets/pack/tall/031.avif", "assets/pack/tall/032.avif", "assets/pack/tall/033.avif", "assets/pack/tall/034.avif", "assets/pack/tall/035.avif", "assets/pack/tall/036.avif",
-      "assets/pack/tall/037.avif", "assets/pack/tall/038.avif", "assets/pack/tall/039.avif", "assets/pack/tall/040.avif", "assets/pack/tall/041.avif", "assets/pack/tall/042.avif",
-      "assets/pack/tall/043.avif", "assets/pack/tall/044.avif", "assets/pack/tall/045.avif", "assets/pack/tall/046.avif", "assets/pack/tall/047.avif", "assets/pack/tall/048.avif",
-      "assets/pack/tall/049.avif", "assets/pack/tall/050.avif", "assets/pack/tall/051.avif", "assets/pack/tall/052.avif", "assets/pack/tall/053.avif", "assets/pack/tall/054.avif",
-      "assets/pack/tall/055.avif", "assets/pack/tall/056.avif", "assets/pack/tall/057.avif", "assets/pack/tall/058.avif", "assets/pack/tall/059.avif", "assets/pack/tall/060.avif",
-      "assets/pack/tall/061.avif", "assets/pack/tall/062.avif", "assets/pack/tall/063.avif", "assets/pack/tall/064.avif", "assets/pack/tall/065.avif", "assets/pack/tall/066.avif",
-      "assets/pack/tall/067.avif", "assets/pack/tall/068.avif", "assets/pack/tall/069.avif", "assets/pack/tall/070.avif", "assets/pack/tall/071.avif", "assets/pack/tall/072.avif"]]
-  };
+  /* [file, [[place, bytes], ...]]: pictures end to end, every eighth first. a place
+     that is not a whole number is a picture between two others, where the dust and
+     the seeds move furthest; those files end in x and wait for the rest.
+     made by tools/seed-scene/bundle.py */
+  const PARTS = {"wide":[[["assets/film/seeds-wide-1.bin",[[0,18682],[8,18254],[16,18295],[24,32379],[32,39949],[40,40648],[48,39359],[56,39404],[64,31506],[72,27776],[80,22849],[83,22048]]],["assets/film/seeds-wide-2.bin",[[4,18522],[12,17580],[20,25484],[28,37187],[36,41445],[44,39142],[52,39928],[60,36282],[68,27723],[76,22768]]],["assets/film/seeds-wide-3.bin",[[2,18542],[6,18272],[10,17725],[14,17268],[18,21495],[22,29101],[26,35388],[30,38832],[34,40996],[38,41138],[42,40064],[46,38963],[50,39708],[54,40286],[58,38911],[62,34004],[66,29431],[70,28928],[74,25822],[78,21810],[82,22274]]],["assets/film/seeds-wide-4.bin",[[1,18619],[3,18523],[5,18389],[7,18224],[9,17845],[11,17614],[13,17406],[15,17465],[17,19533],[19,23497],[21,27209],[23,30984],[25,34193],[27,36442],[29,38081],[31,39267],[33,40730],[35,41114],[37,41935],[39,40663],[41,40498]]],["assets/film/seeds-wide-5.bin",[[43,39210],[45,38944],[47,38773],[49,39579],[51,39469],[53,40159],[55,39724],[57,38994],[59,37710],[61,35122],[63,32604],[65,30569],[67,29026],[69,27636],[71,27398],[73,27496],[75,23500],[77,21734],[79,22929],[81,23035]]],["assets/film/seeds-wide-6x.bin",[[51.5,39679],[52.5,39789],[53.5,39894],[54.5,40099],[55.5,39620],[56.5,39441],[57.333,38879],[57.667,38784],[58.333,38491],[58.667,38155],[59.333,36801],[59.667,36770],[60.25,36005],[60.5,35848],[60.75,35613],[61.25,34687],[61.5,34008],[61.75,34059],[62.25,33423],[62.5,33091],[62.75,32747]]],["assets/film/seeds-wide-7x.bin",[[63.25,31845],[63.5,31335],[63.75,31481],[64.25,31197],[64.5,31146],[64.75,30871],[65.25,30199],[65.5,30236],[65.75,29651],[66.5,29342],[67.333,28671],[67.667,28265],[68.333,27587],[68.667,27049],[69.333,28087],[69.667,28291],[70.333,28907],[70.667,28346],[71.333,27226],[71.667,27858],[72.5,28161]]]],[["assets/film/pack-wide-1.bin",[[0,48738],[8,50091],[16,50965],[24,53565],[32,52355],[40,43234],[48,35038],[56,27615],[64,28911],[71,25664]]],["assets/film/pack-wide-2.bin",[[4,49236],[12,50471],[20,52128],[28,54043],[36,47244],[44,38919],[52,30437],[60,25033],[68,26132]]],["assets/film/pack-wide-3.bin",[[2,48927],[6,49458],[10,50130],[14,50830],[18,51670],[22,52677],[26,53778],[30,54608],[34,49645],[38,45239],[42,41365],[46,36742],[50,32828],[54,28516],[58,25967],[62,30006],[66,27450],[70,25727]]],["assets/film/pack-wide-4.bin",[[1,48774],[3,49365],[5,49339],[7,49868],[9,50033],[11,50646],[13,50522],[15,51232],[17,51220],[19,51998],[21,52461],[23,53035],[25,53550],[27,53632],[29,53759],[31,53250],[33,51164],[35,48625]]],["assets/film/pack-wide-5.bin",[[37,46321],[39,43935],[41,42285],[43,39982],[45,38166],[47,35827],[49,34051],[51,31751],[53,29657],[55,28408],[57,27062],[59,25485],[61,24301],[63,29254],[65,27594],[67,27101],[69,26036]]]]],"tall":[[["assets/film/seeds-tall-1.bin",[[0,8022],[8,7823],[16,7625],[24,13164],[32,16475],[40,16805],[48,16949],[56,17610],[64,14216],[72,13645],[80,10062],[83,9640]]],["assets/film/seeds-tall-2.bin",[[4,7995],[12,7449],[20,10368],[28,15540],[36,16480],[44,16288],[52,17392],[60,15617],[68,13239],[76,10758]]],["assets/film/seeds-tall-3.bin",[[2,7942],[6,7993],[10,7589],[14,7322],[18,8825],[22,11821],[26,14215],[30,16166],[34,16786],[38,16883],[42,16826],[46,16491],[50,17152],[54,17855],[58,16838],[62,15093],[66,13931],[70,12561],[74,13208],[78,9534],[82,9607]]],["assets/film/seeds-tall-4.bin",[[1,7937],[3,7895],[5,7862],[7,7795],[9,7686],[11,7565],[13,7356],[15,7281],[17,8160],[19,9620],[21,11086],[23,12436],[25,14077],[27,15056],[29,15686],[31,16396],[33,16522],[35,16329],[37,16807],[39,16828],[41,16731],[43,16631],[45,16394],[47,16777],[49,17192],[51,17601],[53,17692],[55,17889],[57,17730],[59,16217],[61,15301],[63,14543],[65,14135],[67,14413],[69,12050],[71,13078],[73,13964],[75,10663],[77,10106],[79,9646],[81,9648]]],["assets/film/seeds-tall-5x.bin",[[51.5,17266],[52.5,17604],[53.5,17740],[54.5,18013],[55.5,17870],[56.5,17819],[57.333,17511],[57.667,17106],[58.333,16793],[58.667,16555],[59.333,15908],[59.667,15793],[60.25,15441],[60.5,15334],[60.75,15458],[61.25,15024],[61.5,14859],[61.75,15015],[62.25,14875],[62.5,14906],[62.75,14675],[63.25,14371],[63.5,14391],[63.75,14298],[64.25,14243],[64.5,14199],[64.75,14333],[65.25,13969],[65.5,14102],[65.75,14107],[66.5,14202],[67.333,14329],[67.667,14077],[68.333,12851],[68.667,11874],[69.333,12288],[69.667,12459],[70.333,12664],[70.667,12803],[71.333,12887],[71.667,13351],[72.5,13700]]]],[["assets/film/pack-tall-1.bin",[[0,18418],[8,19047],[16,20374],[24,21564],[32,20107],[40,16286],[48,14239],[56,12311],[64,13521],[71,13200]]],["assets/film/pack-tall-2.bin",[[4,18557],[12,19580],[20,20650],[28,20360],[36,16822],[44,16017],[52,13439],[60,10933],[68,13294]]],["assets/film/pack-tall-3.bin",[[2,18514],[6,18900],[10,19509],[14,19978],[18,20593],[22,20662],[26,21250],[30,19822],[34,19069],[38,16541],[42,15812],[46,14955],[50,13896],[54,12957],[58,11463],[62,14030],[66,13300],[70,13206]]],["assets/film/pack-tall-4.bin",[[1,18521],[3,18559],[5,18663],[7,18811],[9,19306],[11,19608],[13,19723],[15,20298],[17,20441],[19,20520],[21,21238],[23,20318],[25,21617],[27,20926],[29,19839],[31,20178],[33,19850],[35,18161],[37,16447],[39,16501],[41,15699],[43,15839],[45,15589],[47,14495],[49,14096],[51,13597],[53,13055],[55,12525],[57,11885],[59,11201],[61,10736],[63,13848],[65,13385],[67,13220],[69,13265]]]]]};
   const film = document.getElementById('film'), filmPin = document.getElementById('filmPin');
   const FILM_TAIL = 0.8;                 // matches the overlap on .end
   const DARK_IN = { ground: [0, 0, 0], sun: [206, 178, 120] };
@@ -1845,18 +1793,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHEN = [[0.06, 0.12], [0.145, 0.235], [0.262, 0.36], [0.415, 0.482], [0.55, 0.655], [0.70, 0.80], [0.875, 1.01]];
   const SHADED = [0, 1, 1, 0, 1, 1, 1];
 
-  /* pictures between the pictures: the name is the place, 063.250 is a quarter of
-     the way from 63 to 64. they come after all the others, only around this
-     scene, and not at all on a slow or metered line */
-  const MID = {
-    wide: ["assets/seeds/wide/mid/051.500.avif", "assets/seeds/wide/mid/052.500.avif", "assets/seeds/wide/mid/053.500.avif", "assets/seeds/wide/mid/054.500.avif", "assets/seeds/wide/mid/055.500.avif", "assets/seeds/wide/mid/056.500.avif", "assets/seeds/wide/mid/057.333.avif", "assets/seeds/wide/mid/057.667.avif", "assets/seeds/wide/mid/058.333.avif", "assets/seeds/wide/mid/058.667.avif", "assets/seeds/wide/mid/059.333.avif", "assets/seeds/wide/mid/059.667.avif", "assets/seeds/wide/mid/060.250.avif", "assets/seeds/wide/mid/060.500.avif", "assets/seeds/wide/mid/060.750.avif", "assets/seeds/wide/mid/061.250.avif", "assets/seeds/wide/mid/061.500.avif", "assets/seeds/wide/mid/061.750.avif", "assets/seeds/wide/mid/062.250.avif", "assets/seeds/wide/mid/062.500.avif", "assets/seeds/wide/mid/062.750.avif", "assets/seeds/wide/mid/063.250.avif", "assets/seeds/wide/mid/063.500.avif", "assets/seeds/wide/mid/063.750.avif", "assets/seeds/wide/mid/064.250.avif", "assets/seeds/wide/mid/064.500.avif", "assets/seeds/wide/mid/064.750.avif", "assets/seeds/wide/mid/065.250.avif", "assets/seeds/wide/mid/065.500.avif", "assets/seeds/wide/mid/065.750.avif", "assets/seeds/wide/mid/066.500.avif", "assets/seeds/wide/mid/067.333.avif", "assets/seeds/wide/mid/067.667.avif", "assets/seeds/wide/mid/068.333.avif", "assets/seeds/wide/mid/068.667.avif", "assets/seeds/wide/mid/069.333.avif", "assets/seeds/wide/mid/069.667.avif", "assets/seeds/wide/mid/070.333.avif", "assets/seeds/wide/mid/070.667.avif", "assets/seeds/wide/mid/071.333.avif", "assets/seeds/wide/mid/071.667.avif", "assets/seeds/wide/mid/072.500.avif"],
-    tall: ["assets/seeds/tall/mid/051.500.avif", "assets/seeds/tall/mid/052.500.avif", "assets/seeds/tall/mid/053.500.avif", "assets/seeds/tall/mid/054.500.avif", "assets/seeds/tall/mid/055.500.avif", "assets/seeds/tall/mid/056.500.avif", "assets/seeds/tall/mid/057.333.avif", "assets/seeds/tall/mid/057.667.avif", "assets/seeds/tall/mid/058.333.avif", "assets/seeds/tall/mid/058.667.avif", "assets/seeds/tall/mid/059.333.avif", "assets/seeds/tall/mid/059.667.avif", "assets/seeds/tall/mid/060.250.avif", "assets/seeds/tall/mid/060.500.avif", "assets/seeds/tall/mid/060.750.avif", "assets/seeds/tall/mid/061.250.avif", "assets/seeds/tall/mid/061.500.avif", "assets/seeds/tall/mid/061.750.avif", "assets/seeds/tall/mid/062.250.avif", "assets/seeds/tall/mid/062.500.avif", "assets/seeds/tall/mid/062.750.avif", "assets/seeds/tall/mid/063.250.avif", "assets/seeds/tall/mid/063.500.avif", "assets/seeds/tall/mid/063.750.avif", "assets/seeds/tall/mid/064.250.avif", "assets/seeds/tall/mid/064.500.avif", "assets/seeds/tall/mid/064.750.avif", "assets/seeds/tall/mid/065.250.avif", "assets/seeds/tall/mid/065.500.avif", "assets/seeds/tall/mid/065.750.avif", "assets/seeds/tall/mid/066.500.avif", "assets/seeds/tall/mid/067.333.avif", "assets/seeds/tall/mid/067.667.avif", "assets/seeds/tall/mid/068.333.avif", "assets/seeds/tall/mid/068.667.avif", "assets/seeds/tall/mid/069.333.avif", "assets/seeds/tall/mid/069.667.avif", "assets/seeds/tall/mid/070.333.avif", "assets/seeds/tall/mid/070.667.avif", "assets/seeds/tall/mid/071.333.avif", "assets/seeds/tall/mid/071.667.avif", "assets/seeds/tall/mid/072.500.avif"]
-  };
+  // not on a metered line, or a very slow one
   const net = navigator.connection || {}, THIN = net.saveData || /2g/.test(net.effectiveType || '');
 
   const shots = (() => {
     const cv = document.getElementById('filmCanvas'), cx = cv.getContext('2d', { alpha: false });
-    const shape = window.innerWidth / window.innerHeight < 0.68 ? 'tall' : 'wide', set = CLIPS[shape];
+    const shape = window.innerWidth / window.innerHeight < 0.68 ? 'tall' : 'wide', set = PARTS[shape];
     const STILLS = [
       ['assets/seeds/still/1.webp', 'assets/seeds/still/2.webp', 'assets/seeds/still/3.webp', 'assets/seeds/still/4.webp'],
       ['assets/pack/still/1.webp', 'assets/pack/still/2.webp', 'assets/pack/still/3.webp', 'assets/pack/still/4.webp']];
@@ -1867,16 +1809,16 @@ document.addEventListener('DOMContentLoaded', () => {
        are needed and shut again behind you */
     const OPEN = 14, bitmaps = 'createImageBitmap' in window && 'fetch' in window;
     const clip = set.map((src, c) => {
-      const N = src.length, still = STILLS[c], base = src.map((u, i) => ({ t: i, u, keep: i % 8 === 0 || i === N - 1 }));
-      const all = base.concat(c || THIN ? [] : MID[shape].map(u => ({ t: parseFloat(u.slice(-12)), u })));
-      const order = []; [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(base[i])) order.push(base[i]); });
-      all.forEach(m => { if (!order.includes(m)) order.push(m); });
+      const still = STILLS[c], parts = src.filter(([u]) => !(THIN && u.endsWith('x.bin')));
+      const all = parts.flatMap(([, list]) => list.map(([t, size]) => ({ t, size, keep: false })));
+      const base = all.filter(m => m.t % 1 === 0).sort((a, b) => a.t - b.t), N = base.length;
+      base.forEach(m => { m.keep = m.t % 8 === 0 || m.t === N - 1; });
       let at = 0, on = false, old = false, here = -1, dir = 1, wake = false, busy = 0;
       const shown = () => all.reduce((b, m) => m.pic && (!b || Math.abs(m.t - here) < Math.abs(b.t - here)) ? m : b, null);
       const fallback = () => {
         // a browser from before this format: a few stills it can read, not a black screen
         if (old || all.some(m => m.pic)) return;
-        old = true; at = order.length;
+        old = true; at = parts.length;
         still.forEach((u, n) => { const b = new Image(); b.src = u; b.decode().then(() => { const m = base[Math.round(n * (N - 1) / (still.length - 1))]; m.pic = b; m.keep = true; key = ''; requestScroll(); }, () => {}); });
       };
       const wanted = () => {
@@ -1897,16 +1839,21 @@ document.addEventListener('DOMContentLoaded', () => {
           }, () => { m.busy = false; m.blob = null; busy--; fallback(); });
         }
       };
+      const place = new Map(all.map(m => [m.t, m]));
+      // refused or dropped: ask again after a while, rather than leave a hole in the film
+      const get = (u, n) => fetch(u).then(r => { if (!r.ok) throw 0; return r.blob(); })
+        .catch(() => n > 4 ? null : new Promise(go => setTimeout(go, [1500, 4000, 12000, 31000, 31000][n])).then(() => get(u, n + 1)));
       const next = () => {
-        if (at >= order.length) return;
-        const m = order[at++];
-        (bitmaps ? fetch(m.u).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { m.blob = b; open(); })
-          : (() => { const im = new Image(); im.src = m.u; return im.decode().then(() => { m.pic = im; key = ''; requestScroll(); }, fallback); })()
-        ).catch(() => {}).then(next);
+        if (at >= parts.length) return;
+        const [u, list] = parts[at++];
+        get(u, 0).then(b => {
+          if (b) { let o = 0; list.forEach(([t, size]) => { place.get(t).blob = b.slice(o, o += size, 'image/avif'); }); open(); }
+          next();
+        });
       };
       return {
         N,
-        load: () => { if (!on) { on = true; for (let i = 0; i < 6; i++) next(); } },
+        load: () => { if (!on) { on = true; if (!bitmaps) fallback(); else { next(); next(); } } },
         ready: () => { if (!wake) { wake = true; here = 0; open(); } },
         // the nearest picture there is to a place that need not be a whole number
         pick: (t) => {
