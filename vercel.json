@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/:path((?!closed\\.html$).*)", "has": [{ "type": "host", "value": "herbalworldtest.vercel.app" }], "destination": "/closed.html", "permanent": false }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
   ]
